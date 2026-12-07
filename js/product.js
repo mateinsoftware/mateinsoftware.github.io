@@ -5,8 +5,10 @@ const p = P.find(x => x.id === document.body.dataset.product) || P[0];
 document.title = p.name + " | Matein";
 const main = document.querySelector("main");
 const dl = x => /^https?:/.test(x.file) ? x.file : ROOT + x.file;
-const oses = list(p.platforms.map(x => x.os));
+const oses = list([...new Set(p.platforms.map(x => x.os))]);
 const date = fmtDate(p.released);
+const plabel = x => x.label ? tr(x.label) : x.os;
+const mail = `<a class="pill line" dir="ltr" href="mailto:${esc(window.M.D.email)}">${esc(window.M.D.email)}</a>`;
 
 /* local product navigation, under the global bar */
 const lnav = document.createElement("div");
@@ -26,8 +28,8 @@ main.innerHTML = `
   <p class="kicker">${esc(p.name)}</p>
   <h1 class="display">${esc(p.headline)}</h1>
   <p class="lead">${esc(p.description)}</p>
-  <div class="actions"><a class="pill blue" href="#get">${t("p.trial")}</a><a class="pill line" href="#specs">${t("p.specs")}</a></div>
-  <p class="meta">${t("p.version")} ${esc(p.version)} · ${esc(oses)} · ${t("p.released")} ${esc(date)}</p>
+  <div class="actions"><a class="pill blue" href="#get">${t(p.soon ? "soon" : "p.trial")}</a><a class="pill line" href="#specs">${t("p.specs")}</a></div>
+  <p class="meta">${p.soon ? `${t("soon")} · ${esc(oses)}` : `${t("p.version")} ${esc(p.version)} · ${esc(oses)} · ${t("p.released")} ${esc(date)}`}</p>
   <div class="stage">${window.device(p)}</div>
 </div></section>
 
@@ -43,21 +45,22 @@ main.innerHTML = `
 </div></section>
 
 <section class="band alt" id="specs"><div class="wrap">
-  <div class="head"><div><h2 class="h2">${t("p.specs")}</h2><p class="sub">${esc(t("p.req.sub", { name: p.name, v: p.version }))}</p></div></div>
+  <div class="head"><div><h2 class="h2">${t("p.specs")}</h2><p class="sub">${esc(t("p.req.sub", { name: p.name, v: p.version }).replace(" .", "."))}</p></div></div>
   <div class="panel scroll"><table class="stack req">
-    <thead><tr><th></th>${p.platforms.map(x => `<th>${esc(x.os)}</th>`).join("")}</tr></thead>
-    <tbody>${reqRows.map(r => `<tr><td class="pc"><b>${esc(r[0])}</b></td>${r.slice(1).map((v, i) => `<td data-l="${esc(p.platforms[i].os)}:">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody>
+    <thead><tr><th></th>${p.platforms.map(x => `<th>${esc(plabel(x))}</th>`).join("")}</tr></thead>
+    <tbody>${reqRows.map(r => `<tr><td class="pc"><b>${esc(r[0])}</b></td>${r.slice(1).map((v, i) => `<td data-l="${esc(plabel(p.platforms[i]))}:">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody>
   </table></div>
 </div></section>
 
 <section class="band" id="get"><div class="wrap">
   <div class="head"><div><h2 class="h2">${esc(t("p.dl.title", { name: p.name }))}</h2><p class="sub">${t("p.dl.sub")}</p></div></div>
   <div class="plats">${p.platforms.map(x => `<div class="plat" style="background:var(--alt)">
-    <h3>${esc(x.os)}</h3><p class="muted small">${esc(tr(x.req))}</p>
-    <dl><dt>${t("p.version")}</dt><dd>${esc(p.version)}</dd><dt>${t("p.filesize")}</dt><dd dir="ltr">${esc(x.size)}</dd><dt>${t("p.released")}</dt><dd>${esc(date)}</dd></dl>
-    <a class="pill blue" href="${esc(dl(x))}" download>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: x.os }))}</a>
+    <h3>${esc(plabel(x))}</h3><p class="muted small">${esc(tr(x.req))}</p>
+    ${x.file ? `<dl>${(x.version ?? p.version) ? `<dt>${t("p.version")}</dt><dd>${esc(x.version ?? p.version)}</dd>` : ""}<dt>${t("p.filesize")}</dt><dd dir="ltr">${esc(x.size)}</dd>${date ? `<dt>${t("p.released")}</dt><dd>${esc(date)}</dd>` : ""}</dl>
+    <a class="pill blue" href="${esc(dl(x))}" download>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: plabel(x) }))}</a>`
+    : `<p><b>${t("soon")}</b></p><p class="muted">${t("p.soon.x")}</p>${mail}`}
   </div>`).join("")}</div>
-  <div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes || [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details></div>
+  ${p.soon ? "" : `<div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes || [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details></div>`}
 </div></section>
 
 <section class="band alt" id="faq"><div class="wrap">

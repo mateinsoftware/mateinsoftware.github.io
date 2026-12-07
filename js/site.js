@@ -23,7 +23,7 @@ if (lang !== "en") {
 const t = (k, v = {}) => (I.ui[lang][k] ?? I.ui.en[k] ?? k).replace(/\{(\w+)\}/g, (m, n) => v[n] ?? m);
 const tr = x => (I.ph[lang] && I.ph[lang][x]) || x;
 const locale = lang === "ar" ? "ar-u-nu-latn" : lang;
-const fmtDate = iso => { const [y, m, d] = iso.split("-").map(Number); return new Intl.DateTimeFormat(locale, { year: "numeric", month: "short", day: "numeric" }).format(new Date(y, m - 1, d)); };
+const fmtDate = iso => { if (!iso) return ""; const [y, m, d] = iso.split("-").map(Number); return new Intl.DateTimeFormat(locale, { year: "numeric", month: "short", day: "numeric" }).format(new Date(y, m - 1, d)); };
 const list = a => { try { return new Intl.ListFormat(locale, { type: "conjunction" }).format(a); } catch (e) { return a.join(", "); } };
 const setLang = c => { try { localStorage.setItem("matein-lang", c); } catch (e) {} const u = new URL(location.href); u.searchParams.set("lang", c); location.href = u.toString(); };
 /* products with this language's text laid over the English */
