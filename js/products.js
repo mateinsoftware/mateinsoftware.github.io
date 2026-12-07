@@ -18,51 +18,24 @@ window.MATEIN = {
   products: [
     {
       id: "dentacare", abbr: "Dc", name: "DentaCare", category: "Healthcare", color: "#0b8f9c", kind: "clinic", isNew: false,
-      tagline: "Dental clinic management: patients, appointments, X-rays, labs and accounts.",
-      headline: "Everything your clinic needs, in one program.",
-      description: "Patients, appointments, treatments, X-rays, labs and accounts in one Arabic interface. It runs on the clinic's own computer, so work goes on when the internet is down.",
+      tagline: "Dental clinic management: appointments, patient charts and billing.",
+      headline: "Every smile, on schedule.",
+      description: "Book appointments, chart treatments tooth by tooth and bill visits from one place. Built for dental clinics of any size.",
       version: "3.2.0", released: "2026-12-07",
       platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/DentaCare-Setup-3.2.0.exe", size: "38.0 MB", req: "Windows 10 or 11, 64-bit" }],
       mock: { kpis: [["Today's patients", "24"], ["Chairs in use", "5"], ["Payments due", "7"]], rows: ["Cleaning", "Filling", "Check-up", "Root canal"] },
-      /* real screens, taken from the online demo (demo/dentacare.html) */
-      hero: "img/dentacare/dashboard.jpg",
-      demo: "demo/dentacare.html",
-      logins: [["admin", "admin123", "doc"], ["reception", "1234", "rec"]],
-      viewer3d: true,
-      whatsapp: "972569934309",
       highlights: [
-        { title: "A full medical record for every patient.", text: "An FDI tooth chart with treatments, invoices, payments, discounts and the patient's statement.", img: "img/dentacare/tooth-chart.jpg" },
-        { title: "Reminders and statements on WhatsApp.", text: "Appointment reminders, account statements and lab orders are ready to send from your computer's WhatsApp in one click.", img: "img/dentacare/whatsapp.jpg" },
-        { title: "X-rays inside the program.", text: "Panoramic, periapical, bitewing and CBCT images, and 3D DICOM and STL files. Zoom, rotate and compare without other software.", img: "img/dentacare/xrays.jpg" },
-        { title: "Every lab order, tracked.", text: "Follow each crown, bridge and denture by colour, and see at once which orders are late.", img: "img/dentacare/lab-orders.jpg" },
-        { title: "Accounts at a glance.", text: "Treatment value, payments collected, expenses and net profit for any period, with export to CSV.", img: "img/dentacare/reports.jpg" },
-        { title: "Your data stays safe.", text: "One-file backups, an automatic backup on every close that keeps the last 10, and a safety copy before any restore.", img: "img/dentacare/settings.jpg" }
+        { title: "A dental chart for every patient.", text: "Record treatments, X-rays and notes on an interactive tooth chart." },
+        { title: "A calendar for every chair.", text: "See each dentist and chair on one screen and book in seconds." },
+        { title: "Treatment plans patients understand.", text: "Print clear plans with stages and costs, and turn them into invoices." }
       ],
       features: [
-        { icon: "scan", title: "3D X-ray viewer", text: "View DICOM and STL files in the program: zoom, rotate and inspect X-rays and restorations." },
-        { icon: "bell", title: "WhatsApp reminders", text: "Appointment reminders, statements and lab orders, ready in one click from your computer's WhatsApp." },
-        { icon: "lock", title: "License tied to the computer", text: "Activated on the main computer and bound to its hardware. Passwords are encrypted, and your data stays on your computer, not on an outside server." },
-        { icon: "tooth", title: "Complete medical record", text: "An interactive FDI tooth chart with treatments, invoices, payments, discounts and statements." },
-        { icon: "globe", title: "Works without internet", text: "Fast and local. The main computer and the other computers sync over the clinic's network without a server." },
-        { icon: "flask", title: "Lab management", text: "Track every crown, bridge and denture by colour, with an alert when a delivery is late." }
+        { icon: "cal", title: "Appointments", text: "Calendars per dentist and chair, with reminders." },
+        { icon: "tooth", title: "Dental chart", text: "Treatments, conditions and history for each tooth." },
+        { icon: "doc", title: "Treatment plans", text: "Staged plans with costs and patient approval." },
+        { icon: "bank", title: "Billing", text: "Invoices, payments, installments and insurance." }
       ],
-      stats: [["13", "integrated sections"], ["10", "lab work types"], ["6", "X-ray types"], ["6", "appointment statuses"]],
-      trial: "The download runs as a full free trial for two months, with every section open. Buy the permanent license to keep using it.",
-      gallery: [["dashboard", "Dashboard"], ["patients", "Patients"], ["appointments", "Appointments"], ["tooth-chart", "FDI tooth chart"], ["statement", "Patient statement"], ["whatsapp", "WhatsApp message"], ["xrays", "X-rays"], ["xray-viewer", "X-ray viewer"], ["lab-orders", "Lab orders"], ["inventory", "Inventory"], ["reports", "Financial reports"], ["settings", "Settings and backup"], ["login", "Sign in"]],
-      pricing: {
-        trial: { title: "Free trial", price: "Free", per: "for two months", items: ["Use the program for two full months", "Every section open to evaluate", "Support on WhatsApp"] },
-        full: { badge: "Clinic license", title: "Permanent license", price: "$699", per: "one-time payment", items: ["Permanent activation, no subscriptions", "One license for the whole clinic", "Extra computers need no license", "Medical record and tooth chart", "DICOM / STL viewer", "WhatsApp reminders and statements", "Labs, inventory and reports", "User roles and backups"] },
-        compare: { title: "Compared with a monthly subscription", note: "Example: a $100 monthly subscription. Figures are estimates and vary by provider.", rows: [["After 1 year", 1200], ["After 3 years", 3600], ["After 5 years", 6000]], price: 699, money: "${v}" }
-      },
-      faq: [
-        ["How does the free trial work?", "You use the program free for two months at your clinic, with every section. After that it needs the permanent activation key to keep working."],
-        ["Is patient data safe?", "Your data is on your own computer, not on a third-party server. Passwords are encrypted and never stored as text, and the license is bound to the main computer's hardware. Reception can't see sensitive financial figures."],
-        ["Does it work without internet?", "Yes. It runs fully on your computer. You only need the internet to send WhatsApp messages."],
-        ["Windows showed a warning during setup. Is that normal?", "Windows SmartScreen can warn about a new program that isn't digitally signed. Click More info, then Run anyway, to continue."],
-        ["How do I connect the reception computer to the doctor's?", "Set one computer as the main computer to show a pairing code, then click Auto search on the other computers and enter the code. No server is needed, and changes sync within seconds."],
-        ["How do I move my data or protect it from loss?", "Make a backup in one file at any time. The program also backs up automatically when it closes and keeps the last 10 backups, and a restore saves a safety copy before it replaces your data. To move to a new computer, copy the backup file there and restore it."],
-        ["What about technical support?", "Contact us directly on WhatsApp or by email, from the buttons in the pricing section of this page."]
-      ]
+      faq: [["Can several dentists use it?", "Yes. Each dentist has their own calendar and patients, and reception can book for everyone."]]
     },
     {
       id: "municipality", abbr: "Mu", name: "Matein Municipality", category: "Government", color: "#3a5ccc", kind: "ledger", isNew: false,
