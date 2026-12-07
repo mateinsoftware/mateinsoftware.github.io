@@ -3,7 +3,10 @@
    To add a program: copy one object in `products`, change its fields, then copy
    products/dentacare.html to products/<id>.html and set data-product="<id>" in it.
    Add its Arabic and Hebrew text under products.ar and products.he in js/i18n.js.
-   Product names come from Matein; descriptions, versions, sizes and dates are SAMPLE text to correct. */
+   Product names come from Matein; descriptions are SAMPLE text to correct.
+   Installers are attached to the GitHub release "setups" (Releases page of this repository), not stored in the repo.
+   A product with `soon: true` has no installer yet: its page shows "Coming soon" and the contact email.
+   A platform can carry its own `label` (shown instead of the OS) and `version`. */
 window.MATEIN = {
   company: "Matein Software Systems",
   tagline: "Innovative Software Solutions",
@@ -18,8 +21,8 @@ window.MATEIN = {
       tagline: "Dental clinic management: appointments, patient charts and billing.",
       headline: "Every smile, on schedule.",
       description: "Book appointments, chart treatments tooth by tooth and bill visits from one place. Built for dental clinics of any size.",
-      version: "2.4.0", released: "2026-11-10",
-      platforms: [{ os: "Windows", file: "downloads/DentaCare-Setup.exe", size: "142 MB", req: "Windows 10 or 11, 64-bit" }],
+      version: "3.2.0", released: "2026-12-07",
+      platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/DentaCare-Setup-3.2.0.exe", size: "38.0 MB", req: "Windows 10 or 11, 64-bit" }],
       mock: { kpis: [["Today's patients", "24"], ["Chairs in use", "5"], ["Payments due", "7"]], rows: ["Cleaning", "Filling", "Check-up", "Root canal"] },
       highlights: [
         { title: "A dental chart for every patient.", text: "Record treatments, X-rays and notes on an interactive tooth chart." },
@@ -39,8 +42,10 @@ window.MATEIN = {
       tagline: "Citizen services, permits and fees for municipalities.",
       headline: "City services, in one system.",
       description: "Register citizen requests, issue permits and collect fees, with a clear record of every transaction and department.",
-      version: "3.1.2", released: "2026-10-22",
-      platforms: [{ os: "Windows", file: "downloads/MateinMunicipality-Setup.exe", size: "168 MB", req: "Windows 10 or 11, 64-bit" }],
+      version: "1.3.7", released: "2026-12-07",
+      /* two installers: the municipality ERP and the water system (1.3.7) */
+      platforms: [{ os: "Windows", label: "Municipality ERP", version: "", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/MateinMunicipality-ERP.exe", size: "34.7 MB", req: "Windows 10 or 11, 64-bit" },
+                  { os: "Windows", label: "Water System", version: "1.3.7", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/MateinMunicipality-Water.System-1.3.7.exe", size: "35.9 MB", req: "Windows 10 or 11, 64-bit" }],
       mock: { title: "Requests", kpis: [["Open requests", "312"], ["Permits this month", "58"], ["Fees collected", "96,400"]], rows: ["REQ-2291  Water connection", "REQ-2290  Building permit", "REQ-2289  Business license", "REQ-2288  Road repair"], status: ["Done", "Open"] },
       highlights: [
         { title: "Every request, tracked.", text: "Follow each citizen request from submission to completion, across departments." },
@@ -60,8 +65,8 @@ window.MATEIN = {
       tagline: "Design and manufacturing software for workshops.",
       headline: "From drawing to machine.",
       description: "Draw parts in 2D and 3D, prepare toolpaths and send them to your CNC machines from one application.",
-      version: "1.0.0", released: "2026-11-25",
-      platforms: [{ os: "Windows", file: "downloads/MateinCADCAM-Setup.exe", size: "236 MB", req: "Windows 10 or 11, 64-bit" }],
+      version: "", released: "", soon: true,
+      platforms: [{ os: "Windows", file: "", size: "", req: "Windows 10 or 11, 64-bit" }],
       requirements: [["Processor", "Intel Core i5 or equivalent"], ["Memory", "8 GB RAM"], ["Graphics", "Graphics card with OpenGL 4.0 or later"], ["Disk space", "2 GB free"], ["Display", "1920 × 1080 or higher"]],
       highlights: [
         { title: "Precise 2D and 3D design.", text: "Sketch, dimension and model parts with exact measurements." },
@@ -81,8 +86,8 @@ window.MATEIN = {
       tagline: "Projects, sites and costs for contractors.",
       headline: "Every site, under control.",
       description: "Plan projects, track materials and labor on each site, and compare costs with the budget as work goes on.",
-      version: "2.0.3", released: "2026-09-30",
-      platforms: [{ os: "Windows", file: "downloads/SmartCon-Setup.exe", size: "151 MB", req: "Windows 10 or 11, 64-bit" }],
+      version: "2.3", released: "2026-12-07",
+      platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/SmartCon_Setup_V2.3.exe", size: "33.4 MB", req: "Windows 10 or 11, 64-bit" }],
       mock: { title: "Projects", kpis: [["Active projects", "14"], ["Sites", "9"], ["Over budget", "2"]], chart: "Spending this week", rows: ["Cement 50 kg", "Steel rebar 12 mm", "Sand m³", "Concrete blocks", "Tiles m²", "Paint 18 L"] },
       highlights: [
         { title: "Budget against actual, live.", text: "See what each project has spent against its budget at any moment." },
@@ -102,8 +107,8 @@ window.MATEIN = {
       tagline: "Laboratory management: samples, results and reports.",
       headline: "Results, ready faster.",
       description: "Register samples, enter results with reference ranges and deliver clear reports to patients and doctors.",
-      version: "2.2.1", released: "2026-10-08",
-      platforms: [{ os: "Windows", file: "downloads/MateinLap-Setup.exe", size: "137 MB", req: "Windows 10 or 11, 64-bit" }],
+      version: "1.1.4", released: "2026-12-07",
+      platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/MateinLap-Setup-1.1.4.exe", size: "57.4 MB", req: "Windows 10 or 11, 64-bit" }],
       mock: { title: "Samples", kpis: [["Samples today", "86"], ["Pending", "19"], ["Ready", "67"]], chart: "Samples this week", rows: ["CBC", "Lipid profile", "HbA1c", "Vitamin D", "Liver function", "Urinalysis"] },
       highlights: [
         { title: "From sample to report.", text: "Track every sample with barcodes, from collection to final result." },
@@ -123,8 +128,8 @@ window.MATEIN = {
       tagline: "Pregnancy follow-up and maternity clinic management.",
       headline: "Care for every stage of pregnancy.",
       description: "Follow each pregnancy from the first visit to delivery, with visit records, test results and due-date tracking.",
-      version: "1.6.0", released: "2026-11-03",
-      platforms: [{ os: "Windows", file: "downloads/MateinMaternity-Setup.exe", size: "139 MB", req: "Windows 10 or 11, 64-bit" }],
+      version: "", released: "", soon: true,
+      platforms: [{ os: "Windows", file: "", size: "", req: "Windows 10 or 11, 64-bit" }],
       mock: { kpis: [["Visits today", "18"], ["Due this month", "11"], ["High risk", "3"]], rows: ["Week 12 visit", "Ultrasound", "Week 28 visit", "Lab results"] },
       highlights: [
         { title: "Each pregnancy, week by week.", text: "Gestational age and due date are calculated and shown at every visit." },
@@ -144,8 +149,8 @@ window.MATEIN = {
       tagline: "Issue, activate and renew licenses for Matein software.",
       headline: "Every license, in one place.",
       description: "Create license keys for customers, activate them on their computers and see which ones need renewal.",
-      version: "1.3.0", released: "2026-08-14",
-      platforms: [{ os: "Windows", file: "downloads/LicenseManager-Setup.exe", size: "64 MB", req: "Windows 10 or 11, 64-bit" }],
+      version: "", released: "", soon: true,
+      platforms: [{ os: "Windows", file: "", size: "", req: "Windows 10 or 11, 64-bit" }],
       mock: { title: "Licenses", kpis: [["Active licenses", "1,204"], ["Expiring soon", "37"], ["New this month", "58"]], rows: ["Al Noor Clinic", "Bayt Dental", "City Lab", "Sahel Contracting", "Qamar Clinics", "North Municipality"], status: ["Active", "Expiring"] },
       highlights: [
         { title: "Keys in seconds.", text: "Generate license keys for any Matein product and edition." },

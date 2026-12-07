@@ -28,7 +28,7 @@ window.MATEIN_I18N = {
       "p.trial": "Download free trial", "p.version": "Version", "p.released": "Released", "p.hl": "Get the highlights.", "p.allfeat": "All features",
       "p.everything": "Everything in {name}.", "p.req.sub": "Minimum requirements for {name} {v}.", "p.os": "Operating system",
       "p.dl.title": "Download {name}.", "p.dl.sub": "The download runs as a full free trial for 30 days. Enter your license key at any time to activate it.",
-      "p.filesize": "File size", "p.dlfor": "Download for {os}", "p.new": "What's new in {v}", "p.faq": "Questions? Answers.", "p.more": "More from Matein.", "p.prev": "Previous highlight", "p.next": "Next highlight",
+      "p.filesize": "File size", "p.dlfor": "Download for {os}", "p.new": "What's new in {v}", "p.faq": "Questions? Answers.", "p.more": "More from Matein.", "p.prev": "Previous highlight", "p.next": "Next highlight", "soon": "Coming soon", "p.soon.x": "This program will be available to download here soon. Email us to get it now.",
       "cat.Government": "Government",
       "cat.Engineering": "Engineering",
       "cat.Tools": "Tools",
@@ -73,7 +73,7 @@ window.MATEIN_I18N = {
       "p.trial": "حمّل النسخة التجريبية المجانية", "p.version": "الإصدار", "p.released": "صدر في", "p.hl": "أبرز ما فيه.", "p.allfeat": "جميع الميزات",
       "p.everything": "كل ما في {name}.", "p.req.sub": "الحد الأدنى من المتطلبات لتشغيل {name} {v}.", "p.os": "نظام التشغيل",
       "p.dl.title": "حمّل {name}.", "p.dl.sub": "تعمل النسخة المحمّلة كتجربة كاملة مجانية لمدة 30 يوماً. أدخل مفتاح الترخيص في أي وقت لتفعيلها.",
-      "p.filesize": "حجم الملف", "p.dlfor": "تحميل لـ {os}", "p.new": "الجديد في الإصدار {v}", "p.faq": "أسئلة؟ إليك الإجابات.", "p.more": "المزيد من Matein.", "p.prev": "الميزة السابقة", "p.next": "الميزة التالية",
+      "p.filesize": "حجم الملف", "p.dlfor": "تحميل لـ {os}", "p.new": "الجديد في الإصدار {v}", "p.faq": "أسئلة؟ إليك الإجابات.", "p.more": "المزيد من Matein.", "p.prev": "الميزة السابقة", "p.next": "الميزة التالية", "soon": "قريباً", "p.soon.x": "سيتوفر هذا البرنامج للتحميل هنا قريباً. راسلنا بالبريد للحصول عليه الآن.",
       "cat.Government": "القطاع الحكومي",
       "cat.Engineering": "الهندسة",
       "cat.Tools": "الأدوات",
@@ -118,7 +118,7 @@ window.MATEIN_I18N = {
       "p.trial": "הורדת גרסת ניסיון חינם", "p.version": "גרסה", "p.released": "שוחרר", "p.hl": "עיקרי הדברים.", "p.allfeat": "כל התכונות",
       "p.everything": "כל מה שיש ב-{name}.", "p.req.sub": "דרישות מינימום עבור {name} {v}.", "p.os": "מערכת הפעלה",
       "p.dl.title": "הורידו את {name}.", "p.dl.sub": "ההורדה פועלת כגרסת ניסיון מלאה בחינם למשך 30 יום. אפשר להזין מפתח רישיון בכל עת כדי להפעיל אותה.",
-      "p.filesize": "גודל הקובץ", "p.dlfor": "הורדה ל-{os}", "p.new": "מה חדש בגרסה {v}", "p.faq": "שאלות? תשובות.", "p.more": "עוד מ-Matein.", "p.prev": "הקודם", "p.next": "הבא",
+      "p.filesize": "גודל הקובץ", "p.dlfor": "הורדה ל-{os}", "p.new": "מה חדש בגרסה {v}", "p.faq": "שאלות? תשובות.", "p.more": "עוד מ-Matein.", "p.prev": "הקודם", "p.next": "הבא", "soon": "בקרוב", "p.soon.x": "התוכנה תהיה זמינה להורדה כאן בקרוב. כתבו לנו במייל כדי לקבל אותה עכשיו.",
       "cat.Government": "שלטון מקומי",
       "cat.Engineering": "הנדסה",
       "cat.Tools": "כלים",
@@ -141,6 +141,7 @@ window.MATEIN_I18N = {
   },
   ph: {
     ar: {
+      "Municipality ERP": "نظام البلدية ERP", "Water System": "نظام المياه",
       "Processor": "المعالج", "Memory": "الذاكرة", "Disk space": "مساحة القرص", "Display": "الشاشة", "Internet": "الإنترنت", "Peripherals": "الأجهزة الطرفية",
       "Intel Core i3 or equivalent": "Intel Core i3 أو ما يعادله", "Apple silicon or Intel": "معالج Apple silicon أو Intel",
       "4 GB RAM": "ذاكرة 4 جيجابايت", "8 GB RAM": "ذاكرة 8 جيجابايت", "1 GB free": "1 جيجابايت متاحة", "2 GB free": "2 جيجابايت متاحة", "800 MB free": "800 ميجابايت متاحة",
@@ -155,6 +156,7 @@ window.MATEIN_I18N = {
       "Needed for activation and updates": "مطلوب للتفعيل والتحديثات"
     },
     he: {
+      "Municipality ERP": "מערכת ERP לרשות", "Water System": "מערכת מים",
       "Processor": "מעבד", "Memory": "זיכרון", "Disk space": "שטח דיסק", "Display": "תצוגה", "Internet": "אינטרנט", "Peripherals": "ציוד היקפי",
       "Intel Core i3 or equivalent": "Intel Core i3 או שווה ערך", "Apple silicon or Intel": "Apple silicon או Intel",
       "4 GB RAM": "4GB RAM", "8 GB RAM": "8GB RAM", "1 GB free": "1GB פנוי", "2 GB free": "2GB פנוי", "800 MB free": "800MB פנוי",
