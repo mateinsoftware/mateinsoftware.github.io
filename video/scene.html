@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Matein tour scene</title>
+<!-- Source of the tour video. Not linked from the site: video/render.js opens it and films it frame by frame.
+     Text comes from js/products.js and js/i18n.js, so re-render after changing them. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#04163d}
+.gnav,footer,.search{display:none!important}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;color:#f5f5f7;background:#04163d;font-family:var(--text)}
+#stage::before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 30% 20%,#0d4bb8 0,transparent 55%),radial-gradient(ellipse at 80% 90%,#0a6fd1 0,transparent 50%);opacity:.55}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 80px}
+[data-a]{opacity:0;will-change:transform,opacity}
+.mk{width:250px}
+.word{font:700 68px/1 var(--display);letter-spacing:-2px;direction:ltr}
+.word b{color:#fff}.word span{color:#3fd0ff;font-weight:500}
+.tag{font-size:26px;color:#a9b6d6;display:flex;align-items:center;gap:16px}
+.tag::before,.tag::after{content:"";width:46px;height:3px;background:#3fd0ff}
+.h{font:700 54px/1.15 var(--display);letter-spacing:-1px;text-align:center;max-width:1000px}
+.tiles{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;max-width:1060px}.tiles>div{width:250px}
+.t7{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:16px}
+.t7 b{display:block;font:600 19px/1.2 var(--display)}
+.t7 small{font-size:14px;color:#a9b6d6}
+.steps3{display:grid;grid-template-columns:repeat(3,340px);gap:24px}
+.st{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:26px;height:300px;display:flex;flex-direction:column;gap:14px}
+.st h3{font:600 26px/1.2 var(--display);margin:0}
+.st .n{width:36px;height:36px;border-radius:50%;background:#0071e3;display:grid;place-items:center;font:700 17px/1 var(--display)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:auto}
+.mini .tile{width:100%;height:52px;border-radius:12px;font-size:16px}
+.bar{height:12px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;width:0;background:#3fd0ff;border-radius:6px}
+.lbl{display:flex;justify-content:space-between;font-size:16px;color:#a9b6d6}
+.file{display:flex;align-items:center;gap:12px;font-size:17px;direction:ltr;justify-content:flex-end}
+.keyf{margin-top:auto;border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 14px;font:600 19px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1px;white-space:nowrap;direction:ltr;min-height:52px}
+.ok{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;color:#5be38b}
+.ok svg{width:26px;height:26px}
+.dev{position:absolute;inset:0;display:grid;grid-template-columns:340px 1fr;align-items:center;gap:30px;padding:0 60px}
+.dev .cap .tile{width:64px;height:64px;border-radius:18px;font-size:24px;margin-bottom:18px}
+.dev .cap b{display:block;font:700 40px/1.1 var(--display);margin-bottom:12px}
+.dev .cap p{font-size:21px;line-height:1.4;color:#c4cee6;margin:0}
+.dev .pic{position:relative}
+.dev svg{width:100%;height:auto;direction:ltr}
+.langs{font-size:22px;color:#a9b6d6;display:flex;gap:26px}
+.cursor{position:absolute;width:26px;height:26px;opacity:0}
+</style>
+</head>
+<body data-root="../" data-page="video">
+<div id="stage"></div>
+<script src="../js/products.js"></script>
+<script src="../js/i18n.js"></script>
+<script src="../js/site.js"></script>
+<script>
+{
+const { P, esc, tile, t } = window.M;
+const MARK = '<svg class="mk" viewBox="20 35 505 360"><defs><linearGradient id="vm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1e9bff"/><stop offset="1" stop-color="#4fe0ff"/></linearGradient></defs><g fill="url(#vm)"><path d="M30 350L232 62L300 172Q390 72 515 45V140Q380 152 265 292L228 222L130 350Z"/><path d="M425 222L515 176V385H425Z"/><path d="M222 362Q320 268 425 222V300Q330 322 222 362Z"/><path d="M282 346L338 326L298 368Z"/></g></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+const show3 = [P[0], P[1], P[2]];
+const W = (a, d, fx, html, extra = "") => `<div data-a="${a}" data-d="${d}" data-fx="${fx}" ${extra}>${html}</div>`;
+
+/* scene timings in seconds: logo 0–5, family 5–12.5, steps 12.5–21.5, screens 21.5–32.5, outro 32.5–37 */
+const S = document.getElementById("stage");
+S.innerHTML =
+  `<div class="sc">${W(0.2, 4.4, "scale", MARK)}${W(0.9, 4.5, "rise", `<div class="word"><b>Matein</b><span>SoftwareSystems</span></div>`)}${W(1.6, 4.6, "rise", `<div class="tag">${esc(t("video.tagline"))}</div>`)}</div>` +
+  `<div class="sc">${W(5.2, 12, "rise", `<div class="h">${esc(t("video.family"))}</div>`)}<div class="tiles">${P.map((p, i) => W(5.8 + i * .22, 12 + i * .03, "rise", `<div class="t7">${tile(p)}<div><b>${esc(p.name)}</b><small>${esc(t("cat." + p.category))}</small></div></div>`)).join("")}</div></div>` +
+  `<div class="sc">${W(12.7, 21, "rise", `<div class="h">${esc(t("install.title"))}</div>`)}<div class="steps3">
+     ${W(13.1, 21, "rise", `<div class="st"><span class="n">1</span><h3>${esc(t("step1.t"))}</h3><div class="mini">${P.map((p, i) => `<span class="tile" data-pick="${i}" style="--c:${p.color}">${esc(p.abbr)}</span>`).join("")}</div></div>`)}
+     ${W(13.35, 21, "rise", `<div class="st"><span class="n">2</span><h3>${esc(t("step2.t"))}</h3><div class="file">${esc(P[0].platforms[0].file.split("/").pop())}</div><div class="lbl"><span id="dl-l">${esc(t("video.downloading"))}</span><span id="dl-p" dir="ltr">0%</span></div><div class="bar"><i id="dl-b"></i></div></div>`)}
+     ${W(13.6, 21, "rise", `<div class="st"><span class="n">3</span><h3>${esc(t("step3.t"))}</h3><div class="lbl"><span>${esc(t("video.key"))}</span></div><div class="keyf" id="key"></div><div class="ok" id="ok" style="opacity:0">${CHECK}${esc(t("video.activated"))}</div></div>`)}
+   </div></div>` +
+  `<div class="sc" style="justify-content:flex-start;padding-top:46px">${W(21.7, 32, "rise", `<div class="h" style="font-size:44px">${esc(t("video.work"))}</div>`)}</div>` +
+  show3.map((p, i) => { const a = 22.2 + i * 3.6; return `<div class="dev" style="top:60px">${W(a + .05, a + 3.05, "side", `<div class="cap">${tile(p)}<b>${esc(p.name)}</b><p>${esc(p.tagline)}</p></div>`)}${W(a + .15, a + 3.05, "zoom", `<div class="pic">${window.device(p, P[(i + 3) % P.length])}</div>`)}</div>`; }).join("") +
+  `<div class="sc">${W(32.8, 99, "scale", MARK.replace('class="mk"', 'class="mk" style="width:170px"'))}${W(33.3, 99, "rise", `<div class="word" style="font-size:54px"><b>Matein</b><span>SoftwareSystems</span></div>`)}${W(33.9, 99, "rise", `<div class="h" style="font-size:40px">${esc(t("video.cta"))}</div>`)}${W(34.5, 99, "rise", `<div class="langs"><span>English</span><span>العربية</span><span>עברית</span></div>`)}</div>`;
+
+const els = [...S.querySelectorAll("[data-a]")].map(el => ({ el, a: +el.dataset.a, d: +el.dataset.d, fx: el.dataset.fx }));
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => 1 - Math.pow(1 - x, 3);
+const rtl = document.documentElement.dir === "rtl" ? -1 : 1;
+const KEY = "MSS-7Q4K-29XD-B6TM";
+const picks = [...S.querySelectorAll("[data-pick]")];
+
+window.render = time => {
+  for (const o of els) {
+    const i = ease(clamp((time - o.a) / .8)), out = clamp((time - o.d) / .5);
+    let tr = "";
+    if (o.fx === "rise") tr = `translateY(${(1 - i) * 34 - out * 20}px)`;
+    if (o.fx === "scale") tr = `scale(${.7 + .3 * i + out * .08})`;
+    if (o.fx === "side") tr = `translateX(${(1 - i) * -60 * rtl}px)`;
+    if (o.fx === "zoom") tr = `translateY(${(1 - i) * 60}px) scale(${1 + clamp((time - o.a) / 3.5) * .04})`;
+    o.el.style.opacity = (i * (1 - out)).toFixed(3);
+    o.el.style.transform = tr;
+  }
+  /* step 1: the first program is picked */
+  const on = time > 14.2;
+  picks.forEach((p, i) => { p.style.opacity = on && i ? .35 : 1; p.style.transform = on && !i ? `scale(${1 + .08 * Math.sin(clamp((time - 14.2) / .6) * Math.PI)})` : ""; p.style.outline = on && !i ? "3px solid #3fd0ff" : "none"; });
+  /* step 2: download bar */
+  const dp = clamp((time - 15.2) / 2.4);
+  document.getElementById("dl-b").style.width = (ease(dp) * 100).toFixed(1) + "%";
+  document.getElementById("dl-p").textContent = Math.round(ease(dp) * 100) + "%";
+  /* step 3: key typed, then activated */
+  const kc = Math.floor(clamp((time - 17.9) / 1.7) * KEY.length);
+  document.getElementById("key").textContent = KEY.slice(0, kc);
+  document.getElementById("ok").style.opacity = clamp((time - 19.8) / .4);
+};
+window.DURATION = 37;
+window.render(0);
+}
+</script>
+</body>
+</html>

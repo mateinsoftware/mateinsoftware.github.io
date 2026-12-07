@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matein Software Systems</title>
+<meta name="description" content="Matein Software Systems: software for dental clinics, laboratories, maternity clinics, municipalities, contractors and CAD/CAM workshops.">
+<link rel="icon" type="image/svg+xml" href="logo/mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/favicon-32.png">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="" data-page="home">
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Matein Software Systems</p>
+    <h1 class="display" data-i18n="hero.title">Software that runs your business.</h1>
+    <p class="lead" data-i18n="hero.lead">Accounting, inventory, clinics and HR. Download the app you need and start working today.</p>
+    <div class="actions">
+      <a class="pill blue" href="#products" data-i18n="hero.explore">Explore products</a>
+      <a class="pill line" href="#download-center" data-i18n="hero.goto">Go to downloads</a>
+    </div>
+    <div class="stage">
+      <div id="hero-device"></div>
+      <div class="callout" id="hero-callout"></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" id="strip" aria-label="Products"></div>
+
+<section class="band alt" id="products">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2" data-i18n="products.title">Our products</h2>
+        <p class="sub" data-i18n="products.sub">Each app installs on Windows and macOS and starts with a free 30-day trial.</p>
+      </div>
+      <a class="more" href="#download-center" data-i18n="products.seeall">See all downloads</a>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by industry" data-i18n-label="filter.label"></div>
+    <div class="grid" id="cards"></div>
+    <p class="note" data-i18n="products.note">Product names, versions and details on this site are sample content.</p>
+  </div>
+</section>
+
+<section class="band dark" id="tour">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2" data-i18n="video.title">See Matein in action.</h2>
+        <p class="sub" data-i18n="video.sub">A short tour of our programs and how to get started.</p>
+      </div>
+    </div>
+    <div class="vbox">
+      <video id="tour-video" playsinline preload="metadata"></video>
+      <button class="vplay" id="vplay" type="button"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+    </div>
+    <p class="vnote" data-i18n="video.note">The video has no sound.</p>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2" data-i18n="install.title">Up and running in three steps.</h2>
+        <p class="sub" data-i18n="install.sub">No server to set up. Install on the computers you work on and sign in.</p>
+      </div>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band alt" id="download-center">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2" data-i18n="dc.title">Download center</h2>
+        <p class="sub" data-i18n="dc.sub">The latest version of every Matein app. Older versions and release notes are on each product page.</p>
+      </div>
+    </div>
+    <div class="panel scroll">
+      <table class="stack">
+        <thead><tr><th data-i18n="th.product">Product</th><th data-i18n="th.version">Version</th><th data-i18n="th.platforms">Platforms</th><th class="n" data-i18n="th.size">Size</th><th class="n" data-i18n="th.released">Released</th><th class="n"></th></tr></thead>
+        <tbody id="dl-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="support">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2" data-i18n="sup.title">We're here to help.</h2>
+        <p class="sub" data-i18n="sup.sub">Guides for installing and activating your software, and a team that answers.</p>
+      </div>
+    </div>
+    <div class="support" id="support-cards"></div>
+  </div>
+</section>
+
+<section class="band alt close center">
+  <div class="wrap">
+    <h2 class="h2" data-i18n="close.title">Find the right tool for your team.</h2>
+    <p class="lead" data-i18n="close.lead">Try any Matein app free for 30 days.</p>
+    <div class="actions">
+      <a class="pill blue" href="#products" data-i18n="close.btn">Browse products</a>
+    </div>
+  </div>
+</section>
+</main>
+<script src="js/products.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/site.js"></script>
+<script src="js/home.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>
