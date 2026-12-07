@@ -30,10 +30,15 @@ const setLang = c => { try { localStorage.setItem("matein-lang", c); } catch (e)
 const P = D.products.map(p => {
   const o = I.products[lang] && I.products[lang][p.id];
   if (!o) return p;
+  /* o[6], optional: { trial, stats: [labels], gallery: [captions], pricing } */
+  const x = o[6] || {};
   return { ...p, tagline: o[0], headline: o[1], description: o[2],
-    highlights: p.highlights.map((h, i) => o[3][i] ? { title: o[3][i][0], text: o[3][i][1] } : h),
+    highlights: p.highlights.map((h, i) => o[3][i] ? { ...h, title: o[3][i][0], text: o[3][i][1] } : h),
     features: p.features.map((f, i) => o[4][i] ? { ...f, title: o[4][i][0], text: o[4][i][1] } : f),
-    faq: o[5] || p.faq };
+    faq: o[5] || p.faq,
+    trial: x.trial || p.trial, pricing: x.pricing || p.pricing,
+    stats: p.stats && p.stats.map((s, i) => [s[0], (x.stats || [])[i] || s[1]]),
+    gallery: p.gallery && p.gallery.map((g, i) => [g[0], (x.gallery || [])[i] || g[1]]) };
 });
 /* fixed text in the HTML: data-i18n="key" */
 document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
