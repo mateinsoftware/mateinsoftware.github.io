@@ -56,6 +56,8 @@ const ICONS = {
   bell: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   menu: '<path d="M4 8h16M4 16h16"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   down: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
@@ -163,10 +165,19 @@ header.innerHTML = `<div class="wrap">
 ${langSel("lang-header")}
 </nav>
 <button class="icon-btn" id="open-search" aria-label="${t("nav.search")}">${icon("search")}</button>
+<button class="icon-btn" id="theme-btn" type="button"></button>
 <button class="icon-btn menu-btn" id="open-menu" aria-label="${t("nav.menu")}" aria-expanded="false">${icon("menu")}</button>
 <a class="pill blue sm" href="${ROOT}index.html#download-center">${t("nav.download")}</a>
 </div>`;
 document.body.prepend(header);
+
+/* light / dark: follows the device until the visitor picks one; the choice is kept in localStorage */
+const root = document.documentElement, tb = header.querySelector("#theme-btn");
+const isDark = () => (root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+const paintTheme = () => { const d = isDark(), l = t(d ? "theme.light" : "theme.dark"); tb.innerHTML = icon(d ? "sun" : "moon"); tb.setAttribute("aria-label", l); tb.title = l; };
+tb.addEventListener("click", () => { root.dataset.theme = isDark() ? "light" : "dark"; try { localStorage.setItem("matein-theme", root.dataset.theme); } catch (e) {} paintTheme(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", paintTheme);
+paintTheme();
 
 const mega = header.querySelector("#mega"), pb = header.querySelector("#nav-products"), mb = header.querySelector("#open-menu");
 const setMega = o => { mega.classList.toggle("open", o); pb.setAttribute("aria-expanded", o); };
