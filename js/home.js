@@ -5,7 +5,9 @@ const $ = id => document.getElementById(id);
 const first = P[0], phoneApp = P[1] || P[0];
 document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
 
-$("hero-device").innerHTML = window.device(first, phoneApp);
+/* a real screen when the first program has one, otherwise the drawn laptop and phone */
+const img = (src, alt, lazy = true) => `<img src="${window.M.ROOT}${esc(src)}" alt="${esc(alt)}" width="1980" height="1200"${lazy ? ' loading="lazy"' : ""} decoding="async">`;
+$("hero-device").innerHTML = first.hero ? `<div class="screen">${img(first.hero, first.name, false)}</div>` : window.device(first, phoneApp);
 $("hero-callout").innerHTML = `<div><b dir="ltr">${esc(first.name)} ${esc(first.version)}</b><span>${esc(t("callout.sub"))}</span></div><a class="pill blue sm" href="${url(first)}#get">${t("card.download")}</a>`;
 
 /* catalog */
@@ -14,7 +16,7 @@ $("cards").innerHTML = P.map(p => `<article class="card" data-cat="${esc(p.categ
 <h3>${esc(p.name)}</h3>
 <p>${esc(p.tagline)}</p>
 <div class="row"><a class="more" href="${url(p)}">${t("card.learn")}</a>${p.soon ? `<span class="muted">${t("soon")}</span>` : `<a class="more" href="${url(p)}#get">${t("card.download")}</a>`}</div>
-<div class="shot">${window.shot(p, [0, 0, 960, 420])}</div>
+<div class="shot">${p.hero ? img(p.hero, p.name) : window.shot(p, [0, 0, 960, 420])}</div>
 </article>`).join("");
 
 const cats = ["All", ...D.categories];

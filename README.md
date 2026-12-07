@@ -46,3 +46,16 @@ the release-asset URL in the `file` field in `js/products.js`.
 - للنشر: Settings › Pages › Deploy from a branch › main.
 - اللغات: الإنجليزية والعربية والعبرية. النصوص العربية والعبرية في ملف `js/i18n.js`.
 - الفيديو التوضيحي بالعربية في مجلد `video/`، ويمكن إعادة إنتاجه بعد تعديل النصوص (انظر Motion and video أعلاه).
+
+## DentaCare: live demo, screens and 3D viewer
+
+- `demo/dentacare.html` runs DentaCare's screens in the browser on made-up data (logins `admin / admin123` and `reception / 1234`). The product page embeds it, and it also opens on its own.
+- `img/dentacare/` holds screenshots taken from that demo. They are used in the hero, the highlights and the screens gallery.
+- `js/tooth3d.js` draws the 3D molar in the DICOM / STL section. It loads `vendor/three.min.js` (three.js r128, MIT license in `vendor/three-LICENSE.txt`) only when the section comes into view.
+- Optional fields in `js/products.js` turn these sections on for any product: `hero`, `demo`, `logins`, `viewer3d`, `gallery`, `stats`, `pricing`, `trial`, `whatsapp`, and `img` on a highlight. Their Arabic and Hebrew text goes in the seventh item of the product's entry in `js/i18n.js`.
+
+## ديمو DentaCare والواجهات والعارض ثلاثي الأبعاد
+
+- `demo/dentacare.html` نسخة تعمل في المتصفح ببيانات وهمية، مدمجة في صفحة البرنامج ويمكن فتحها وحدها.
+- `img/dentacare/` صور الواجهات مأخوذة من هذه النسخة.
+- لتفعيل نفس الأقسام لبرنامج آخر أضف له الحقول الاختيارية المذكورة أعلاه في `js/products.js`.

@@ -4,7 +4,7 @@
 const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!reduce && "IntersectionObserver" in window) {
   document.documentElement.classList.add("motion");
-  const targets = document.querySelectorAll(".head, .card, .step, .sup, .feat, .plat, .slide, .panel, .vbox, .notes, .close .wrap");
+  const targets = document.querySelectorAll(".head, .card, .step, .sup, .feat, .plat, .slide, .panel, .vbox, .notes, .stat, .gshot, .close .wrap");
   const show = el => {
     el.classList.add("in");
     /* the stagger delay must not slow down later hover effects */
