@@ -23,6 +23,8 @@ window.MATEIN = {
       description: "Book appointments, chart treatments tooth by tooth and bill visits from one place. Built for dental clinics of any size.",
       version: "3.2.0", released: "2026-12-07",
       platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/DentaCare-Setup-3.2.0.exe", size: "38.0 MB", req: "Windows 10 or 11, 64-bit" }],
+      /* real dashboard shown inside the laptop (home page and product page) */
+      screen: "img/dentacare-dashboard.jpg",
       mock: { kpis: [["Today's patients", "24"], ["Chairs in use", "5"], ["Payments due", "7"]], rows: ["Cleaning", "Filling", "Check-up", "Root canal"] },
       highlights: [
         { title: "A dental chart for every patient.", text: "Record treatments, X-rays and notes on an interactive tooth chart." },

@@ -138,7 +138,7 @@ function phone(p) {
 window.device = (p, q = p) => `<svg viewBox="0 0 1200 720" role="img" aria-label="${esc(p.name)} running on a laptop and ${esc(q.name)} on a phone">
 <ellipse cx="560" cy="672" rx="520" ry="16" fill="var(--ink)" opacity=".07"/>
 <rect x="150" y="20" width="820" height="560" rx="26" fill="var(--bezel)"/>
-<svg x="168" y="38" width="784" height="490" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice">${screen(p)}</svg>
+${p.screen ? `<image href="${ROOT}${esc(p.screen)}" x="168" y="38" width="784" height="490" preserveAspectRatio="xMidYMid slice"/>` : `<svg x="168" y="38" width="784" height="490" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice">${screen(p)}</svg>`}
 <rect x="168" y="528" width="784" height="34" fill="var(--bezel)"/>
 <path d="M70 580h980v14c0 22-30 40-70 40H140c-40 0-70-18-70-40z" fill="var(--metal)"/>
 <path d="M70 580h980v8H70z" fill="var(--metal2)"/>
