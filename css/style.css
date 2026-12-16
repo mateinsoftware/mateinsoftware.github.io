@@ -78,6 +78,7 @@ p{margin:0}
 /* product tile (Autodesk-style lettered icon) */
 .tile{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c,#1d1d1f);color:#fff;font:700 17px/1 var(--display);letter-spacing:-.02em}
 .tile.lg{width:76px;height:76px;border-radius:20px;font-size:29px}
+.tile.logo{background:none;overflow:hidden;padding:0}.tile.logo img{width:100%;height:100%;object-fit:cover;display:block}.strip .tile.logo{border-radius:22%}
 
 /* pills */
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:9999px;font-size:17px;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none}
