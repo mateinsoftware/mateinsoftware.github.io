@@ -170,6 +170,22 @@ ${langSel("lang-header")}
 <a class="pill blue sm" href="${ROOT}index.html#download-center">${t("nav.download")}</a>
 </div>`;
 document.body.prepend(header);
+/* ambience: animated background, scroll progress, pointer glow on cards */
+if (document.body.dataset.page !== "video") {
+  const fx = document.createElement("div"); fx.className = "bgfx"; fx.setAttribute("aria-hidden", "true"); fx.innerHTML = "<i></i><i></i><i></i>";
+  const bar = document.createElement("div"); bar.className = "progress"; bar.setAttribute("aria-hidden", "true");
+  document.body.prepend(fx, bar);
+  let raf = 0;
+  const prog = () => { raf = 0; const h = document.documentElement.scrollHeight - innerHeight; bar.style.setProperty("--p", h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0); };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(prog); }, { passive: true });
+  addEventListener("resize", prog); prog();
+  document.addEventListener("pointermove", e => {
+    const el = e.target.closest && e.target.closest(".card,.sup,.slide,.plat,.step,.feat");
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+}
 
 /* light / dark: follows the device until the visitor picks one; the choice is kept in localStorage */
 const root = document.documentElement, tb = header.querySelector("#theme-btn");
