@@ -54,7 +54,7 @@ window.MATEIN = {
         { icon: "lock", title: "Permissions and change log", text: "Choose what each user sees, and know who changed what and when." },
         { icon: "cloud", title: "Backup", text: "Local backups, and an optional daily copy to the clinic's own Google Drive." }
       ],
-      faq: [["Can several dentists use it?", "Yes. Each dentist has their own calendar and patients, and reception can book for everyone."],
+      faq: [["Can several dentists use it?", "Yes. Each appointment and treatment carries the dentist's name, the program prevents clashes in their schedule, and every user has their own permissions."],
             ["Does it need the internet?", "No. It works and activates without the internet. It is only needed for optional features such as sending on WhatsApp and backing up to Google Drive, and for using the phone app outside the clinic."],
             ["What happens when the trial ends?", "The program asks for an activation key, and your data stays saved."]]
     },
