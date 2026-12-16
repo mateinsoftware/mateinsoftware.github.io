@@ -29,9 +29,20 @@ window.MATEIN = {
       /* real dashboard shown inside the laptop (home page and product page) */
       screen: "img/dentacare-dashboard.jpg",
       mock: { kpis: [["Today's patients", "24"], ["Appointments", "18"], ["Payments due", "7"]], rows: ["Cleaning", "Filling", "Check-up", "Root canal"] },
+      phoneShot: "img/dentacare/phone-today.jpg",
+      brochure: { file: "downloads/DentaCare-Brochure-AR.pdf", label: "Download the brochure (PDF)", meta: "6 pages, 1.4 MB, in Arabic" },
+      shots: { title: "The real program.", note: "Real screenshots with made-up data.", items: [
+        { img: ["img/dentacare/dashboard.jpg"], size: [[1600, 900]], wide: true, cap: "Dashboard: today's appointments, revenue and debts on one screen.", alt: ["DentaCare dashboard with today's appointments, monthly revenue, patient debts and a revenue chart"] },
+        { img: ["img/dentacare/chart.jpg"], size: [[1600, 900]], cap: "The dental chart and treatment plan for each patient.", alt: ["DentaCare tooth chart with treatments marked on the teeth and the treatment plan table"] },
+        { img: ["img/dentacare/debts.jpg"], size: [[1600, 782]], cap: "Debts: the amount, its age, the last payment and the next due date.", alt: ["DentaCare debts page with each patient's balance, debt age, last payment and next due date"] },
+        { img: ["img/dentacare/model3d.jpg"], size: [[1000, 725]], cap: "3D STL models inside the patient's file.", alt: ["A 3D tooth model opened from an STL file in DentaCare"] },
+        { img: ["img/dentacare/phone-today.jpg", "img/dentacare/phone-patient.jpg"], size: [[540, 1200], [540, 1200]], phones: true, cap: "The phone app for dentists and staff.", alt: ["DentaCare phone app: today's appointments", "DentaCare phone app: a patient's file"] }] },
+      day: { title: "A patient's day at the clinic.", steps: [["cal", "Appointment", "Book with the dentist; the program prevents clashes in their schedule."], ["tooth", "Treatment", "Click the tooth on the chart and the price is filled in from your price list."], ["bank", "Payment", "Cash, card, transfer or cheque; the balance is worked out by itself."], ["bell", "Follow-up", "A WhatsApp reminder of the appointment or the debt. The program prepares the message and you send it."]] },
+      data: { title: "Your data is protected.", cards: [["lock", "It stays with you", "The data is on the clinic's computer and is not uploaded to a server of ours."], ["clock", "Automatic backup", "When the program closes, and the last 10 copies are kept on the computer."], ["cloud", "Google Drive, if you want", "A daily copy to the clinic's own account, X-rays included."]] },
+      start: { title: "Start in three steps.", steps: [["down", "Install", "Download the program and start the trial right away."], ["clock", "Try", "30 days with every feature."], ["key", "Activate", "Send the computer ID from the program on WhatsApp, and paste the key you receive."]] },
       metaDesc: "Works without the internet. Appointments, treatments, payments and reports, with an annual subscription or a lifetime licence. Free 30-day trial.",
       whatsapp: { number: "972569934309", shown: "+972 56-993-4309", text: "Hello, I'd like to know more about DentaCare" },
-      licence: { title: "Choose what suits your clinic.", note: "Both come after a full free 30-day trial. For prices, message us on WhatsApp.",
+      licence: { title: "Choose what suits your clinic.", shared: "Both licences include the extra computers and phones connected to the main computer.", note: "Both come after a full free 30-day trial. For prices, message us on WhatsApp.",
         cards: [["Annual subscription", "All features for one year. When it ends you have a week's grace to renew; after that the program works read-only and your data stays saved."],
                 ["Lifetime licence", "Pay once and it never expires. Tied to the clinic's main computer."]] },
       highlights: [
@@ -52,11 +63,13 @@ window.MATEIN = {
         { icon: "user", title: "Salaries and dentists' shares", text: "Monthly salaries and advances, and each dentist's share of their treatments." },
         { icon: "chart", title: "Reports", text: "Income, expenses and net profit for any period." },
         { icon: "lock", title: "Permissions and change log", text: "Choose what each user sees, and know who changed what and when." },
-        { icon: "cloud", title: "Backup", text: "Local backups, and an optional daily copy to the clinic's own Google Drive." }
+        { icon: "cloud", title: "Backup", text: "Restore from a local copy or from Google Drive." }
       ],
       faq: [["Can several dentists use it?", "Yes. Each appointment and treatment carries the dentist's name, the program prevents clashes in their schedule, and every user has their own permissions."],
             ["Does it need the internet?", "No. It works and activates without the internet. It is only needed for optional features such as sending on WhatsApp and backing up to Google Drive, and for using the phone app outside the clinic."],
-            ["What happens when the trial ends?", "The program asks for an activation key, and your data stays saved."]]
+            ["What happens when the trial ends?", "The program asks for an activation key, and your data stays saved."],
+            ["How do I move to a new computer?", "Restore the backup on it, X-rays included, and contact us for a new key."],
+            ["Does it work on more than one computer in the clinic?", "Yes. A main computer, extra computers and phones on one network, under the main computer's licence."]]
     },
     {
       id: "municipality", logo: "img/logos/municipality.png", abbr: "Mu", name: "Matein Municipality", category: "Government", color: "#3a5ccc", kind: "ledger", isNew: false,

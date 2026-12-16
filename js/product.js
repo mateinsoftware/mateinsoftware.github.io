@@ -14,13 +14,17 @@ const waUrl = W ? `https://wa.me/${W.number}?text=${encodeURIComponent(tr(W.text
 const waBtn = (cls = "pill wa") => W ? `<a class="${cls}" href="${esc(waUrl)}" target="_blank" rel="noopener">${waIcon} ${esc(t("p.wa"))}</a>` : "";
 const waNum = W ? `<a class="wa-num" dir="ltr" href="${esc(waUrl)}" target="_blank" rel="noopener">${esc(W.shown)}</a>` : "";
 const L = p.licence;
+const BR = p.brochure;
+const broch = BR ? `<div class="broch"><a class="pill line" href="${ROOT}${esc(BR.file)}" target="_blank" rel="noopener">${icon("doc").replace("<svg", '<svg width="18" height="18"')} ${esc(tr(BR.label))}</a><span class="muted small">${esc(tr(BR.meta))}</span></div>` : "";
+const steps = (list, cls = "") => `<div class="steps ${cls}">${list.map(x => `<div class="step">${icon(x[0])}<h3>${esc(tr(x[1]))}</h3><p>${esc(tr(x[2]))}</p></div>`).join("")}</div>`;
+const SH = p.shots;
 const mail = `<a class="pill line" dir="ltr" href="mailto:${esc(window.M.D.email)}">${esc(window.M.D.email)}</a>`;
 
 /* local product navigation, under the global bar */
 const lnav = document.createElement("div");
 lnav.className = "lnav";
 lnav.innerHTML = `<div class="wrap"><span class="name">${esc(p.name)}</span>
-<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a><a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
+<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a>${SH ? `<a href="#shots">${t("p.shots")}</a>` : ""}<a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
 <a class="pill blue sm" href="#get">${t("nav.download")}</a></div>`;
 document.querySelector(".gnav").after(lnav);
 
@@ -41,7 +45,7 @@ main.innerHTML = `
 ${p.video ? `
 <section class="band" id="video"><div class="wrap">
   <div class="head"><div><h2 class="h2">${esc(tr(p.video.title))}</h2><p class="sub">${esc(tr(p.video.sub))}</p></div></div>
-  <div class="vbox pvid"><video controls playsinline preload="none" poster="${ROOT}${esc(p.video.poster)}" src="${ROOT}${esc(p.video.src)}"></video></div>
+  <div class="vbox pvid"><video controls playsinline preload="none" poster="${ROOT}${esc(p.video.poster)}" src="${ROOT}${esc(p.video.src)}"></video></div>${broch}
 </div></section>` : ""}
 
 <section class="band alt" id="highlights"><div class="wrap">
@@ -50,11 +54,23 @@ ${p.video ? `
   <div class="ctrls"><button id="prev" aria-label="${t("p.prev")}">${icon("left")}</button><button id="next" aria-label="${t("p.next")}">${icon("right")}</button></div>
 </div></section>
 
+${SH ? `<section class="band" id="shots"><div class="wrap">
+  <div class="head"><div><h2 class="h2">${esc(tr(SH.title))}</h2><p class="sub">${esc(tr(SH.note))}</p></div></div>
+  <div class="shots">${SH.items.map(it => `<figure class="sh${it.wide ? " wide" : ""}${it.phones ? " phones" : ""}"><div class="pair">${it.img.map((src, i) => `<a href="${ROOT}${esc(src)}" target="_blank" rel="noopener"><img src="${ROOT}${esc(src)}" width="${it.size[i][0]}" height="${it.size[i][1]}" alt="${esc(tr(it.alt[i]))}" loading="lazy" decoding="async"></a>`).join("")}</div><figcaption>${esc(tr(it.cap))}</figcaption></figure>`).join("")}</div>
+</div></section>` : ""}
+${p.day ? `<section class="band" id="day"><div class="wrap">
+  <div class="head"><h2 class="h2">${esc(tr(p.day.title))}</h2></div>
+  ${steps(p.day.steps, "four")}
+</div></section>` : ""}
 <section class="band" id="features"><div class="wrap">
   <div class="head"><div><h2 class="h2">${esc(t("p.everything", { name: p.name }))}</h2><p class="sub">${esc(p.tagline)}</p></div></div>
   <div class="feats four" style="--c:${p.color}">${p.features.map(f => `<div class="feat">${icon(f.icon)}<h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join("")}</div>
 </div></section>
 
+${p.data ? `<section class="band" id="data"><div class="wrap">
+  <div class="head"><h2 class="h2">${esc(tr(p.data.title))}</h2></div>
+  ${steps(p.data.cards)}
+</div></section>` : ""}
 <section class="band alt" id="specs"><div class="wrap">
   <div class="head"><div><h2 class="h2">${t("p.specs")}</h2><p class="sub">${esc(t("p.req.sub", { name: p.name, v: p.version }).replace(" .", "."))}</p></div></div>
   <div class="panel scroll"><table class="stack req">
@@ -66,11 +82,12 @@ ${p.video ? `
 ${L ? `<section class="band" id="licence"><div class="wrap">
   <div class="head"><h2 class="h2">${esc(tr(L.title))}</h2></div>
   <div class="lic">${L.cards.map((c, i) => `<div class="lic-card" style="background:var(--alt)">${icon(i ? "key" : "cal")}<h3>${esc(tr(c[0]))}</h3><p>${esc(tr(c[1]))}</p></div>`).join("")}</div>
-  <p class="lic-note">${esc(tr(L.note))}</p>
+  ${L.shared ? `<p class="lic-note">${esc(tr(L.shared))}</p>` : ""}<p class="lic-note">${esc(tr(L.note))}</p>
   <div class="wa-row">${waBtn()}${waNum}</div>
 </div></section>
 ` : ""}<section class="band" id="get"><div class="wrap">
   <div class="head"><div><h2 class="h2">${esc(t("p.dl.title", { name: p.name }))}</h2><p class="sub">${t("p.dl.sub")}</p></div></div>
+  ${p.start ? `<h3 class="h3 start-t">${esc(tr(p.start.title))}</h3>${steps(p.start.steps, "start")}` : ""}
   <div class="plats">${p.platforms.map(x => `<div class="plat" style="background:var(--alt)">
     <h3>${esc(plabel(x))}</h3><p class="muted small">${esc(tr(x.req))}</p>
     ${x.file ? `<dl>${(x.version ?? p.version) ? `<dt>${t("p.version")}</dt><dd>${esc(x.version ?? p.version)}</dd>` : ""}<dt>${t("p.filesize")}</dt><dd dir="ltr">${esc(x.size)}</dd>${(x.released ? fmtDate(x.released) : date) ? `<dt>${t("p.released")}</dt><dd>${esc(x.released ? fmtDate(x.released) : date)}</dd>` : ""}</dl>${(x.notes || []).map(n => `<p class="muted small">${esc(tr(n))}</p>`).join("")}
@@ -78,7 +95,7 @@ ${L ? `<section class="band" id="licence"><div class="wrap">
     : `<p><b>${t(p.paused ? "paused" : "soon")}</b></p><p class="muted">${t(p.paused ? "p.paused.x" : "p.soon.x")}</p>${mail}`}
   </div>`).join("")}</div>
   ${p.soon ? "" : `<div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes ? p.notes.map(tr) : [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details></div>`}
-${W ? `<div class="wa-row">${waBtn()}${waNum}</div>` : ""}
+${broch}${W ? `<div class="wa-row">${waBtn()}${waNum}</div>` : ""}
 </div></section>
 
 <section class="band alt" id="faq"><div class="wrap">
@@ -92,6 +109,8 @@ ${W ? `<div class="wa-row">${waBtn()}${waNum}</div>` : ""}
 </div></section>`;
 
 /* carousel: the buttons move toward the reading start or end; arrow keys move physically */
+/* pages with the longer layout: alternate the band backgrounds in order */
+if (SH) [...main.querySelectorAll(":scope > section.band")].forEach((el, i) => el.classList.toggle("alt", i % 2 === 1));
 const rail = document.getElementById("rail");
 const w = () => rail.querySelector(".slide").offsetWidth + 20;
 const flip = dir === "rtl" ? -1 : 1;

@@ -150,7 +150,7 @@ ${p.screen ? `<image href="${ROOT}${esc(p.screen)}" x="168" y="38" width="784" h
 <path d="M70 580h980v8H70z" fill="var(--metal2)"/>
 <path d="M500 580h120v4a8 8 0 01-8 8H508a8 8 0 01-8-8z" fill="var(--metal2)"/>
 ${q.noPhone ? "" : `<rect x="938" y="232" width="232" height="460" rx="40" fill="var(--bezel)"/>
-<svg x="950" y="244" width="208" height="436" viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice"><clipPath id="ph-${q.id}"><rect width="390" height="800" rx="56"/></clipPath><g clip-path="url(#ph-${q.id})">${phone(q)}</g></svg>`}
+<svg x="950" y="244" width="208" height="436" viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice"><clipPath id="ph-${q.id}"><rect width="390" height="800" rx="56"/></clipPath><g clip-path="url(#ph-${q.id})">${q.phoneShot ? `<image href="${ROOT}${esc(q.phoneShot)}" width="390" height="800" preserveAspectRatio="xMidYMin slice"/>` : phone(q)}</g></svg>`}
 </svg>`;
 /* a cropped app window for cards and slides; region = [x,y,w,h] of the 960×600 screen */
 window.shot = (p, region = [0, 0, 960, 520]) => `<svg viewBox="${region.join(" ")}" role="img" aria-label="${esc(p.name)} screen"><clipPath id="w-${p.id}-${region[0]}-${region[1]}"><rect x="${region[0]}" y="${region[1]}" width="${region[2]}" height="${region[3] + 40}" rx="22"/></clipPath><g clip-path="url(#w-${p.id}-${region[0]}-${region[1]})">${p.screen ? `<image href="${ROOT}${esc(p.screen)}" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMin slice"/>` : screen(p)}</g><rect x="${region[0] + .5}" y="${region[1] + .5}" width="${region[2] - 1}" height="${region[3] + 40}" rx="22" fill="none" stroke="var(--line)"/></svg>`;
