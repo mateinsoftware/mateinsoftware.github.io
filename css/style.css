@@ -400,3 +400,20 @@ body[data-page=product] .bgfx i:nth-child(2){background:radial-gradient(circle,v
 .pvid{box-shadow:0 30px 70px -30px light-dark(rgba(15,42,67,.45),rgba(0,0,0,.8)),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
 .pvid video{object-fit:contain;background:#0F2A43}
 @media(max-width:600px){.pvid{border-radius:18px;margin-inline:-10px}}
+
+/* language buttons: always visible in the header */
+.langs{display:flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:9999px;margin-inline:4px 2px;background:color-mix(in srgb,var(--card) 50%,transparent)}
+.langs button{min-width:34px;height:40px;padding:0 8px;border:0;border-radius:9999px;background:none;color:var(--muted);font:600 13px/1 var(--text);cursor:pointer;letter-spacing:0}
+.langs button[lang=ar]{font:700 17px/1 "Noto Sans Arabic","SF Arabic",Tahoma,sans-serif}
+.langs button[lang=he]{font:600 14px/1 "Noto Sans Hebrew","SF Hebrew",Arial,sans-serif}
+.langs button:hover{color:var(--ink)}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gnav .langs{height:44px}
+@media(max-width:480px){
+.gnav .wrap{gap:4px;padding-inline:10px}
+.brand{font-size:0;gap:0}.brand small{display:none}
+.icon-btn{width:36px}
+.langs{margin-inline:0}
+.langs button{min-width:30px;padding:0 6px}
+.gnav .pill.sm{padding-inline:12px}
+}
