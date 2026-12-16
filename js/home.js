@@ -13,7 +13,7 @@ $("cards").innerHTML = P.map(p => `<article class="card" data-cat="${esc(p.categ
 <div class="top">${tile(p)}<div>${p.isNew ? `<span class="new">${t("card.new")}</span>` : ""}<span class="muted small">${esc(t("cat." + p.category))}</span></div></div>
 <h3>${esc(p.name)}</h3>
 <p>${esc(p.tagline)}</p>
-<div class="row"><a class="more" href="${url(p)}">${t("card.learn")}</a>${p.soon ? `<span class="muted">${t("soon")}</span>` : `<a class="more" href="${url(p)}#get">${t("card.download")}</a>`}</div>
+<div class="row"><a class="more" href="${url(p)}">${t("card.learn")}</a>${p.soon ? `<span class="muted">${t(p.paused ? "paused" : "soon")}</span>` : `<a class="more" href="${url(p)}#get">${t("card.download")}</a>`}</div>
 <div class="shot">${window.shot(p, [0, 0, 960, 420])}</div>
 </article>`).join("");
 
@@ -42,7 +42,7 @@ $("dl-rows").innerHTML = P.map(p => `<tr>
 <td data-l="${esc(t("th.platforms"))}">${esc(list([...new Set(p.platforms.map(x => x.os))]))}</td>
 <td class="n" data-l="${esc(t("th.size"))}"><span dir="ltr">${esc(p.soon ? "—" : p.platforms.map(x => x.size).join(" / "))}</span></td>
 <td class="n" data-l="${esc(t("th.released"))}">${esc(fmtDate(p.released) || "—")}</td>
-<td class="n dl">${p.soon ? `<span class="pill line sm">${t("soon")}</span>` : `<a class="pill blue sm" href="${url(p)}#get">${t("card.download")}</a>`}</td>
+<td class="n dl">${p.soon ? `<span class="pill line sm">${t(p.paused ? "paused" : "soon")}</span>` : `<a class="pill blue sm" href="${url(p)}#get">${t("card.download")}</a>`}</td>
 </tr>`).join("");
 
 /* support */

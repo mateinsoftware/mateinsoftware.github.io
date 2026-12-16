@@ -28,8 +28,8 @@ main.innerHTML = `
   <p class="kicker">${esc(p.name)}</p>
   <h1 class="display">${esc(p.headline)}</h1>
   <p class="lead">${esc(p.description)}</p>
-  <div class="actions"><a class="pill blue" href="#get">${t(p.soon ? "soon" : "p.trial")}</a><a class="pill line" href="#specs">${t("p.specs")}</a></div>
-  <p class="meta">${p.soon ? `${t("soon")} · ${esc(oses)}` : `${t("p.version")} ${esc(p.version)} · ${esc(oses)} · ${t("p.released")} ${esc(date)}`}</p>
+  <div class="actions"><a class="pill blue" href="#get">${t(p.soon ? (p.paused ? "paused" : "soon") : "p.trial")}</a><a class="pill line" href="#specs">${t("p.specs")}</a></div>
+  <p class="meta">${p.soon ? `${t(p.paused ? "paused" : "soon")} · ${esc(oses)}` : `${t("p.version")} ${esc(p.version)} · ${esc(oses)} · ${t("p.released")} ${esc(date)}`}</p>
   <div class="stage">${window.device(p)}</div>
 </div></section>
 
@@ -58,7 +58,7 @@ main.innerHTML = `
     <h3>${esc(plabel(x))}</h3><p class="muted small">${esc(tr(x.req))}</p>
     ${x.file ? `<dl>${(x.version ?? p.version) ? `<dt>${t("p.version")}</dt><dd>${esc(x.version ?? p.version)}</dd>` : ""}<dt>${t("p.filesize")}</dt><dd dir="ltr">${esc(x.size)}</dd>${date ? `<dt>${t("p.released")}</dt><dd>${esc(date)}</dd>` : ""}</dl>
     <a class="pill blue" href="${esc(dl(x))}" download>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: plabel(x) }))}</a>`
-    : `<p><b>${t("soon")}</b></p><p class="muted">${t("p.soon.x")}</p>${mail}`}
+    : `<p><b>${t(p.paused ? "paused" : "soon")}</b></p><p class="muted">${t(p.paused ? "p.paused.x" : "p.soon.x")}</p>${mail}`}
   </div>`).join("")}</div>
   ${p.soon ? "" : `<div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes || [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details></div>`}
 </div></section>

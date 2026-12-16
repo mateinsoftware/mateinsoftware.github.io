@@ -88,8 +88,8 @@ window.MATEIN = {
       tagline: "Projects, sites and costs for contractors.",
       headline: "Every site, under control.",
       description: "Plan projects, track materials and labor on each site, and compare costs with the budget as work goes on.",
-      version: "2.3", released: "2026-12-07",
-      platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/SmartCon_Setup_V2.3.exe", size: "33.4 MB", req: "Windows 10 or 11, 64-bit" }],
+      version: "", released: "", soon: true, paused: true,
+      platforms: [{ os: "Windows", file: "", size: "", req: "Windows 10 or 11, 64-bit" }],
       mock: { title: "Projects", kpis: [["Active projects", "14"], ["Sites", "9"], ["Over budget", "2"]], chart: "Spending this week", rows: ["Cement 50 kg", "Steel rebar 12 mm", "Sand m³", "Concrete blocks", "Tiles m²", "Paint 18 L"] },
       highlights: [
         { title: "Budget against actual, live.", text: "See what each project has spent against its budget at any moment." },
