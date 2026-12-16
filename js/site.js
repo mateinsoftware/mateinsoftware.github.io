@@ -3,18 +3,17 @@
 const D = window.MATEIN, I = window.MATEIN_I18N;
 const ROOT = document.body.dataset.root || "";
 
-/* ---------- language: ?lang=ar in the address, else the saved choice, else the browser's language ---------- */
+/* ---------- language: ?lang=ar in the address, else the saved choice, else Arabic (the site's default) ---------- */
 const codes = I.langs.map(l => l[0]);
 let lang = "";
 try { lang = new URLSearchParams(location.search).get("lang") || ""; } catch (e) {}
 if (codes.includes(lang)) { try { localStorage.setItem("matein-lang", lang); } catch (e) {} }
 else { try { lang = localStorage.getItem("matein-lang") || ""; } catch (e) {} }
-if (!codes.includes(lang)) lang = (navigator.language || "en").slice(0, 2).toLowerCase();
-if (!codes.includes(lang)) lang = "en";
+if (!codes.includes(lang)) lang = "ar";
 const dir = I.langs.find(l => l[0] === lang)[2];
 document.documentElement.lang = lang;
 document.documentElement.dir = dir;
-if (lang !== "en") {
+if (lang !== "en" && !document.querySelector('link[href*="Noto+Sans+' + (lang === "ar" ? "Arabic" : "Hebrew") + '"]')) {
   const fl = document.createElement("link");
   fl.rel = "stylesheet";
   fl.href = "https://fonts.googleapis.com/css2?family=" + (lang === "ar" ? "Noto+Sans+Arabic" : "Noto+Sans+Hebrew") + ":wght@400;500;600;700&display=swap";
@@ -25,7 +24,14 @@ const tr = x => (I.ph[lang] && I.ph[lang][x]) || x;
 const locale = lang === "ar" ? "ar-u-nu-latn" : lang;
 const fmtDate = iso => { if (!iso) return ""; const [y, m, d] = iso.split("-").map(Number); return new Intl.DateTimeFormat(locale, { year: "numeric", month: "short", day: "numeric" }).format(new Date(y, m - 1, d)); };
 const list = a => { try { return new Intl.ListFormat(locale, { type: "conjunction" }).format(a); } catch (e) { return a.join(", "); } };
-const setLang = c => { try { localStorage.setItem("matein-lang", c); } catch (e) {} const u = new URL(location.href); u.searchParams.set("lang", c); location.href = u.toString(); };
+/* switching keeps the visitor on the same page and section */
+const setLang = c => {
+  try { localStorage.setItem("matein-lang", c); } catch (e) {}
+  const u = new URL(location.href); u.searchParams.set("lang", c);
+  if (!u.hash) { const sec = [...document.querySelectorAll("main section[id]")].filter(x => x.getBoundingClientRect().top < innerHeight * .4).pop(); if (sec && scrollY > 80) u.hash = sec.id; }
+  location.href = u.toString();
+};
+const SHORT = { ar: "ع", en: "EN", he: "עב" };
 /* products with this language's text laid over the English */
 const P = D.products.map(p => {
   const o = I.products[lang] && I.products[lang][p.id];
@@ -151,7 +157,7 @@ window.shot = (p, region = [0, 0, 960, 520]) => `<svg viewBox="${region.join(" "
 
 /* ---------- header ---------- */
 const side = `<div class="mega-side"><h4>${t("mega.side")}</h4><a href="${ROOT}index.html#download-center">${t("mega.all")}</a><a href="${ROOT}index.html#install">${t("mega.how")}</a><a href="${ROOT}index.html#support">${t("nav.support")}</a><a href="${ROOT}index.html#products">${t("mega.allp")}</a></div>`;
-const langSel = id => `<select class="lang" id="${id}" aria-label="${t("nav.lang")}">${I.langs.map(l => `<option value="${l[0]}"${l[0] === lang ? " selected" : ""}>${l[1]}</option>`).join("")}</select>`;
+const langBtns = `<div class="langs" role="group" aria-label="${t("nav.lang")}">${["ar", "en", "he"].map(c => I.langs.find(l => l[0] === c)).filter(Boolean).map(l => `<button type="button" data-lang="${l[0]}" lang="${l[0]}" aria-label="${l[1]}" title="${l[1]}" aria-pressed="${l[0] === lang}">${SHORT[l[0]] || l[0].toUpperCase()}</button>`).join("")}</div>`;
 const header = document.createElement("header");
 header.className = "gnav";
 header.innerHTML = `<div class="wrap">
@@ -162,8 +168,8 @@ header.innerHTML = `<div class="wrap">
 <a href="${ROOT}index.html#download-center">${t("nav.downloads")}</a>
 <a href="${ROOT}index.html#install">${t("nav.install")}</a>
 <a href="${ROOT}index.html#support">${t("nav.support")}</a>
-${langSel("lang-header")}
 </nav>
+${langBtns}
 <button class="icon-btn" id="open-search" aria-label="${t("nav.search")}">${icon("search")}</button>
 <button class="icon-btn" id="theme-btn" type="button"></button>
 <button class="icon-btn menu-btn" id="open-menu" aria-label="${t("nav.menu")}" aria-expanded="false">${icon("menu")}</button>
@@ -243,17 +249,25 @@ f.innerHTML = `<div class="wrap"><div class="fcols">
 </div><div class="fbot"><span>${esc(t("foot.rights", { y: D.year, co: D.company }))} · ${esc(D.tagline)}</span><span class="flangs">${I.langs.map(l => l[0] === lang ? `<b>${l[1]}</b>` : `<button type="button" data-lang="${l[0]}" lang="${l[0]}">${l[1]}</button>`).join("")}</span></div></div>`;
 document.body.append(f);
 f.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-header.querySelector("#lang-header").addEventListener("change", e => setLang(e.target.value));
+header.querySelectorAll(".langs [data-lang]").forEach(b => b.addEventListener("click", () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }));
 
 /* if this browser cannot store the choice, carry ?lang= on links between pages */
 let saved = false;
 try { saved = localStorage.getItem("matein-lang") === lang; } catch (e) {}
-if (!saved && lang !== "en") document.addEventListener("DOMContentLoaded", () => {
+if (!saved && lang !== "ar") document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll('a[href*=".html"]').forEach(a => {
     const h = a.getAttribute("href"); if (/^https?:/.test(h) || h.includes("lang=")) return;
     const [p, hash] = h.split("#"); a.setAttribute("href", p + (p.includes("?") ? "&" : "?") + "lang=" + lang + (hash ? "#" + hash : ""));
   });
 });
 
+/* page title and description in the visitor's language; then show the page (hidden while switching from the Arabic markup) */
+{
+  const md = document.querySelector('meta[name="description"]');
+  const pg = document.body.dataset.page, pr = document.body.dataset.product && P.find(x => x.id === document.body.dataset.product);
+  if (pg === "home") { document.title = "Matein Software Systems | " + t("hero.title"); if (md) md.content = t("meta.desc"); }
+  else if (pr && md) md.content = pr.tagline;
+  document.documentElement.classList.remove("i18n-wait");
+}
 window.M = { D, P, esc, url, icon, tile, ROOT, t, tr, lang, dir, fmtDate, list };
 }
