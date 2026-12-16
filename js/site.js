@@ -172,13 +172,22 @@ ${langSel("lang-header")}
 document.body.prepend(header);
 /* ambience: animated background, scroll progress, pointer glow on cards */
 if (document.body.dataset.page !== "video") {
-  const fx = document.createElement("div"); fx.className = "bgfx"; fx.setAttribute("aria-hidden", "true"); fx.innerHTML = "<i></i><i></i><i></i>";
+  const fx = document.createElement("div"); fx.className = "bgfx"; fx.setAttribute("aria-hidden", "true"); fx.innerHTML = "<i></i><i></i><i></i><i></i>";
+  const prod = document.body.dataset.product && P.find(x => x.id === document.body.dataset.product);
+  if (prod) document.documentElement.style.setProperty("--pc", prod.color);
   const bar = document.createElement("div"); bar.className = "progress"; bar.setAttribute("aria-hidden", "true");
   document.body.prepend(fx, bar);
   let raf = 0;
   const prog = () => { raf = 0; const h = document.documentElement.scrollHeight - innerHeight; bar.style.setProperty("--p", h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0); };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(prog); }, { passive: true });
   addEventListener("resize", prog); prog();
+  /* a soft light that follows the pointer, eased */
+  const orb = fx.lastElementChild;
+  let tx = innerWidth * .6, ty = innerHeight * .35, cx = tx, cy = ty, moving = 0;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const step = () => { cx += (tx - cx) * .06; cy += (ty - cy) * .06; orb.style.setProperty("--fx", cx + "px"); orb.style.setProperty("--fy", cy + "px"); moving = Math.abs(tx - cx) + Math.abs(ty - cy) > .5 ? requestAnimationFrame(step) : 0; };
+  step();
+  if (!still) addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; if (!moving) moving = requestAnimationFrame(step); }, { passive: true });
   document.addEventListener("pointermove", e => {
     const el = e.target.closest && e.target.closest(".card,.sup,.slide,.plat,.step,.feat");
     if (!el) return;
