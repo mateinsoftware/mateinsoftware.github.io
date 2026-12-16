@@ -58,10 +58,10 @@ $("support-cards").innerHTML = sup.map(s => `<div class="sup">${icon(s[0])}<h3>$
 const chip = (p, copy) => `<a class="${copy ? "copy" : ""}" href="${url(p)}"${copy ? ' aria-hidden="true" tabindex="-1"' : ""}>${tile(p)}${esc(p.name)}</a>`;
 $("strip").innerHTML = `<div class="track">${P.map(p => chip(p, false)).join("")}${P.map(p => chip(p, true)).join("")}</div>`;
 
-/* video tour: Arabic, sound-free */
+/* video tour: Arabic, with music */
 const v = $("tour-video"), vp = $("vplay");
-v.poster = window.M.ROOT + "video/poster-ar.jpg";   /* one Arabic video for every language */
-v.src = window.M.ROOT + "video/matein-tour-ar.mp4";
+v.poster = window.M.ROOT + "video/poster-ar.jpg?v=11";   /* one Arabic video for every language */
+v.src = window.M.ROOT + "video/matein-tour-ar.mp4?v=11";
 vp.setAttribute("aria-label", t("video.play"));
 vp.addEventListener("click", () => {
   vp.hidden = true; v.controls = true;
