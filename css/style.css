@@ -431,3 +431,25 @@ body[data-page=product] .bgfx i:nth-child(2){background:radial-gradient(circle,v
 .plat details.sha{margin-top:12px;font-size:14px}
 .plat details.sha summary{cursor:pointer;color:var(--link)}
 .plat details.sha code{display:block;margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--card);font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;text-align:left}
+/* DentaCare: brochure, screenshots, step rows */
+.broch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sh{margin:0;background:var(--card);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.sh.wide{grid-column:1/-1}
+.sh .pair{display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.sh .pair a{display:block;flex:1 1 0;min-width:0}
+.sh img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.sh.phones .pair a{flex:0 1 46%;max-width:210px}
+.sh.phones img{border-radius:20px}
+.sh figcaption{font-size:15px;line-height:1.5;color:var(--muted);padding:0 4px 2px}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps .step{padding:24px 22px}
+.steps .step svg{width:34px;height:34px;margin-bottom:14px;color:var(--pc,var(--blue))}
+.steps .step h3{font-size:21px}
+.steps .step p{font-size:15px;line-height:1.55}
+.start-t{font-size:22px;margin:0 0 14px}
+.steps.start{margin-bottom:28px}
+.band.alt .step,.band.alt .plat,.band.alt .lic-card{background:var(--card)!important}
+.band:not(.alt) .step{background:var(--alt)}
+@media(max-width:1000px){.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.shots{grid-template-columns:1fr}.steps.four{grid-template-columns:1fr}}
