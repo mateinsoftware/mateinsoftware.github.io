@@ -1,4 +1,5 @@
-/* Films video/scene.html frame by frame and encodes it to MP4 with ffmpeg (H.264, 1920×1080, no sound).
+/* Films video/scene.html frame by frame and encodes it to MP4 with ffmpeg (H.264, 1920×1080) with the music in video/music.m4a (made by video/music.py).
+   Music: python3 video/music.py out.wav, then ffmpeg -i out.wav -af loudnorm=I=-18:TP=-1.5 -c:a aac -b:a 160k video/music.m4a
    Usage, from the site folder with a local server running on port 8765 (python3 -m http.server 8765):
      node video/render.js en    → video/matein-tour-en.mp4 and video/poster-en.jpg
    Repeat with ar and he. Needs Playwright and ffmpeg with libx264. */
@@ -21,6 +22,7 @@ const dir = __dirname;
 
   const out = path.join(dir, `matein-tour-${lang}.mp4`);
   const ff = spawn("/usr/bin/ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
+    "-i", path.join(dir, "music.m4a"), "-map", "0:v", "-map", "1:a", "-c:a", "copy", "-shortest",
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-preset", "slow", "-crf", "24", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
   const write = buf => new Promise(res => { if (ff.stdin.write(buf)) res(); else ff.stdin.once("drain", res); });
 
