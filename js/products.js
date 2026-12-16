@@ -25,22 +25,38 @@ window.MATEIN = {
       video: { src: "video/dentacare-ar.mp4", poster: "video/dentacare-poster-ar.jpg", title: "See how DentaCare works", sub: "From adding a patient to payments and reports, in two minutes. On-screen text is in Arabic." },
       requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Not required to work or activate. Only for optional features such as WhatsApp and Google Drive backup"]],
       notes: ["Realistic dental chart and priced treatment plans to print or send by WhatsApp.", "Price list, insurance, tax invoices, salaries and a debts page.", "Stock is deducted automatically with treatments.", "Permissions for each user and a change log.", "Daily backup to the clinic's own Google Drive.", "Android app for clinic staff."],
-      platforms: [{ os: "Windows", file: "downloads/DentaCare-Setup-3.8.0.exe", size: "39.4 MB", req: "Windows 10 or 11, 64-bit", notes: ["Updating from an older version? Back up first, then update the main computer before the others."] }, { os: "Android", label: "Android app", version: "2.0.0", released: "2026-12-16", file: "downloads/DentaCare-Android-2.0.0.apk", size: "4.6 MB", req: "Android 8 or newer", notes: ["Needs DentaCare 3.8.0 on the clinic's main computer.", "If you have an earlier copy of the app, send its pending entries and uninstall it first, then pair the phone with the clinic again.", "Installed from outside Google Play, so Android may ask you to allow it."] }],
+      platforms: [{ os: "Windows", file: "downloads/DentaCare-Setup-3.8.0.exe", size: "39.4 MB", req: "Windows 10 or 11, 64-bit", notes: ["Updating from an older version? Back up first, then update the main computer before the others."], sha256: "206a6c9b9258acd9572195bb204f711eed0b82b401b83450912daa455361329b", shaNote: "Windows may show an \"Unknown publisher\" warning because the file isn't digitally signed yet. Download it only from this page; you can compare its SHA-256 fingerprint:" }, { os: "Android", label: "Android app", version: "2.0.0", released: "2026-12-16", file: "downloads/DentaCare-Android-2.0.0.apk", size: "4.6 MB", req: "Android 8 or newer", notes: ["Needs DentaCare 3.8.0 on the clinic's main computer.", "If you have an earlier copy of the app, send its pending entries and uninstall it first, then pair the phone with the clinic again.", "Installed from outside Google Play, so Android may ask you to allow it."] }],
       /* real dashboard shown inside the laptop (home page and product page) */
       screen: "img/dentacare-dashboard.jpg",
-      mock: { kpis: [["Today's patients", "24"], ["Chairs in use", "5"], ["Payments due", "7"]], rows: ["Cleaning", "Filling", "Check-up", "Root canal"] },
+      mock: { kpis: [["Today's patients", "24"], ["Appointments", "18"], ["Payments due", "7"]], rows: ["Cleaning", "Filling", "Check-up", "Root canal"] },
+      metaDesc: "Works without the internet. Appointments, treatments, payments and reports, with an annual subscription or a lifetime licence. Free 30-day trial.",
+      whatsapp: { number: "972569934309", shown: "+972 56-993-4309", text: "Hello, I'd like to know more about DentaCare" },
+      licence: { title: "Choose what suits your clinic.", note: "Both come after a full free 30-day trial. For prices, message us on WhatsApp.",
+        cards: [["Annual subscription", "All features for one year. When it ends you have a week's grace to renew; after that the program works read-only and your data stays saved."],
+                ["Lifetime licence", "Pay once and it never expires. Tied to the clinic's main computer."]] },
       highlights: [
-        { title: "A dental chart for every patient.", text: "Record treatments, X-rays and notes on an interactive tooth chart." },
-        { title: "A calendar for every chair.", text: "See each dentist and chair on one screen and book in seconds." },
-        { title: "Treatment plans patients understand.", text: "Print clear plans with stages and costs, and turn them into invoices." }
+        { title: "Works without the internet.", text: "All daily work runs on the clinic's computer, and your patients' data stays there. The clinic doesn't stop when the internet goes down." },
+        { title: "A realistic dental chart.", text: "Click a tooth and record the treatment; it shows on the chart itself. For permanent and baby teeth." },
+        { title: "Treatment plans with prices.", text: "Print them or prepare them for WhatsApp. An item only counts as the patient's debt once it is carried out." },
+        { title: "The clinic on your phone.", text: "An Android app for clinic staff, with each user's own permissions." }
       ],
       features: [
-        { icon: "cal", title: "Appointments", text: "Calendars per dentist and chair, with reminders." },
-        { icon: "tooth", title: "Dental chart", text: "Treatments, conditions and history for each tooth." },
-        { icon: "doc", title: "Treatment plans", text: "Staged plans with costs and patient approval." },
-        { icon: "bank", title: "Billing", text: "Invoices, payments, installments and insurance." }
+        { icon: "cal", title: "Appointments", text: "An appointment per dentist with clash prevention, and tomorrow's reminders prepared for WhatsApp." },
+        { icon: "scan", title: "Treatments and X-rays", text: "A full record for every patient, with X-ray images, DICOM files and STL models." },
+        { icon: "flask", title: "Prescriptions", text: "Print as PDF, with alerts for allergies and chronic conditions." },
+        { icon: "bank", title: "Payments and debts", text: "Each patient's balance, debt age, due date and account statement." },
+        { icon: "doc", title: "Invoices and insurance", text: "Tax invoices with sequential numbers, and insurance company claims." },
+        { icon: "list", title: "Cheques", text: "A cheque register with reminders before the due date; a returned cheque turns back into debt automatically." },
+        { icon: "tooth", title: "Dental labs", text: "Lab orders, payments to the lab and what is still owed." },
+        { icon: "box", title: "Stock", text: "Materials deducted automatically with each treatment, with alerts for low stock and expiry." },
+        { icon: "user", title: "Salaries and dentists' shares", text: "Monthly salaries and advances, and each dentist's share of their treatments." },
+        { icon: "chart", title: "Reports", text: "Income, expenses and net profit for any period." },
+        { icon: "lock", title: "Permissions and change log", text: "Choose what each user sees, and know who changed what and when." },
+        { icon: "cloud", title: "Backup", text: "Local backups, and an optional daily copy to the clinic's own Google Drive." }
       ],
-      faq: [["Can several dentists use it?", "Yes. Each dentist has their own calendar and patients, and reception can book for everyone."]]
+      faq: [["Can several dentists use it?", "Yes. Each dentist has their own calendar and patients, and reception can book for everyone."],
+            ["Does it need the internet?", "No. It works and activates without the internet. It is only needed for optional features such as sending on WhatsApp and backing up to Google Drive, and for using the phone app outside the clinic."],
+            ["What happens when the trial ends?", "The program asks for an activation key, and your data stays saved."]]
     },
     {
       id: "municipality", logo: "img/logos/municipality.png", abbr: "Mu", name: "Matein Municipality", category: "Government", color: "#3a5ccc", kind: "ledger", isNew: false,
