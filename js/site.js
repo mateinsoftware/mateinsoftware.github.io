@@ -202,13 +202,20 @@ if (document.body.dataset.page !== "video") {
   }, { passive: true });
 }
 
-/* light / dark: follows the device until the visitor picks one; the choice is kept in localStorage */
+/* light / dark: follows the device until the visitor picks one; the choice is kept in localStorage and a cookie,
+   and re-read whenever a page is shown again (back/forward cache, another tab), so every page agrees */
 const root = document.documentElement, tb = header.querySelector("#theme-btn");
+const readTheme = () => { let m = ""; try { m = localStorage.getItem("matein-theme") || ""; } catch (e) {} if (!m) { const c = document.cookie.match(/(?:^|; )matein-theme=(light|dark)/); m = c ? c[1] : ""; } return m === "light" || m === "dark" ? m : ""; };
+const saveTheme = m => { try { localStorage.setItem("matein-theme", m); } catch (e) {} document.cookie = "matein-theme=" + m + "; path=/; max-age=31536000; SameSite=Lax"; };
 const isDark = () => (root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
 const paintTheme = () => { const d = isDark(), l = t(d ? "theme.light" : "theme.dark"); tb.innerHTML = icon(d ? "sun" : "moon"); tb.setAttribute("aria-label", l); tb.title = l; };
-tb.addEventListener("click", () => { root.dataset.theme = isDark() ? "light" : "dark"; try { localStorage.setItem("matein-theme", root.dataset.theme); } catch (e) {} paintTheme(); });
+const syncTheme = () => { const m = readTheme(); if (m) root.dataset.theme = m; else delete root.dataset.theme; paintTheme(); };
+tb.addEventListener("click", () => { root.dataset.theme = isDark() ? "light" : "dark"; saveTheme(root.dataset.theme); paintTheme(); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", paintTheme);
-paintTheme();
+addEventListener("pageshow", syncTheme);
+addEventListener("storage", e => { if (!e.key || e.key === "matein-theme") syncTheme(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncTheme(); });
+syncTheme();
 
 const mega = header.querySelector("#mega"), pb = header.querySelector("#nav-products"), mb = header.querySelector("#open-menu");
 const setMega = o => { mega.classList.toggle("open", o); pb.setAttribute("aria-expanded", o); };
