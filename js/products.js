@@ -44,7 +44,7 @@ window.MATEIN = {
       whatsapp: { number: "972569934309", shown: "+972 56-993-4309", text: "Hello, I'd like to know more about DentaCare" },
       licence: { title: "Choose what suits your clinic.", shared: "Both licences include the extra computers and phones connected to the main computer.", note: "Both come after a full free 30-day trial. For prices, message us on WhatsApp.",
         cards: [["Annual subscription", "All features for one year. When it ends you have a week's grace to renew; after that the program works read-only and your data stays saved."],
-                ["Lifetime licence", "Pay once and it never expires. Tied to the clinic's main computer."]] },
+                ["Lifetime licence", "Pay once and it never expires. Tied to the clinic's main computer. Includes support and updates for one year; the program keeps working after that."]] },
       highlights: [
         { title: "Works without the internet.", text: "All daily work runs on the clinic's computer, and your patients' data stays there. The clinic doesn't stop when the internet goes down." },
         { title: "A realistic dental chart.", text: "Click a tooth and record the treatment; it shows on the chart itself. For permanent and baby teeth." },
