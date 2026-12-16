@@ -339,3 +339,4 @@ footer a:hover{color:var(--ink)}
 [dir=rtl] .vplay svg{transform:scaleX(-1);margin-inline:0 6px}
 .vplay[hidden]{display:none}
 .vnote{font-size:13px;color:#a9b6d6;margin-top:12px}
+.slide .shot img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:top right;border-radius:16px;border:1px solid var(--line)}

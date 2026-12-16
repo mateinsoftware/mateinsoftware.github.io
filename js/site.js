@@ -31,7 +31,7 @@ const P = D.products.map(p => {
   const o = I.products[lang] && I.products[lang][p.id];
   if (!o) return p;
   return { ...p, tagline: o[0], headline: o[1], description: o[2],
-    highlights: p.highlights.map((h, i) => o[3][i] ? { title: o[3][i][0], text: o[3][i][1] } : h),
+    highlights: p.highlights.map((h, i) => o[3][i] ? { ...h, title: o[3][i][0], text: o[3][i][1] } : h),
     features: p.features.map((f, i) => o[4][i] ? { ...f, title: o[4][i][0], text: o[4][i][1] } : f),
     faq: o[5] || p.faq };
 });
@@ -147,7 +147,7 @@ ${p.screen ? `<image href="${ROOT}${esc(p.screen)}" x="168" y="38" width="784" h
 <svg x="950" y="244" width="208" height="436" viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice"><clipPath id="ph-${q.id}"><rect width="390" height="800" rx="56"/></clipPath><g clip-path="url(#ph-${q.id})">${phone(q)}</g></svg>
 </svg>`;
 /* a cropped app window for cards and slides; region = [x,y,w,h] of the 960×600 screen */
-window.shot = (p, region = [0, 0, 960, 520]) => `<svg viewBox="${region.join(" ")}" role="img" aria-label="${esc(p.name)} screen"><clipPath id="w-${p.id}-${region[0]}-${region[1]}"><rect x="${region[0]}" y="${region[1]}" width="${region[2]}" height="${region[3] + 40}" rx="22"/></clipPath><g clip-path="url(#w-${p.id}-${region[0]}-${region[1]})">${screen(p)}</g><rect x="${region[0] + .5}" y="${region[1] + .5}" width="${region[2] - 1}" height="${region[3] + 40}" rx="22" fill="none" stroke="var(--line)"/></svg>`;
+window.shot = (p, region = [0, 0, 960, 520]) => `<svg viewBox="${region.join(" ")}" role="img" aria-label="${esc(p.name)} screen"><clipPath id="w-${p.id}-${region[0]}-${region[1]}"><rect x="${region[0]}" y="${region[1]}" width="${region[2]}" height="${region[3] + 40}" rx="22"/></clipPath><g clip-path="url(#w-${p.id}-${region[0]}-${region[1]})">${p.screen ? `<image href="${ROOT}${esc(p.screen)}" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMin slice"/>` : screen(p)}</g><rect x="${region[0] + .5}" y="${region[1] + .5}" width="${region[2] - 1}" height="${region[3] + 40}" rx="22" fill="none" stroke="var(--line)"/></svg>`;
 
 /* ---------- header ---------- */
 const side = `<div class="mega-side"><h4>${t("mega.side")}</h4><a href="${ROOT}index.html#download-center">${t("mega.all")}</a><a href="${ROOT}index.html#install">${t("mega.how")}</a><a href="${ROOT}index.html#support">${t("nav.support")}</a><a href="${ROOT}index.html#products">${t("mega.allp")}</a></div>`;

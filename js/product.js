@@ -35,7 +35,7 @@ main.innerHTML = `
 
 <section class="band alt" id="highlights"><div class="wrap">
   <div class="head"><h2 class="h2">${t("p.hl")}</h2><a class="more" href="#features">${t("p.allfeat")}</a></div>
-  <div class="rail" id="rail" tabindex="0" aria-label="${t("p.highlights")}">${p.highlights.map((h, i) => `<article class="slide"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p><div class="shot">${window.shot(p, regions[i % regions.length])}</div></article>`).join("")}</div>
+  <div class="rail" id="rail" tabindex="0" aria-label="${t("p.highlights")}">${p.highlights.map((h, i) => `<article class="slide"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p><div class="shot">${h.img ? `<img src="${ROOT}${esc(h.img)}" alt="${esc(h.title)}" loading="lazy">` : window.shot(p, regions[i % regions.length])}</div></article>`).join("")}</div>
   <div class="ctrls"><button id="prev" aria-label="${t("p.prev")}">${icon("left")}</button><button id="next" aria-label="${t("p.next")}">${icon("right")}</button></div>
 </div></section>
 

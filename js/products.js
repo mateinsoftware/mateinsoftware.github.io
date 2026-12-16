@@ -105,25 +105,37 @@ window.MATEIN = {
       faq: [["Can I manage several projects?", "Yes. Each project has its own budget, sites and reports."]]
     },
     {
-      id: "lab", logo: "img/logos/mateinlap.svg", abbr: "Lb", name: "MateinLap", category: "Healthcare", color: "#7048e8", kind: "stock", isNew: false,
-      tagline: "Laboratory management: samples, results and reports.",
-      headline: "Results, ready faster.",
-      description: "Register samples, enter results with reference ranges and deliver clear reports to patients and doctors.",
+      id: "lab", logo: "img/logos/mateinlap.svg", abbr: "Lb", name: "MateinLap", category: "Healthcare", color: "#0f766e", kind: "stock", isNew: false,
+      screen: "img/mateinlap/dashboard.jpg",
+      tagline: "Dental lab management: orders, clinics and accounts.",
+      headline: "Every case, on time.",
+      description: "Track every work order from the clinic to delivery, keep each clinic's account and cheques in order, and see late work at a glance. It runs on your lab's own computers, without the internet.",
       version: "1.1.4", released: "2026-12-07",
       platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/MateinLap-Setup-1.1.4.exe", size: "57.4 MB", req: "Windows 10 or 11, 64-bit" }],
-      mock: { title: "Samples", kpis: [["Samples today", "86"], ["Pending", "19"], ["Ready", "67"]], chart: "Samples this week", rows: ["CBC", "Lipid profile", "HbA1c", "Vitamin D", "Liver function", "Urinalysis"] },
+      mock: { title: "Lab dashboard", kpis: [["Clinics", "8"], ["Active orders", "12"], ["Late orders", "1"]], chart: "Deliveries this week", rows: ["Zirconia crown", "Bridge", "Veneer", "Partial denture", "Night guard", "Inlay / Onlay"] },
       highlights: [
-        { title: "From sample to report.", text: "Track every sample with barcodes, from collection to final result." },
-        { title: "Results with reference ranges.", text: "Values outside the normal range are flagged as you enter them." },
-        { title: "Reports patients can read.", text: "Print or send reports on your lab's letterhead." }
+        { img: "img/mateinlap/orders.jpg", title: "Every order, by status.", text: "From new and in design to quality control and ready for delivery, with late orders highlighted." },
+        { img: "img/mateinlap/order-details.jpg", title: "The whole case in one form.", text: "Clinic, technician, work type, tooth numbers, shade, delivery date and price." },
+        { img: "img/mateinlap/clinics.jpg", title: "Clinic accounts and balances.", text: "Payments by cash, card, transfer or cheque, with statements as PDF or ready to send on WhatsApp." },
+        { img: "img/mateinlap/cheques.jpg", title: "Cheques with reminders.", text: "Incoming and outgoing cheques, due dates, a photo of each cheque and a reminder before it falls due." },
+        { img: "img/mateinlap/suppliers.jpg", title: "Suppliers and materials.", text: "Received invoices update your stock, with supplier payments and statements for any period." },
+        { img: "img/mateinlap/reports.jpg", title: "Financial reports.", text: "Revenue, expenses, clinic balances and net cash flow for any period, as PDF or CSV." }
       ],
       features: [
-        { icon: "scan", title: "Sample tracking", text: "Barcode labels and sample status." },
-        { icon: "flask", title: "Test catalog", text: "Tests, panels, units and reference ranges." },
-        { icon: "list", title: "Result entry", text: "Fast entry with abnormal values flagged." },
-        { icon: "bank", title: "Billing", text: "Patient invoices and insurance claims." }
+        { icon: "tooth", title: "Work types", text: "Zirconia, ceramic and metal-ceramic crowns, bridges, veneers, dentures, night guards, orthodontic appliances and more." },
+        { icon: "user", title: "Technicians and departments", text: "Each one's current and past work, and its value." },
+        { icon: "box", title: "Materials and stock", text: "Stock levels with a low-stock limit, updated when invoices arrive." },
+        { icon: "doc", title: "Expenses", text: "Record rent, bills and other expenses by period." },
+        { icon: "mail", title: "Ready for WhatsApp", text: "Order details and statements prepared as a WhatsApp message; you press send." },
+        { icon: "lock", title: "Users and permissions", text: "Manager and employee accounts, prices hidden from employees by default, and an activity log." },
+        { icon: "globe", title: "Local network", text: "No internet needed. Several computers connect over your local network with an encrypted connection." },
+        { icon: "cloud", title: "Backup", text: "Backup and restore, with optional automatic backup on closing." }
       ],
-      faq: [["Does it print barcode labels?", "Yes, on standard label printers."]]
+      faq: [
+        ["What language is the program in?", "The interface is in Arabic, right to left."],
+        ["Does it need the internet?", "No. Data stays on your lab's main computer. Other computers connect over the local network while the main computer is on with the program open."],
+        ["Does it send WhatsApp messages by itself?", "No. It prepares the message and you press send."]
+      ]
     },
     {
       id: "maternity", abbr: "Mt", name: "Matein Maternity", category: "Healthcare", color: "#d6336c", kind: "clinic", isNew: false,
