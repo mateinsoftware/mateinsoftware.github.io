@@ -12,7 +12,7 @@ window.MATEIN = {
   tagline: "Innovative Software Solutions",
   email: "softwarematein@gmail.com",
   year: 2026,
-  categories: ["Healthcare", "Government", "Engineering", "Tools"],
+  categories: ["Healthcare", "Government", "Engineering"],
   /* used when a product has no `requirements` of its own: [label, Windows] */
   requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Needed for activation and updates"]],
   products: [
@@ -145,27 +145,6 @@ window.MATEIN = {
         { icon: "doc", title: "Reports", text: "Visit summaries for the mother and the doctor." }
       ],
       faq: [["Is the due date calculated automatically?", "Yes, from the date of the last period or from the ultrasound."]]
-    },
-    {
-      id: "license", abbr: "Lm", name: "License Manager", category: "Tools", color: "#2f3e5c", kind: "people", isNew: false,
-      tagline: "Issue, activate and renew licenses for Matein software.",
-      headline: "Every license, in one place.",
-      description: "Create license keys for customers, activate them on their computers and see which ones need renewal.",
-      version: "", released: "", soon: true,
-      platforms: [{ os: "Windows", file: "", size: "", req: "Windows 10 or 11, 64-bit" }],
-      mock: { title: "Licenses", kpis: [["Active licenses", "1,204"], ["Expiring soon", "37"], ["New this month", "58"]], rows: ["Al Noor Clinic", "Bayt Dental", "City Lab", "Sahel Contracting", "Qamar Clinics", "North Municipality"], status: ["Active", "Expiring"] },
-      highlights: [
-        { title: "Keys in seconds.", text: "Generate license keys for any Matein product and edition." },
-        { title: "Activation you can see.", text: "Know which computer each license is activated on." },
-        { title: "Renewals on time.", text: "See licenses that are about to expire and renew them." }
-      ],
-      features: [
-        { icon: "key", title: "License keys", text: "Create keys by product, edition and term." },
-        { icon: "lock", title: "Activations", text: "Activate, move or deactivate computers." },
-        { icon: "bell", title: "Renewals", text: "Expiry alerts and renewal history." },
-        { icon: "user", title: "Customers", text: "Customer list with their licenses." }
-      ],
-      faq: [["Who is it for?", "For Matein's team and resellers who issue and manage licenses for customers."]]
     }
   ]
 };
