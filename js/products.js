@@ -22,7 +22,7 @@ window.MATEIN = {
       headline: "Every smile, on schedule.",
       description: "Book appointments, chart treatments tooth by tooth and bill visits from one place. Built for dental clinics of any size.",
       version: "3.2.0", released: "2026-12-07",
-      platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/DentaCare-Setup-3.2.0.exe", size: "38.0 MB", req: "Windows 10 or 11, 64-bit" }],
+      platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/DentaCare-Setup-3.2.0.exe", size: "38.0 MB", req: "Windows 10 or 11, 64-bit" }, { os: "Android", label: "Android app (test version)", version: "2.0.0", released: "2026-12-16", file: "downloads/DentaCare-Android-2.0.0.apk", size: "5.6 MB", req: "Android 8 or newer", notes: ["Needs DentaCare 3.8.0 on the clinic's main computer. It does not work with 3.2.0. Contact us for the update.", "Installed from outside Google Play, so Android may ask you to allow it."] }],
       /* real dashboard shown inside the laptop (home page and product page) */
       screen: "img/dentacare-dashboard.jpg",
       mock: { kpis: [["Today's patients", "24"], ["Chairs in use", "5"], ["Payments due", "7"]], rows: ["Cleaning", "Filling", "Check-up", "Root canal"] },
@@ -112,7 +112,7 @@ window.MATEIN = {
       headline: "Every case, on time.",
       description: "Track every work order from the clinic to delivery, keep each clinic's account and cheques in order, and see late work at a glance. It runs on your lab's own computers, without the internet.",
       version: "1.1.4", released: "2026-12-07",
-      platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/MateinLap-Setup-1.1.4.exe", size: "57.4 MB", req: "Windows 10 or 11, 64-bit" }],
+      platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/MateinLap-Setup-1.1.4.exe", size: "57.4 MB", req: "Windows 10 or 11, 64-bit" }, { os: "Android", label: "Android app (test version)", version: "1.1.0", released: "2026-12-16", file: "downloads/MateinLap-Android-1.1.0.apk", size: "5.5 MB", req: "Android 8 or newer", notes: ["Works with MateinLap 1.1.4, set as the main computer.", "Installed from outside Google Play, so Android may ask you to allow it."] }],
       mock: { title: "Lab dashboard", kpis: [["Clinics", "8"], ["Active orders", "12"], ["Late orders", "1"]], chart: "Deliveries this week", rows: ["Zirconia crown", "Bridge", "Veneer", "Partial denture", "Night guard", "Inlay / Onlay"] },
       highlights: [
         { img: "img/mateinlap/orders.jpg", title: "Every order, by status.", text: "From new and in design to quality control and ready for delivery, with late orders highlighted." },
