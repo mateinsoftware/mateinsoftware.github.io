@@ -60,7 +60,7 @@ main.innerHTML = `
     <a class="pill blue" href="${esc(dl(x))}" download${x.os === "Android" ? ' type="application/vnd.android.package-archive"' : ""}>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: x.os === "Android" ? "Android" : plabel(x) }))}</a>`
     : `<p><b>${t(p.paused ? "paused" : "soon")}</b></p><p class="muted">${t(p.paused ? "p.paused.x" : "p.soon.x")}</p>${mail}`}
   </div>`).join("")}</div>
-  ${p.soon ? "" : `<div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes || [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details></div>`}
+  ${p.soon ? "" : `<div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes ? p.notes.map(tr) : [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details></div>`}
 </div></section>
 
 <section class="band alt" id="faq"><div class="wrap">

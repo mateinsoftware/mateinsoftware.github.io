@@ -60,8 +60,8 @@ $("strip").innerHTML = `<div class="track">${P.map(p => chip(p, false)).join("")
 
 /* video tour: Arabic, with music */
 const v = $("tour-video"), vp = $("vplay");
-v.poster = window.M.ROOT + "video/poster-ar.jpg?v=11";   /* one Arabic video for every language */
-v.src = window.M.ROOT + "video/matein-tour-ar.mp4?v=11";
+v.poster = window.M.ROOT + "video/poster-ar.jpg?v=13";   /* one Arabic video for every language */
+v.src = window.M.ROOT + "video/matein-tour-ar.mp4?v=13";
 vp.setAttribute("aria-label", t("video.play"));
 vp.addEventListener("click", () => {
   vp.hidden = true; v.controls = true;
