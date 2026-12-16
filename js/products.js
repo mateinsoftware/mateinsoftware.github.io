@@ -21,8 +21,9 @@ window.MATEIN = {
       tagline: "Dental clinic management: appointments, patient charts and billing.",
       headline: "Every smile, on schedule.",
       description: "Book appointments, chart treatments tooth by tooth and bill visits from one place. Built for dental clinics of any size.",
-      version: "3.2.0", released: "2026-12-07",
-      platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/DentaCare-Setup-3.2.0.exe", size: "38.0 MB", req: "Windows 10 or 11, 64-bit" }, { os: "Android", label: "Android app (test version)", version: "2.0.0", released: "2026-12-16", file: "downloads/DentaCare-Android-2.0.0.apk", size: "5.6 MB", req: "Android 8 or newer", notes: ["Needs DentaCare 3.8.0 on the clinic's main computer. It does not work with 3.2.0. Contact us for the update.", "Installed from outside Google Play, so Android may ask you to allow it."] }],
+      version: "3.8.0", released: "2026-12-16",
+      notes: ["Realistic dental chart and priced treatment plans to print or send by WhatsApp.", "Price list, insurance, tax invoices, salaries and a debts page.", "Stock is deducted automatically with treatments.", "Permissions for each user and a change log.", "Daily backup to the clinic's own Google Drive.", "Android app for clinic staff (test version)."],
+      platforms: [{ os: "Windows", file: "downloads/DentaCare-Setup-3.8.0.exe", size: "39.4 MB", req: "Windows 10 or 11, 64-bit", notes: ["Updating from an older version? Back up first, then update the main computer before the others."] }, { os: "Android", label: "Android app (test version)", version: "2.0.0", released: "2026-12-16", file: "downloads/DentaCare-Android-2.0.0.apk", size: "5.6 MB", req: "Android 8 or newer", notes: ["Needs DentaCare 3.8.0 on the clinic's main computer.", "Installed from outside Google Play, so Android may ask you to allow it."] }],
       /* real dashboard shown inside the laptop (home page and product page) */
       screen: "img/dentacare-dashboard.jpg",
       mock: { kpis: [["Today's patients", "24"], ["Chairs in use", "5"], ["Payments due", "7"]], rows: ["Cleaning", "Filling", "Check-up", "Root canal"] },
