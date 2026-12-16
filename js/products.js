@@ -106,7 +106,8 @@ window.MATEIN = {
     },
     {
       id: "lab", logo: "img/logos/mateinlap.svg", abbr: "Lb", name: "MateinLap", category: "Healthcare", color: "#0f766e", kind: "stock", isNew: false,
-      screen: "img/mateinlap/dashboard.jpg",
+      screen: "img/mateinlap/dashboard.jpg", noPhone: true,
+      requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Not needed to run or activate; needed for updates and WhatsApp"]],
       tagline: "Dental lab management: orders, clinics and accounts.",
       headline: "Every case, on time.",
       description: "Track every work order from the clinic to delivery, keep each clinic's account and cheques in order, and see late work at a glance. It runs on your lab's own computers, without the internet.",

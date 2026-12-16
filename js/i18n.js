@@ -153,7 +153,7 @@ window.MATEIN_I18N = {
       "Graphics": "بطاقة الرسومات",
       "Graphics card with OpenGL 4.0 or later": "بطاقة رسومات تدعم OpenGL 4.0 أو أحدث",
       "1920 × 1080 or higher": "1920 × 1080 أو أعلى",
-      "Needed for activation and updates": "مطلوب للتفعيل والتحديثات"
+      "Needed for activation and updates": "مطلوب للتفعيل والتحديثات", "Not needed to run or activate; needed for updates and WhatsApp": "غير مطلوب للتشغيل أو التفعيل، ومطلوب للتحديثات وواتساب"
     },
     he: {
       "Municipality ERP": "מערכת ERP לרשות", "Water System": "מערכת מים",
@@ -168,7 +168,7 @@ window.MATEIN_I18N = {
       "Graphics": "כרטיס גרפי",
       "Graphics card with OpenGL 4.0 or later": "כרטיס גרפי עם OpenGL 4.0 ומעלה",
       "1920 × 1080 or higher": "1920 × 1080 ומעלה",
-      "Needed for activation and updates": "נדרש להפעלה ולעדכונים"
+      "Needed for activation and updates": "נדרש להפעלה ולעדכונים", "Not needed to run or activate; needed for updates and WhatsApp": "לא נדרש להפעלה או לאקטיבציה; נדרש לעדכונים ולוואטסאפ"
     }
   },
   /* [tagline, headline, description, highlights [title, text], features [title, text], faq [question, answer]] */
