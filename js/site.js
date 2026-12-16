@@ -273,7 +273,7 @@ if (!saved && lang !== "ar") document.addEventListener("DOMContentLoaded", () =>
   const md = document.querySelector('meta[name="description"]');
   const pg = document.body.dataset.page, pr = document.body.dataset.product && P.find(x => x.id === document.body.dataset.product);
   if (pg === "home") { document.title = "Matein Software Systems | " + t("hero.title"); if (md) md.content = t("meta.desc"); }
-  else if (pr && md) md.content = pr.tagline;
+  else if (pr && md) md.content = pr.metaDesc ? tr(pr.metaDesc) : pr.tagline;
   document.documentElement.classList.remove("i18n-wait");
 }
 window.M = { D, P, esc, url, icon, tile, ROOT, t, tr, lang, dir, fmtDate, list };

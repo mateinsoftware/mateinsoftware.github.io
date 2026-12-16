@@ -417,3 +417,17 @@ body[data-page=product] .bgfx i:nth-child(2){background:radial-gradient(circle,v
 .langs button{min-width:30px;padding:0 6px}
 .gnav .pill.sm{padding-inline:12px}
 }
+/* WhatsApp contact and licence cards (DentaCare) */
+.pill.wa{background:#1f9d55;color:#fff;box-shadow:0 6px 18px -8px rgba(31,157,85,.7)}
+.pill.wa:hover{background:#178a49}
+.wa-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}
+.wa-num{font-size:17px;font-weight:600;color:var(--ink);unicode-bidi:isolate}
+.lic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.lic-card{background:var(--card);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:10px}
+.lic-card svg{width:30px;height:30px;color:var(--pc,var(--blue))}
+.lic-card h3{font-size:24px;font-weight:600;margin:0}
+.lic-card p{margin:0;color:var(--muted);line-height:1.6}
+.lic-note{margin-top:24px;font-size:17px}
+.plat details.sha{margin-top:12px;font-size:14px}
+.plat details.sha summary{cursor:pointer;color:var(--link)}
+.plat details.sha code{display:block;margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--card);font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;text-align:left}

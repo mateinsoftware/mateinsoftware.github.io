@@ -8,13 +8,19 @@ const dl = x => /^https?:/.test(x.file) ? x.file : ROOT + x.file;
 const oses = list([...new Set(p.platforms.map(x => x.os))]);
 const date = fmtDate(p.released);
 const plabel = x => x.label ? tr(x.label) : x.os;
+const W = p.whatsapp;
+const waIcon = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>';
+const waUrl = W ? `https://wa.me/${W.number}?text=${encodeURIComponent(tr(W.text))}` : "";
+const waBtn = (cls = "pill wa") => W ? `<a class="${cls}" href="${esc(waUrl)}" target="_blank" rel="noopener">${waIcon} ${esc(t("p.wa"))}</a>` : "";
+const waNum = W ? `<a class="wa-num" dir="ltr" href="${esc(waUrl)}" target="_blank" rel="noopener">${esc(W.shown)}</a>` : "";
+const L = p.licence;
 const mail = `<a class="pill line" dir="ltr" href="mailto:${esc(window.M.D.email)}">${esc(window.M.D.email)}</a>`;
 
 /* local product navigation, under the global bar */
 const lnav = document.createElement("div");
 lnav.className = "lnav";
 lnav.innerHTML = `<div class="wrap"><span class="name">${esc(p.name)}</span>
-<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a><a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a><a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
+<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a><a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
 <a class="pill blue sm" href="#get">${t("nav.download")}</a></div>`;
 document.querySelector(".gnav").after(lnav);
 
@@ -28,7 +34,7 @@ main.innerHTML = `
   <p class="kicker">${esc(p.name)}</p>
   <h1 class="display">${esc(p.headline)}</h1>
   <p class="lead">${esc(p.description)}</p>
-  <div class="actions"><a class="pill blue" href="#get">${t(p.soon ? (p.paused ? "paused" : "soon") : "p.trial")}</a><a class="pill line" href="#specs">${t("p.specs")}</a></div>
+  <div class="actions"><a class="pill blue" href="#get">${t(p.soon ? (p.paused ? "paused" : "soon") : "p.trial")}</a><a class="pill line" href="#specs">${t("p.specs")}</a>${waBtn()}</div>
   <p class="meta">${p.soon ? `${t(p.paused ? "paused" : "soon")} · ${esc(oses)}` : `${t("p.version")} ${esc(p.version)} · ${esc(oses)} · ${t("p.released")} ${esc(date)}`}</p>
   <div class="stage">${window.device(p)}</div>
 </div></section>
@@ -57,15 +63,22 @@ ${p.video ? `
   </table></div>
 </div></section>
 
-<section class="band" id="get"><div class="wrap">
+${L ? `<section class="band" id="licence"><div class="wrap">
+  <div class="head"><h2 class="h2">${esc(tr(L.title))}</h2></div>
+  <div class="lic">${L.cards.map((c, i) => `<div class="lic-card" style="background:var(--alt)">${icon(i ? "key" : "cal")}<h3>${esc(tr(c[0]))}</h3><p>${esc(tr(c[1]))}</p></div>`).join("")}</div>
+  <p class="lic-note">${esc(tr(L.note))}</p>
+  <div class="wa-row">${waBtn()}${waNum}</div>
+</div></section>
+` : ""}<section class="band" id="get"><div class="wrap">
   <div class="head"><div><h2 class="h2">${esc(t("p.dl.title", { name: p.name }))}</h2><p class="sub">${t("p.dl.sub")}</p></div></div>
   <div class="plats">${p.platforms.map(x => `<div class="plat" style="background:var(--alt)">
     <h3>${esc(plabel(x))}</h3><p class="muted small">${esc(tr(x.req))}</p>
     ${x.file ? `<dl>${(x.version ?? p.version) ? `<dt>${t("p.version")}</dt><dd>${esc(x.version ?? p.version)}</dd>` : ""}<dt>${t("p.filesize")}</dt><dd dir="ltr">${esc(x.size)}</dd>${(x.released ? fmtDate(x.released) : date) ? `<dt>${t("p.released")}</dt><dd>${esc(x.released ? fmtDate(x.released) : date)}</dd>` : ""}</dl>${(x.notes || []).map(n => `<p class="muted small">${esc(tr(n))}</p>`).join("")}
-    <a class="pill blue" href="${esc(dl(x))}" download${x.os === "Android" ? ' type="application/vnd.android.package-archive"' : ""}>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: x.os === "Android" ? "Android" : plabel(x) }))}</a>`
+    <a class="pill blue" href="${esc(dl(x))}" download${x.os === "Android" ? ' type="application/vnd.android.package-archive"' : ""}>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: x.os === "Android" ? "Android" : plabel(x) }))}</a>${x.sha256 ? `<details class="sha"><summary>SHA-256</summary><p class="muted small">${esc(tr(x.shaNote)).replace("SHA-256", '<bdi style="white-space:nowrap">SHA-256</bdi>')}</p><code dir="ltr">${esc(x.sha256)}</code></details>` : ""}`
     : `<p><b>${t(p.paused ? "paused" : "soon")}</b></p><p class="muted">${t(p.paused ? "p.paused.x" : "p.soon.x")}</p>${mail}`}
   </div>`).join("")}</div>
   ${p.soon ? "" : `<div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes ? p.notes.map(tr) : [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details></div>`}
+${W ? `<div class="wa-row">${waBtn()}${waNum}</div>` : ""}
 </div></section>
 
 <section class="band alt" id="faq"><div class="wrap">
