@@ -75,7 +75,7 @@ const ICONS = {
   code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>'
 };
 const icon = (n, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
-const tile = (p, cls = "") => `<span class="tile ${cls}" style="--c:${p.color}" aria-hidden="true">${esc(p.abbr)}</span>`;
+const tile = (p, cls = "") => p.logo ? `<span class="tile logo ${cls}" aria-hidden="true"><img src="${ROOT}${esc(p.logo)}" alt="" loading="lazy"></span>` : `<span class="tile ${cls}" style="--c:${p.color}" aria-hidden="true">${esc(p.abbr)}</span>`;
 const item = p => `<a class="mega-item" href="${url(p)}">${tile(p)}<div><b>${esc(p.name)}</b><span>${esc(p.tagline)}</span></div></a>`;
 
 /* ---------- drawn app renders ---------- */
@@ -122,13 +122,13 @@ function panel(p) {
   return g;
 }
 function screen(p) {
-  let side = R(0, 0, 170, 600, 0, "var(--scr2)") + `<g transform="translate(20 52)"><rect width="34" height="34" rx="9" fill="${p.color}"/>${T(8, 23, 14, 700, p.abbr, "#fff")}</g>` + T(64, 74, 14, 600, p.name.replace("Matein ", ""));
+  let side = R(0, 0, 170, 600, 0, "var(--scr2)") + `<g transform="translate(20 52)">${p.logo ? `<image href="${ROOT}${esc(p.logo)}" width="34" height="34"/>` : `<rect width="34" height="34" rx="9" fill="${p.color}"/>${T(8, 23, 14, 700, p.abbr, "#fff")}`}</g>` + T(64, 74, 14, 600, p.name.replace("Matein ", ""));
   ["Overview", "Reports", "Customers", "Items", "Settings"].forEach((t, i) => { const y = 120 + i * 40; if (!i) side += `<rect x="12" y="${y - 22}" width="146" height="32" rx="8" fill="${p.color}" opacity=".14"/>`; side += T(28, y, 13, i ? 400 : 600, t, i ? "var(--muted)" : p.color); });
   return R(0, 0, 960, 600, 0, "var(--scr)") + side + `<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>` + T(220, 64, 24, 700, (p.mock && p.mock.title) || (p.kind === "cad" ? "Design" : "Overview")) + R(760, 42, 160, 32, 16, "var(--scr2)") + panel(p);
 }
 function phone(p) {
   seed = p.name.length * 311;
-  let g = R(0, 0, 390, 800, 0, "var(--scr)") + T(36, 50, 16, 600, "9:41") + `<rect x="135" y="22" width="120" height="34" rx="17" fill="#000"/>` + `<rect x="24" y="96" width="48" height="48" rx="12" fill="${p.color}"/>` + T(34, 128, 18, 700, p.abbr, "#fff") + T(24, 196, 30, 700, p.name.replace("Matein ", "")) + R(24, 224, 342, 170, 22, "var(--scr2)");
+  let g = R(0, 0, 390, 800, 0, "var(--scr)") + T(36, 50, 16, 600, "9:41") + `<rect x="135" y="22" width="120" height="34" rx="17" fill="#000"/>` + (p.logo ? `<image href="${ROOT}${esc(p.logo)}" x="24" y="96" width="48" height="48"/>` : `<rect x="24" y="96" width="48" height="48" rx="12" fill="${p.color}"/>` + T(34, 128, 18, 700, p.abbr, "#fff")) + T(24, 196, 30, 700, p.name.replace("Matein ", "")) + R(24, 224, 342, 170, 22, "var(--scr2)");
   let d = "M44 360"; for (let i = 1; i <= 10; i++) d += ` L${44 + i * 30} ${(360 - i * 9 - rnd() * 40).toFixed(1)}`;
   g += `<path class="draw" pathLength="1" d="${d}" fill="none" stroke="${p.color}" stroke-width="4" stroke-linejoin="round"/>` + T(44, 262, 15, 500, "This month", "var(--muted)");
   for (let i = 0; i < 5; i++) { const y = 424 + i * 66; g += `<g class="pop" ${D_(600 + i * 110)}>` + R(24, y, 342, 54, 14, "var(--scr2)") + `<circle cx="54" cy="${y + 27}" r="12" fill="${p.color}" opacity="${.3 + i * .14}"/>` + R(78, y + 16, 150 + rnd() * 80, 9, 4.5, "var(--scr3)") + R(78, y + 32, 80, 7, 3.5, "var(--scr3)") + "</g>"; }

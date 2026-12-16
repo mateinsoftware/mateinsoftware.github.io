@@ -17,7 +17,7 @@ window.MATEIN = {
   requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Needed for activation and updates"]],
   products: [
     {
-      id: "dentacare", abbr: "Dc", name: "DentaCare", category: "Healthcare", color: "#0b8f9c", kind: "clinic", isNew: false,
+      id: "dentacare", logo: "img/logos/dentacare.png", abbr: "Dc", name: "DentaCare", category: "Healthcare", color: "#0b8f9c", kind: "clinic", isNew: false,
       tagline: "Dental clinic management: appointments, patient charts and billing.",
       headline: "Every smile, on schedule.",
       description: "Book appointments, chart treatments tooth by tooth and bill visits from one place. Built for dental clinics of any size.",
@@ -40,7 +40,7 @@ window.MATEIN = {
       faq: [["Can several dentists use it?", "Yes. Each dentist has their own calendar and patients, and reception can book for everyone."]]
     },
     {
-      id: "municipality", abbr: "Mu", name: "Matein Municipality", category: "Government", color: "#3a5ccc", kind: "ledger", isNew: false,
+      id: "municipality", logo: "img/logos/municipality.png", abbr: "Mu", name: "Matein Municipality", category: "Government", color: "#3a5ccc", kind: "ledger", isNew: false,
       tagline: "Citizen services, permits and fees for municipalities.",
       headline: "City services, in one system.",
       description: "Register citizen requests, issue permits and collect fees, with a clear record of every transaction and department.",
@@ -105,7 +105,7 @@ window.MATEIN = {
       faq: [["Can I manage several projects?", "Yes. Each project has its own budget, sites and reports."]]
     },
     {
-      id: "lab", abbr: "Lb", name: "MateinLap", category: "Healthcare", color: "#7048e8", kind: "stock", isNew: false,
+      id: "lab", logo: "img/logos/mateinlap.svg", abbr: "Lb", name: "MateinLap", category: "Healthcare", color: "#7048e8", kind: "stock", isNew: false,
       tagline: "Laboratory management: samples, results and reports.",
       headline: "Results, ready faster.",
       description: "Register samples, enter results with reference ranges and deliver clear reports to patients and doctors.",
