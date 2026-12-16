@@ -19,7 +19,7 @@ lnav.innerHTML = `<div class="wrap"><span class="name">${esc(p.name)}</span>
 document.querySelector(".gnav").after(lnav);
 
 const regions = [[180, 80, 760, 330], [180, 190, 760, 330], [400, 200, 540, 330], [0, 0, 760, 330]];
-const reqRows = [[t("p.os"), ...p.platforms.map(x => tr(x.req))], ...(p.requirements || window.M.D.requirements).map(r => [tr(r[0]), ...r.slice(1, p.platforms.length + 1).map(tr)])];
+const reqRows = [[t("p.os"), ...p.platforms.map(x => tr(x.req))], ...(p.requirements || window.M.D.requirements).map(r => [tr(r[0]), ...p.platforms.map((x, i) => r[i + 1] ? tr(r[i + 1]) : "—")])];
 
 main.innerHTML = `
 <section class="hero" id="overview"><div class="wrap">
@@ -56,8 +56,8 @@ main.innerHTML = `
   <div class="head"><div><h2 class="h2">${esc(t("p.dl.title", { name: p.name }))}</h2><p class="sub">${t("p.dl.sub")}</p></div></div>
   <div class="plats">${p.platforms.map(x => `<div class="plat" style="background:var(--alt)">
     <h3>${esc(plabel(x))}</h3><p class="muted small">${esc(tr(x.req))}</p>
-    ${x.file ? `<dl>${(x.version ?? p.version) ? `<dt>${t("p.version")}</dt><dd>${esc(x.version ?? p.version)}</dd>` : ""}<dt>${t("p.filesize")}</dt><dd dir="ltr">${esc(x.size)}</dd>${date ? `<dt>${t("p.released")}</dt><dd>${esc(date)}</dd>` : ""}</dl>
-    <a class="pill blue" href="${esc(dl(x))}" download>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: plabel(x) }))}</a>`
+    ${x.file ? `<dl>${(x.version ?? p.version) ? `<dt>${t("p.version")}</dt><dd>${esc(x.version ?? p.version)}</dd>` : ""}<dt>${t("p.filesize")}</dt><dd dir="ltr">${esc(x.size)}</dd>${(x.released ? fmtDate(x.released) : date) ? `<dt>${t("p.released")}</dt><dd>${esc(x.released ? fmtDate(x.released) : date)}</dd>` : ""}</dl>${(x.notes || []).map(n => `<p class="muted small">${esc(tr(n))}</p>`).join("")}
+    <a class="pill blue" href="${esc(dl(x))}" download${x.os === "Android" ? ' type="application/vnd.android.package-archive"' : ""}>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: x.os === "Android" ? "Android" : plabel(x) }))}</a>`
     : `<p><b>${t(p.paused ? "paused" : "soon")}</b></p><p class="muted">${t(p.paused ? "p.paused.x" : "p.soon.x")}</p>${mail}`}
   </div>`).join("")}</div>
   ${p.soon ? "" : `<div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes || [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details></div>`}
