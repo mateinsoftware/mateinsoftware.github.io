@@ -22,6 +22,8 @@ window.MATEIN = {
       headline: "Every smile, on schedule.",
       description: "Book appointments, chart treatments tooth by tooth and bill visits from one place. Built for dental clinics of any size.",
       version: "3.8.0", released: "2026-12-16",
+      video: { src: "video/dentacare-ar.mp4", poster: "video/dentacare-poster-ar.jpg", title: "See how DentaCare works", sub: "From adding a patient to payments and reports, in two minutes. On-screen text is in Arabic." },
+      requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Not required to work or activate. Only for optional features such as WhatsApp and Google Drive backup"]],
       notes: ["Realistic dental chart and priced treatment plans to print or send by WhatsApp.", "Price list, insurance, tax invoices, salaries and a debts page.", "Stock is deducted automatically with treatments.", "Permissions for each user and a change log.", "Daily backup to the clinic's own Google Drive.", "Android app for clinic staff (test version)."],
       platforms: [{ os: "Windows", file: "downloads/DentaCare-Setup-3.8.0.exe", size: "39.4 MB", req: "Windows 10 or 11, 64-bit", notes: ["Updating from an older version? Back up first, then update the main computer before the others."] }, { os: "Android", label: "Android app (test version)", version: "2.0.0", released: "2026-12-16", file: "downloads/DentaCare-Android-2.0.0.apk", size: "5.6 MB", req: "Android 8 or newer", notes: ["Needs DentaCare 3.8.0 on the clinic's main computer.", "Installed from outside Google Play, so Android may ask you to allow it."] }],
       /* real dashboard shown inside the laptop (home page and product page) */

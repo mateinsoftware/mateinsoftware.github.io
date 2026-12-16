@@ -397,3 +397,6 @@ body[data-page=product] .bgfx i:nth-child(2){background:radial-gradient(circle,v
 .motion .hero .tile.lg{animation:rise .9s cubic-bezier(.2,.8,.2,1) both,halo 4s 1s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:reduce){.bgfx i:nth-child(4){display:none}}
+.pvid{box-shadow:0 30px 70px -30px light-dark(rgba(15,42,67,.45),rgba(0,0,0,.8)),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
+.pvid video{object-fit:contain;background:#0F2A43}
+@media(max-width:600px){.pvid{border-radius:18px;margin-inline:-10px}}

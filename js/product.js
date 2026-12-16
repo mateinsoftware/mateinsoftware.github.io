@@ -14,7 +14,7 @@ const mail = `<a class="pill line" dir="ltr" href="mailto:${esc(window.M.D.email
 const lnav = document.createElement("div");
 lnav.className = "lnav";
 lnav.innerHTML = `<div class="wrap"><span class="name">${esc(p.name)}</span>
-<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a><a href="#highlights">${t("p.highlights")}</a><a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a><a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
+<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a><a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a><a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
 <a class="pill blue sm" href="#get">${t("nav.download")}</a></div>`;
 document.querySelector(".gnav").after(lnav);
 
@@ -32,6 +32,11 @@ main.innerHTML = `
   <p class="meta">${p.soon ? `${t(p.paused ? "paused" : "soon")} · ${esc(oses)}` : `${t("p.version")} ${esc(p.version)} · ${esc(oses)} · ${t("p.released")} ${esc(date)}`}</p>
   <div class="stage">${window.device(p)}</div>
 </div></section>
+${p.video ? `
+<section class="band" id="video"><div class="wrap">
+  <div class="head"><div><h2 class="h2">${esc(tr(p.video.title))}</h2><p class="sub">${esc(tr(p.video.sub))}</p></div></div>
+  <div class="vbox pvid"><video controls playsinline preload="none" poster="${ROOT}${esc(p.video.poster)}" src="${ROOT}${esc(p.video.src)}"></video></div>
+</div></section>` : ""}
 
 <section class="band alt" id="highlights"><div class="wrap">
   <div class="head"><h2 class="h2">${t("p.hl")}</h2><a class="more" href="#features">${t("p.allfeat")}</a></div>
