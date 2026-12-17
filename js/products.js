@@ -116,27 +116,6 @@ window.MATEIN = {
       faq: [["Which machines does it support?", "It exports standard G-code. Contact us to check your machine's controller."]]
     },
     {
-      id: "smartcon", abbr: "Sc", name: "SmartCon", category: "Engineering", color: "#b86e00", kind: "stock", isNew: false,
-      tagline: "Projects, sites and costs for contractors.",
-      headline: "Every site, under control.",
-      description: "Plan projects, track materials and labor on each site, and compare costs with the budget as work goes on.",
-      version: "", released: "", soon: true, paused: true,
-      platforms: [{ os: "Windows", file: "", size: "", req: "Windows 10 or 11, 64-bit" }],
-      mock: { title: "Projects", kpis: [["Active projects", "14"], ["Sites", "9"], ["Over budget", "2"]], chart: "Spending this week", rows: ["Cement 50 kg", "Steel rebar 12 mm", "Sand m³", "Concrete blocks", "Tiles m²", "Paint 18 L"] },
-      highlights: [
-        { title: "Budget against actual, live.", text: "See what each project has spent against its budget at any moment." },
-        { title: "Materials where they're needed.", text: "Track deliveries and use of materials on every site." },
-        { title: "Progress from the field.", text: "Record daily progress and site reports with photos." }
-      ],
-      features: [
-        { icon: "cal", title: "Projects and stages", text: "Plan stages, quantities and schedules." },
-        { icon: "truck", title: "Materials", text: "Deliveries, stock and use on each site." },
-        { icon: "user", title: "Labor and subcontractors", text: "Attendance, contracts and payments." },
-        { icon: "chart", title: "Cost reports", text: "Budget, actual cost and remaining for each project." }
-      ],
-      faq: [["Can I manage several projects?", "Yes. Each project has its own budget, sites and reports."]]
-    },
-    {
       id: "lab", logo: "img/logos/mateinlap.svg", abbr: "Lb", name: "MateinLap", category: "Healthcare", color: "#0f766e", kind: "stock", isNew: false,
       screen: "img/mateinlap/dashboard.jpg", noPhone: true,
       requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Not needed to run or activate; needed for updates and WhatsApp"]],
