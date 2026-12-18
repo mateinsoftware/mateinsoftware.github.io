@@ -154,14 +154,17 @@ window.MATEIN = {
       tagline: "A complete system for maternity hospitals and birth centres, from reception to the delivery room.",
       headline: "The whole hospital in one program.",
       description: "From the first antenatal visit to the delivery room and the newborn's file: appointments, laboratory, ultrasound, beds, theatre, pharmacy and accounts in one program.",
-      version: "0.5.1", released: "2026-12-18",
+      version: "0.5.2", released: "2026-12-18",
       video: { src: "video/matein-maternity-ar.mp4", poster: "video/maternity-poster-ar.jpg", title: "See how Matein Maternity works", sub: "From reception to the delivery room, in two minutes. On-screen text is in Arabic; names and data are fictitious." },
       requirements: [["Installation", "Administrator rights"], ["Display", "1366 × 768 or larger"], ["Internet", "Not needed to run; only for WhatsApp, Google Drive and downloading updates"], ["Local network", "Optional, main PC: ports TCP 8781 and UDP 8782, opened by the installer when that option is ticked"]],
-      notes: ["First public release, as a free 30-day trial."],
+      notes: ["The phone app for every department.", "A newborn's age is shown in days and months instead of \"0\"."],
       dlSub: "Free 30-day trial. Contact us for a licence.",
       trialA: "Yes. The download is a free 30-day trial. Contact us for a licence.",
       contact: true,
-      platforms: [{ os: "Windows", file: "downloads/MateinMaternity-Setup-0.5.1.exe", size: "28.9 MB", req: "Windows 10 or 11, 64-bit", sha256: "7beda1d6c27ed00a5601c165f744752d9f923ffabebf84ef1eb32137e3735642", shaNote: "The installer is not code-signed, so Windows SmartScreen may warn: \"More info\" then \"Run anyway\". Download it only from this page; you can compare its SHA-256 fingerprint:" }],
+      platforms: [{ os: "Windows", file: "downloads/MateinMaternity-Setup-0.5.2.exe", size: "28.9 MB", req: "Windows 10 or 11, 64-bit", sha256: "5aed0d098a482a5a6695f1c3272c642deee14c8f889a6a25c71225bcf128f0c7", shaNote: "The installer is not code-signed, so Windows SmartScreen may warn: \"More info\" then \"Run anyway\". Download it only from this page; you can compare its SHA-256 fingerprint:" }, { os: "Android", label: "Android app", version: "0.5.2", released: "2026-12-18", file: "downloads/MateinMaternity-Android-0.5.2.apk", size: "4.4 MB", req: "Android 8.0 or later", notes: ["It needs the Windows program running as the main PC on the same hospital network; the app does not work on its own.", "Installed directly from the file (not on Google Play): allow installing from this source when the phone asks.", "Then enter the main PC's address and pairing code from \"Settings → Network settings\" in the program."], verify: { title: "Verify the app", note: "The app is signed with Matein Software's key. Signing certificate SHA-256:", value: "06593bd55d96bc50b81b260cacea884df65054f7d2d6c2a905e83b6539711cbd" } }],
+      app: { title: "The department in your pocket.", lead: "An Android app that connects to the main PC over the hospital Wi-Fi; each staff member sees only what their permissions allow.", img: "img/maternity/android.jpg", size: [1600, 807], cap: "Phone app: today board, patient file, follow-up visit alert, critical result (right to left)", alt: "Four phone screens of the Matein Maternity app with fictitious data: the today board, a patient file, a follow-up visit alert and a critical lab result",
+        items: [["Reception", "Book an appointment (prevents double-booking a doctor), change today's appointment status, WhatsApp reminder."], ["Antenatal", "Record a follow-up visit, with an immediate alert for risk flags that assist the doctor and are not a diagnosis."], ["Labour ward", "Partograph readings, with an alert when the fetal heart rate is outside 110–160."], ["Laboratory", "Enter results with an immediate critical-value alert, and approve them with a confirmation naming the approver."], ["Nursing and vaccinations", "Bedside vital signs. Record a child's vaccine, overdue first."], ["Today board", "Today's appointments, active labours, occupied beds, high-risk pregnancies, critical results, overdue vaccines."]],
+        security: "Permissions are checked on the main PC for every save, every save is logged with the user's name, the password is never stored on the phone, and the connection is encrypted with the pairing code. Data stays on the hospital's computers.", needs: "It needs the Windows program running as the main PC on the same hospital network; the app does not work on its own." },
       screen: "img/maternity/dashboard.jpg", noPhone: true,
       shots: { title: "The real program.", note: "Real screenshots with made-up data.", items: [
         { img: ["img/maternity/dashboard.jpg"], size: [[1600, 900]], wide: true, cap: "Dashboard", alt: ["Matein Maternity dashboard with today's appointments, expected deliveries and cases that need follow-up"] },
@@ -199,7 +202,8 @@ window.MATEIN = {
       faq: [["Does it need the internet?", "No. Patient data stays on the hospital's own computers. Internet is needed only for optional features: WhatsApp reminders, Google Drive backup and downloading updates."],
             ["Can several computers work together?", "Yes. A main PC and secondary PCs on the hospital network, paired with a code."],
             ["How is the data backed up?", "Local backup, and optionally Google Drive using the hospital's own account."],
-            ["Are the risk flags a diagnosis?", "No. The risk flags assist the doctor and are not a diagnosis."]]
+            ["Are the risk flags a diagnosis?", "No. The risk flags assist the doctor and are not a diagnosis."],
+            ["Does the phone app work on its own?", "No. It needs the Windows program running as the main PC on the same hospital network, and connects to it over the hospital Wi-Fi."]]
     }
   ]
 };
