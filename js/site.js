@@ -36,7 +36,7 @@ const SHORT = { ar: "ع", en: "EN", he: "עב" };
 const P = D.products.map(p => {
   const o = I.products[lang] && I.products[lang][p.id];
   if (!o) return p;
-  return { ...p, tagline: o[0], headline: o[1], description: o[2],
+  return { ...p, name: o[6] || p.name, tagline: o[0], headline: o[1], description: o[2],
     highlights: p.highlights.map((h, i) => o[3][i] ? { ...h, title: o[3][i][0], text: o[3][i][1] } : h),
     features: p.features.map((f, i) => o[4][i] ? { ...f, title: o[4][i][0], text: o[4][i][1] } : f),
     faq: o[5] || p.faq };
