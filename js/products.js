@@ -150,25 +150,56 @@ window.MATEIN = {
       ]
     },
     {
-      id: "maternity", abbr: "Mt", name: "Matein Maternity", category: "Healthcare", color: "#d6336c", kind: "clinic", isNew: false,
-      tagline: "Pregnancy follow-up and maternity clinic management.",
-      headline: "Care for every stage of pregnancy.",
-      description: "Follow each pregnancy from the first visit to delivery, with visit records, test results and due-date tracking.",
-      version: "", released: "", soon: true,
-      platforms: [{ os: "Windows", file: "", size: "", req: "Windows 10 or 11, 64-bit" }],
-      mock: { kpis: [["Visits today", "18"], ["Due this month", "11"], ["High risk", "3"]], rows: ["Week 12 visit", "Ultrasound", "Week 28 visit", "Lab results"] },
+      id: "maternity", logo: "img/logos/maternity.png", abbr: "Mt", name: "Matein Maternity", category: "Healthcare", color: "#c2185b", kind: "clinic", isNew: true,
+      tagline: "A complete system for maternity hospitals and birth centres, from reception to the delivery room.",
+      headline: "The whole hospital in one program.",
+      description: "From the first antenatal visit to the delivery room and the newborn's file: appointments, laboratory, ultrasound, beds, theatre, pharmacy and accounts in one program.",
+      version: "0.5.1", released: "2026-12-18",
+      video: { src: "video/matein-maternity-ar.mp4", poster: "video/maternity-poster-ar.jpg", title: "See how Matein Maternity works", sub: "From reception to the delivery room, in two minutes. On-screen text is in Arabic; names and data are fictitious." },
+      requirements: [["Installation", "Administrator rights"], ["Display", "1366 × 768 or larger"], ["Internet", "Not needed to run; only for WhatsApp, Google Drive and downloading updates"], ["Local network", "Optional, main PC: ports TCP 8781 and UDP 8782, opened by the installer when that option is ticked"]],
+      notes: ["First public release, as a free 30-day trial."],
+      dlSub: "Free 30-day trial. Contact us for a licence.",
+      trialA: "Yes. The download is a free 30-day trial. Contact us for a licence.",
+      contact: true,
+      platforms: [{ os: "Windows", file: "downloads/MateinMaternity-Setup-0.5.1.exe", size: "28.9 MB", req: "Windows 10 or 11, 64-bit", sha256: "7beda1d6c27ed00a5601c165f744752d9f923ffabebf84ef1eb32137e3735642", shaNote: "The installer is not code-signed, so Windows SmartScreen may warn: \"More info\" then \"Run anyway\". Download it only from this page; you can compare its SHA-256 fingerprint:" }],
+      screen: "img/maternity/dashboard.jpg", noPhone: true,
+      shots: { title: "The real program.", note: "Real screenshots with made-up data.", items: [
+        { img: ["img/maternity/dashboard.jpg"], size: [[1600, 900]], wide: true, cap: "Dashboard", alt: ["Matein Maternity dashboard with today's appointments, expected deliveries and cases that need follow-up"] },
+        { img: ["img/maternity/anc-risks.jpg"], size: [[1600, 900]], cap: "Pregnancy file with risk flags", alt: ["A pregnancy file showing gestational age, due date and risk flags such as high blood pressure"] },
+        { img: ["img/maternity/growth-chart.jpg"], size: [[1600, 900]], cap: "Fetal growth chart", alt: ["Estimated fetal weight plotted against Hadlock centiles"] },
+        { img: ["img/maternity/lab-results.jpg"], size: [[1600, 900]], cap: "Lab results with a critical value", alt: ["The laboratory list of requests and results, with a critical value marked in red"] },
+        { img: ["img/maternity/partograph.jpg"], size: [[1600, 900]], cap: "Labour ward and partograph", alt: ["The labour ward with active labours and a WHO partograph chart"] },
+        { img: ["img/maternity/beds.jpg"], size: [[1600, 900]], cap: "Bed map", alt: ["Bed map of the delivery, postnatal, gynaecology and NICU rooms"] },
+        { img: ["img/maternity/account.jpg"], size: [[1600, 900]], cap: "Patient account and insurance share", alt: ["A patient account with services, the insurance share, payments and the balance"] }] },
       highlights: [
-        { title: "Each pregnancy, week by week.", text: "Gestational age and due date are calculated and shown at every visit." },
-        { title: "Visits and tests in one file.", text: "Measurements, ultrasound notes and lab results in the mother's record." },
-        { title: "Reminders before each visit.", text: "Mothers are reminded of their next appointment." }
+        { img: "img/maternity/dashboard.jpg", title: "Works offline.", text: "Patient data stays on the hospital's own computers, and several PCs work together over the hospital's local network. Internet is needed only for optional features: WhatsApp reminders and Google Drive backup." },
+        { img: "img/maternity/anc-risks.jpg", title: "Every pregnancy, followed up.", text: "Gestational age and due date from the last period, follow-up visits, and automatic risk flags such as high blood pressure or suspected pre-eclampsia. The flags assist the doctor and are not a diagnosis." },
+        { img: "img/maternity/partograph.jpg", title: "The labour ward on one screen.", text: "Active labours, the WHO partograph with an alert-line warning, CTG, the delivery record, and a separate file for every newborn with its own MRN and Apgar." },
+        { img: "img/maternity/lab-results.jpg", title: "A laboratory that warns.", text: "Critical results show in red with a prompt to notify the doctor, and a result is approved before it reaches the pregnancy file." }
       ],
       features: [
-        { icon: "user", title: "Pregnancy records", text: "History, visits and risk factors." },
-        { icon: "clock", title: "Due-date tracking", text: "Gestational age calculated automatically." },
-        { icon: "cal", title: "Appointments", text: "Visit schedule with reminders." },
-        { icon: "doc", title: "Reports", text: "Visit summaries for the mother and the doctor." }
+        { icon: "user", title: "Patient records", text: "Automatic MRN, husband, blood group, insurance." },
+        { icon: "cal", title: "Appointments & waiting list", text: "Booked, arrived, with doctor, done; prevents double-booking a doctor; ready WhatsApp reminder." },
+        { icon: "clock", title: "Antenatal care", text: "Gestational age and due date from LMP, follow-up visits, automatic risk flags (e.g. high blood pressure, suspected pre-eclampsia) that assist the doctor and are not a diagnosis, fetal growth chart against centiles (Hadlock), pregnancy card PDF." },
+        { icon: "scan", title: "Ultrasound", text: "Biometry with automatic calculations (estimated fetal weight, age from CRL), images, report." },
+        { icon: "flask", title: "Laboratory", text: "Ready test panels, urgent priority, sample collection with barcode label, critical results in red with a prompt to notify the doctor, approval before results reach the pregnancy file, PDF report." },
+        { icon: "search", title: "Assisted reproduction (IVF / ICSI)", text: "Cycles, stimulation and follicle monitoring, embryos, frozen-embryo storage, semen analysis." },
+        { icon: "list", title: "Admissions & beds", text: "Bed map for delivery, postnatal, gynaecology and NICU; stay days are added to the account." },
+        { icon: "path", title: "Labour ward & newborns", text: "Active labours, WHO partograph with alert-line warning, CTG, delivery record, and a separate file for every newborn with its own MRN and Apgar." },
+        { icon: "ruler", title: "Theatre", text: "Operation schedule, caesarean sections, WHO surgical safety checklist." },
+        { icon: "doc", title: "Nursing & postnatal", text: "Vital signs, medications, notes." },
+        { icon: "bell", title: "Vaccinations", text: "Editable schedule, overdue first, WhatsApp reminder to the mother." },
+        { icon: "box", title: "Pharmacy & stores", text: "Batches and expiry dates, first-expiry-first-out dispensing, alerts at minimum stock and before expiry." },
+        { icon: "bank", title: "Finance", text: "Patient account, automatic insurance share, tax invoices, debts and cheques, cash box and expenses, price list." },
+        { icon: "mail", title: "Insurance", text: "Companies, claims, pre-approvals, insurer payments." },
+        { icon: "chart", title: "Reports & statistics", text: "Deliveries, newborns, occupancy, operations, IVF, revenue; PDF and CSV." },
+        { icon: "user", title: "Payroll & HR", text: "Monthly payroll and a payslip for every employee." },
+        { icon: "lock", title: "Users, permissions & audit log", text: "Each user sees only their own sections; every change is logged with who made it." }
       ],
-      faq: [["Is the due date calculated automatically?", "Yes, from the date of the last period or from the ultrasound."]]
+      faq: [["Does it need the internet?", "No. Patient data stays on the hospital's own computers. Internet is needed only for optional features: WhatsApp reminders, Google Drive backup and downloading updates."],
+            ["Can several computers work together?", "Yes. A main PC and secondary PCs on the hospital network, paired with a code."],
+            ["How is the data backed up?", "Local backup, and optionally Google Drive using the hospital's own account."],
+            ["Are the risk flags a diagnosis?", "No. The risk flags assist the doctor and are not a diagnosis."]]
     }
   ]
 };

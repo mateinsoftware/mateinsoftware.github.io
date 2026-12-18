@@ -86,7 +86,7 @@ ${L ? `<section class="band" id="licence"><div class="wrap">
   <div class="wa-row">${waBtn()}${waNum}</div>
 </div></section>
 ` : ""}<section class="band" id="get"><div class="wrap">
-  <div class="head"><div><h2 class="h2">${esc(t("p.dl.title", { name: p.name }))}</h2><p class="sub">${t("p.dl.sub")}</p></div></div>
+  <div class="head"><div><h2 class="h2">${esc(t("p.dl.title", { name: p.name }))}</h2><p class="sub">${p.dlSub ? esc(tr(p.dlSub)) : t("p.dl.sub")}</p></div></div>
   ${p.start ? `<h3 class="h3 start-t">${esc(tr(p.start.title))}</h3>${steps(p.start.steps, "start")}` : ""}
   <div class="plats">${p.platforms.map(x => `<div class="plat" style="background:var(--alt)">
     <h3>${esc(plabel(x))}</h3><p class="muted small">${esc(tr(x.req))}</p>
@@ -95,12 +95,12 @@ ${L ? `<section class="band" id="licence"><div class="wrap">
     : `<p><b>${t(p.paused ? "paused" : "soon")}</b></p><p class="muted">${t(p.paused ? "p.paused.x" : "p.soon.x")}</p>${mail}`}
   </div>`).join("")}</div>
   ${p.soon ? "" : `<div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes ? p.notes.map(tr) : [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details></div>`}
-${broch}${W ? `<div class="wa-row">${waBtn()}${waNum}</div>` : ""}
+${broch}${W ? `<div class="wa-row">${waBtn()}${waNum}</div>` : ""}${p.contact ? `<div class="wa-row">${mail}</div>` : ""}
 </div></section>
 
 <section class="band alt" id="faq"><div class="wrap">
   <div class="head"><h2 class="h2">${t("p.faq")}</h2></div>
-  <div class="panel" style="padding:0 28px">${[[t("faq.trial.q"), t("faq.trial.a")], ...p.faq].map(q => `<details><summary>${esc(q[0])}</summary><div>${esc(q[1])}</div></details>`).join("")}</div>
+  <div class="panel" style="padding:0 28px">${[[t("faq.trial.q"), p.trialA ? tr(p.trialA) : t("faq.trial.a")], ...p.faq].map(q => `<details><summary>${esc(q[0])}</summary><div>${esc(q[1])}</div></details>`).join("")}</div>
 </div></section>
 
 <section class="band" id="more"><div class="wrap">
