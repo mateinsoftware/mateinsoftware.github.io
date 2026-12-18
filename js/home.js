@@ -13,7 +13,7 @@ $("cards").innerHTML = P.map(p => `<article class="card" data-cat="${esc(p.categ
 <div class="top">${tile(p)}<div>${p.isNew ? `<span class="new">${t("card.new")}</span>` : ""}<span class="muted small">${esc(t("cat." + p.category))}</span></div></div>
 <h3>${esc(p.name)}</h3>
 <p>${esc(p.tagline)}</p>
-<div class="row"><a class="more" href="${url(p)}">${t("card.learn")}</a>${p.soon ? `<span class="muted">${t(p.paused ? "paused" : "soon")}</span>` : `<a class="more" href="${url(p)}#get">${t("card.download")}</a>`}</div>
+<div class="row"><a class="more stretch" href="${url(p)}">${t("card.learn")}</a>${p.soon ? `<span class="muted">${t(p.paused ? "paused" : "soon")}</span>` : `<a class="more" href="${url(p)}#get">${t("card.download")}</a>`}</div>
 <div class="shot">${window.shot(p, [0, 0, 960, 420])}</div>
 </article>`).join("");
 
