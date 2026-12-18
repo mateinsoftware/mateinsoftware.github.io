@@ -469,3 +469,26 @@ body[data-page=product] .bgfx i:nth-child(2){background:radial-gradient(circle,v
 .card .stretch:focus-visible{outline:none}
 .card .stretch:focus-visible::after{outline:2px solid var(--link);outline-offset:-3px}
 .card .row a:not(.stretch){position:relative;z-index:2}
+
+/* DentaCare WhatsApp messages section */
+.msgline{margin:-12px auto 26px;max-width:62ch}
+.msgline a{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(37,211,102,.12);color:var(--ink);font-size:16px;font-weight:600;line-height:1.35;text-decoration:none;text-align:start}
+.msgline a:hover{background:rgba(37,211,102,.2)}
+.msgline svg{width:20px;height:20px;flex:none;color:#1fa855}
+.msgs .h2{font-size:clamp(32px,4.6vw,52px)}
+.msgs .head .sub{max-width:62ch}
+.msg-shots{display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;align-items:start;max-width:900px;margin:10px auto 8px}
+.msg-shots figure:nth-child(3){grid-column:2;grid-row:1/span 2}
+.msg-shots figure{margin:0;text-align:center}
+.msg-shots img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}
+.msg-shots figcaption{margin-top:14px;font-size:16px;font-weight:600}
+.msg-t{font-size:26px;margin:52px 0 18px}
+.msg-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.msg-item{display:flex;gap:16px;align-items:flex-start;border-radius:24px;background:var(--alt);padding:26px 24px}
+.msg-item svg{width:34px;height:34px;flex:none;color:#1fa855}
+.msg-item h4{font-size:19px;margin:2px 0 6px}
+.msg-item p{color:var(--muted);font-size:16px;margin:0}
+.msgs .steps.four .step svg{color:#1fa855}
+.msg-note{color:var(--muted);font-size:15px}
+@media(max-width:1060px){.msg-items{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.msg-shots{grid-template-columns:1fr;max-width:420px;margin-inline:auto}.msg-shots figure:nth-child(3){grid-column:auto;grid-row:auto}.msg-items{grid-template-columns:1fr}}
