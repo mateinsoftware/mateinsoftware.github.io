@@ -500,3 +500,6 @@ body[data-page=product] .bgfx i:nth-child(2){background:radial-gradient(circle,v
 [data-theme="dark"] .stage .hero-phone{filter:drop-shadow(0 0 1px rgba(255,255,255,.45)) drop-shadow(0 18px 30px rgba(0,0,0,.6))}
 @media(prefers-color-scheme:dark){html:not([data-theme="light"]) .stage .hero-phone{filter:drop-shadow(0 0 1px rgba(255,255,255,.45)) drop-shadow(0 18px 30px rgba(0,0,0,.6))}}
 @media(max-width:520px){.stage .hero-phone{width:17%;bottom:6%;left:1%}}
+
+/* keep release dates (and "Released" in the hero line) on one line */
+.nw{white-space:nowrap}
