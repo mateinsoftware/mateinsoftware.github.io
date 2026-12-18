@@ -24,7 +24,7 @@ const mail = `<a class="pill line" dir="ltr" href="mailto:${esc(window.M.D.email
 const lnav = document.createElement("div");
 lnav.className = "lnav";
 lnav.innerHTML = `<div class="wrap"><span class="name">${esc(p.name)}</span>
-<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a>${SH ? `<a href="#shots">${t("p.shots")}</a>` : ""}<a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
+<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a>${SH ? `<a href="#shots">${t("p.shots")}</a>` : ""}${p.app ? `<a href="#app">${esc(tr("Phone app"))}</a>` : ""}<a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
 <a class="pill blue sm" href="#get">${t("nav.download")}</a></div>`;
 document.querySelector(".gnav").after(lnav);
 
@@ -57,6 +57,15 @@ ${p.video ? `
 ${SH ? `<section class="band" id="shots"><div class="wrap">
   <div class="head"><div><h2 class="h2">${esc(tr(SH.title))}</h2><p class="sub">${esc(tr(SH.note))}</p></div></div>
   <div class="shots">${SH.items.map(it => `<figure class="sh${it.wide ? " wide" : ""}${it.phones ? " phones" : ""}"><div class="pair">${it.img.map((src, i) => `<a href="${ROOT}${esc(src)}" target="_blank" rel="noopener"><img src="${ROOT}${esc(src)}" width="${it.size[i][0]}" height="${it.size[i][1]}" alt="${esc(tr(it.alt[i]))}" loading="lazy" decoding="async"></a>`).join("")}</div><figcaption>${esc(tr(it.cap))}</figcaption></figure>`).join("")}</div>
+</div></section>` : ""}
+${p.app ? `<section class="band" id="app"><div class="wrap">
+  <div class="head"><div><h2 class="h2">${esc(tr(p.app.title))}</h2><p class="sub">${esc(tr(p.app.lead))}</p></div></div>
+  <div class="appsec">
+    <figure class="sh"><a href="${ROOT}${esc(p.app.img)}" target="_blank" rel="noopener"><img src="${ROOT}${esc(p.app.img)}" width="${p.app.size[0]}" height="${p.app.size[1]}" alt="${esc(tr(p.app.alt))}" loading="lazy" decoding="async"></a><figcaption>${esc(tr(p.app.cap))}</figcaption></figure>
+    <div class="appinfo"><dl>${p.app.items.map(x => `<dt>${esc(tr(x[0]))}</dt><dd>${esc(tr(x[1]))}</dd>`).join("")}</dl>
+      <p class="muted small">${esc(tr(p.app.security))}</p>
+      <p class="needs">${icon("lock")}<b>${esc(tr(p.app.needs))}</b></p></div>
+  </div>
 </div></section>` : ""}
 ${p.day ? `<section class="band" id="day"><div class="wrap">
   <div class="head"><h2 class="h2">${esc(tr(p.day.title))}</h2></div>
@@ -91,7 +100,7 @@ ${L ? `<section class="band" id="licence"><div class="wrap">
   <div class="plats">${p.platforms.map(x => `<div class="plat" style="background:var(--alt)">
     <h3>${esc(plabel(x))}</h3><p class="muted small">${esc(tr(x.req))}</p>
     ${x.file ? `<dl>${(x.version ?? p.version) ? `<dt>${t("p.version")}</dt><dd>${esc(x.version ?? p.version)}</dd>` : ""}<dt>${t("p.filesize")}</dt><dd dir="ltr">${esc(x.size)}</dd>${(x.released ? fmtDate(x.released) : date) ? `<dt>${t("p.released")}</dt><dd>${esc(x.released ? fmtDate(x.released) : date)}</dd>` : ""}</dl>${(x.notes || []).map(n => `<p class="muted small">${esc(tr(n))}</p>`).join("")}
-    <a class="pill blue" href="${esc(dl(x))}" download${x.os === "Android" ? ' type="application/vnd.android.package-archive"' : ""}>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: x.os === "Android" ? "Android" : plabel(x) }))}</a>${x.sha256 ? `<details class="sha"><summary>${esc(t("p.winwarn"))}</summary><p class="muted small">${esc(tr(x.shaNote)).replace("SHA-256", '<bdi style="white-space:nowrap">SHA-256</bdi>')}</p><code dir="ltr">${esc(x.sha256)}</code></details>` : ""}`
+    <a class="pill blue" href="${esc(dl(x))}" download${x.os === "Android" ? ' type="application/vnd.android.package-archive"' : ""}>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: x.os === "Android" ? "Android" : plabel(x) }))}</a>${x.verify ? `<details class="sha"><summary>${esc(tr(x.verify.title))}</summary><p class="muted small">${esc(tr(x.verify.note)).replace("SHA-256", '<bdi style="white-space:nowrap">SHA-256</bdi>')}</p><code dir="ltr">${esc(x.verify.value)}</code></details>` : ""}${x.sha256 ? `<details class="sha"><summary>${esc(t("p.winwarn"))}</summary><p class="muted small">${esc(tr(x.shaNote)).replace("SHA-256", '<bdi style="white-space:nowrap">SHA-256</bdi>')}</p><code dir="ltr">${esc(x.sha256)}</code></details>` : ""}`
     : `<p><b>${t(p.paused ? "paused" : "soon")}</b></p><p class="muted">${t(p.paused ? "p.paused.x" : "p.soon.x")}</p>${mail}`}
   </div>`).join("")}</div>
   ${p.soon ? "" : `<div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes ? p.notes.map(tr) : [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details></div>`}
