@@ -42,7 +42,7 @@ main.innerHTML = `
   <p class="lead">${esc(p.description)}</p>
   ${MS || CQ ? `<p class="msgline">${MS ? `<a href="#messages">${icon("mail")}<span>${esc(tr(MS.line))}</span></a>` : ""}${CQ ? `<a href="#cheques">${icon("bell")}<span>${esc(tr(CQ.line))}</span></a>` : ""}</p>` : ""}
   <div class="actions"><a class="pill blue" href="#get">${t(p.soon ? (p.paused ? "paused" : "soon") : "p.trial")}</a><a class="pill line" href="#specs">${t("p.specs")}</a>${waBtn()}</div>
-  <p class="meta">${p.soon ? `${t(p.paused ? "paused" : "soon")} · ${esc(oses)}` : `${t("p.version")} ${esc(p.version)} · ${esc(oses)} · ${t("p.released")} ${esc(date)}`}</p>
+  <p class="meta">${p.soon ? `${t(p.paused ? "paused" : "soon")} · ${esc(oses)}` : `${t("p.version")} ${esc(p.version)} · ${esc(oses)} · <span class="nw">${t("p.released")} ${esc(date)}</span>`}</p>
   <div class="stage">${window.device(p)}${p.heroPhone ? `<img class="hero-phone" src="${ROOT}${esc(p.heroPhone.img)}" width="${p.heroPhone.size[0]}" height="${p.heroPhone.size[1]}" alt="${esc(tr(p.heroPhone.alt))}" decoding="async">` : ""}</div>
 </div></section>
 ${p.video ? `
@@ -115,7 +115,7 @@ ${L ? `<section class="band" id="licence"><div class="wrap">
   ${p.start ? `<h3 class="h3 start-t">${esc(tr(p.start.title))}</h3>${steps(p.start.steps, "start")}` : ""}
   <div class="plats">${p.platforms.map(x => `<div class="plat" style="background:var(--alt)">
     <h3>${esc(plabel(x))}</h3><p class="muted small">${esc(tr(x.req))}</p>
-    ${x.file ? `<dl>${(x.version ?? p.version) ? `<dt>${t("p.version")}</dt><dd>${esc(x.version ?? p.version)}</dd>` : ""}<dt>${t("p.filesize")}</dt><dd dir="ltr">${esc(x.size)}</dd>${(x.released ? fmtDate(x.released) : date) ? `<dt>${t("p.released")}</dt><dd>${esc(x.released ? fmtDate(x.released) : date)}</dd>` : ""}</dl>${(x.notes || []).map(n => `<p class="muted small">${esc(tr(n))}</p>`).join("")}
+    ${x.file ? `<dl>${(x.version ?? p.version) ? `<dt>${t("p.version")}</dt><dd>${esc(x.version ?? p.version)}</dd>` : ""}<dt>${t("p.filesize")}</dt><dd dir="ltr">${esc(x.size)}</dd>${(x.released ? fmtDate(x.released) : date) ? `<dt>${t("p.released")}</dt><dd><span class="nw">${esc(x.released ? fmtDate(x.released) : date)}</span></dd>` : ""}</dl>${(x.notes || []).map(n => `<p class="muted small">${esc(tr(n))}</p>`).join("")}
     <a class="pill blue" href="${esc(dl(x))}" download${x.os === "Android" ? ' type="application/vnd.android.package-archive"' : ""}>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: x.os === "Android" ? "Android" : plabel(x) }))}</a>${x.verify ? `<details class="sha"><summary>${esc(tr(x.verify.title))}</summary><p class="muted small">${esc(tr(x.verify.note)).replace("SHA-256", '<bdi style="white-space:nowrap">SHA-256</bdi>')}</p><code dir="ltr">${esc(x.verify.value)}</code></details>` : ""}${x.sha256 ? `<details class="sha"><summary>${esc(t("p.winwarn"))}</summary><p class="muted small">${esc(tr(x.shaNote)).replace("SHA-256", '<bdi style="white-space:nowrap">SHA-256</bdi>')}</p><code dir="ltr">${esc(x.sha256)}</code></details>` : ""}`
     : `<p><b>${t(p.paused ? "paused" : "soon")}</b></p><p class="muted">${t(p.paused ? "p.paused.x" : "p.soon.x")}</p>${mail}`}
   </div>`).join("")}</div>
