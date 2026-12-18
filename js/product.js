@@ -18,13 +18,14 @@ const BR = p.brochure;
 const broch = BR ? `<div class="broch"><a class="pill line" href="${ROOT}${esc(BR.file)}" target="_blank" rel="noopener">${icon("doc").replace("<svg", '<svg width="18" height="18"')} ${esc(tr(BR.label))}</a><span class="muted small">${esc(tr(BR.meta))}</span></div>` : "";
 const steps = (list, cls = "") => `<div class="steps ${cls}">${list.map(x => `<div class="step">${icon(x[0])}<h3>${esc(tr(x[1]))}</h3><p>${esc(tr(x[2]))}</p></div>`).join("")}</div>`;
 const SH = p.shots;
+const MS = p.messages;
 const mail = `<a class="pill line" dir="ltr" href="mailto:${esc(window.M.D.email)}">${esc(window.M.D.email)}</a>`;
 
 /* local product navigation, under the global bar */
 const lnav = document.createElement("div");
 lnav.className = "lnav";
 lnav.innerHTML = `<div class="wrap"><span class="name">${esc(p.name)}</span>
-<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a>${SH ? `<a href="#shots">${t("p.shots")}</a>` : ""}${p.app ? `<a href="#app">${esc(tr("Phone app"))}</a>` : ""}<a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
+<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a>${SH ? `<a href="#shots">${t("p.shots")}</a>` : ""}${p.app ? `<a href="#app">${esc(tr("Phone app"))}</a>` : ""}${MS ? `<a href="#messages">${esc(tr("Messages"))}</a>` : ""}<a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
 <a class="pill blue sm" href="#get">${t("nav.download")}</a></div>`;
 document.querySelector(".gnav").after(lnav);
 
@@ -38,6 +39,7 @@ main.innerHTML = `
   <p class="kicker">${esc(p.name)}</p>
   <h1 class="display">${esc(p.headline)}</h1>
   <p class="lead">${esc(p.description)}</p>
+  ${MS ? `<p class="msgline"><a href="#messages">${icon("mail")}<span>${esc(tr(MS.line))}</span></a></p>` : ""}
   <div class="actions"><a class="pill blue" href="#get">${t(p.soon ? (p.paused ? "paused" : "soon") : "p.trial")}</a><a class="pill line" href="#specs">${t("p.specs")}</a>${waBtn()}</div>
   <p class="meta">${p.soon ? `${t(p.paused ? "paused" : "soon")} · ${esc(oses)}` : `${t("p.version")} ${esc(p.version)} · ${esc(oses)} · ${t("p.released")} ${esc(date)}`}</p>
   <div class="stage">${window.device(p)}</div>
@@ -70,6 +72,15 @@ ${p.app ? `<section class="band" id="app"><div class="wrap">
 ${p.day ? `<section class="band" id="day"><div class="wrap">
   <div class="head"><h2 class="h2">${esc(tr(p.day.title))}</h2></div>
   ${steps(p.day.steps, "four")}
+</div></section>` : ""}
+${MS ? `<section class="band msgs" id="messages"><div class="wrap">
+  <div class="head"><div><h2 class="h2">${esc(tr(MS.title))}</h2><p class="sub">${esc(tr(MS.lead))}</p></div></div>
+  <div class="msg-shots">${MS.imgs.map(m => `<figure><a href="${ROOT}${esc(m[0])}" target="_blank" rel="noopener"><img src="${ROOT}${esc(m[0])}" width="${m[1][0]}" height="${m[1][1]}" alt="${esc(tr(m[2]))}" loading="lazy" decoding="async"></a><figcaption>${esc(tr(m[2]))}</figcaption></figure>`).join("")}</div>
+  <h3 class="h3 msg-t">${esc(tr(MS.sendT))}</h3>
+  <div class="msg-items">${MS.items.map(x => `<div class="msg-item">${icon(x[0])}<div><h4>${esc(tr(x[1]))}</h4><p>${esc(tr(x[2]))}</p></div></div>`).join("")}</div>
+  <h3 class="h3 msg-t">${esc(tr(MS.whyT))}</h3>
+  ${steps(MS.why, "four")}
+  <p class="lic-note msg-note">${esc(tr(MS.note))}</p>
 </div></section>` : ""}
 <section class="band" id="features"><div class="wrap">
   <div class="head"><div><h2 class="h2">${esc(t("p.everything", { name: p.name }))}</h2><p class="sub">${esc(p.tagline)}</p></div></div>
