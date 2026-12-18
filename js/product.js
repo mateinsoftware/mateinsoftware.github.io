@@ -43,7 +43,7 @@ main.innerHTML = `
   ${MS || CQ ? `<p class="msgline">${MS ? `<a href="#messages">${icon("mail")}<span>${esc(tr(MS.line))}</span></a>` : ""}${CQ ? `<a href="#cheques">${icon("bell")}<span>${esc(tr(CQ.line))}</span></a>` : ""}</p>` : ""}
   <div class="actions"><a class="pill blue" href="#get">${t(p.soon ? (p.paused ? "paused" : "soon") : "p.trial")}</a><a class="pill line" href="#specs">${t("p.specs")}</a>${waBtn()}</div>
   <p class="meta">${p.soon ? `${t(p.paused ? "paused" : "soon")} · ${esc(oses)}` : `${t("p.version")} ${esc(p.version)} · ${esc(oses)} · ${t("p.released")} ${esc(date)}`}</p>
-  <div class="stage">${window.device(p)}</div>
+  <div class="stage">${window.device(p)}${p.heroPhone ? `<img class="hero-phone" src="${ROOT}${esc(p.heroPhone.img)}" width="${p.heroPhone.size[0]}" height="${p.heroPhone.size[1]}" alt="${esc(tr(p.heroPhone.alt))}" decoding="async">` : ""}</div>
 </div></section>
 ${p.video ? `
 <section class="band" id="video"><div class="wrap">
