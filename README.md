@@ -46,3 +46,9 @@ the release-asset URL in the `file` field in `js/products.js`.
 - للنشر: Settings › Pages › Deploy from a branch › main.
 - اللغات: الإنجليزية والعربية والعبرية. النصوص العربية والعبرية في ملف `js/i18n.js`.
 - الفيديو التوضيحي بالعربية في مجلد `video/`، ويمكن إعادة إنتاجه بعد تعديل النصوص (انظر Motion and video أعلاه).
+
+## Text for search engines
+Each product page (and the home product list) holds a plain Arabic copy of its content inside `<main>`,
+so search engines that don't run JavaScript can read it. The page script replaces it when the page loads.
+After changing a program's text in `js/products.js` or `js/i18n.js`, refresh it:
+run `python3 -m http.server 8766` in this folder, then `node tools/prerender.js`.
