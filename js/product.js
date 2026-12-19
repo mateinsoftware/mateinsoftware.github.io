@@ -14,6 +14,7 @@ const waUrl = W ? `https://wa.me/${W.number}?text=${encodeURIComponent(tr(W.text
 const waBtn = (cls = "pill wa") => W ? `<a class="${cls}" href="${esc(waUrl)}" target="_blank" rel="noopener">${waIcon} ${esc(t("p.wa"))}</a>` : "";
 const waNum = W ? `<a class="wa-num" dir="ltr" href="${esc(waUrl)}" target="_blank" rel="noopener">${esc(W.shown)}</a>` : "";
 const L = p.licence;
+const CHK = '<svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".14"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const BR = p.brochure;
 const broch = BR ? `<div class="broch"><a class="pill line" href="${ROOT}${esc(BR.file)}" target="_blank" rel="noopener">${icon("doc").replace("<svg", '<svg width="18" height="18"')} ${esc(tr(BR.label))}</a><span class="muted small">${esc(tr(BR.meta))}</span></div>` : "";
 const steps = (list, cls = "") => `<div class="steps ${cls}">${list.map(x => `<div class="step">${icon(x[0])}<h3>${esc(tr(x[1]))}</h3><p>${esc(tr(x[2]))}</p></div>`).join("")}</div>`;
@@ -26,7 +27,7 @@ const mail = `<a class="pill line" dir="ltr" href="mailto:${esc(window.M.D.email
 const lnav = document.createElement("div");
 lnav.className = "lnav";
 lnav.innerHTML = `<div class="wrap"><span class="name">${esc(p.name)}</span>
-<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a>${SH ? `<a href="#shots">${t("p.shots")}</a>` : ""}${p.app ? `<a href="#app">${esc(tr("Phone app"))}</a>` : ""}${MS ? `<a href="#messages">${esc(tr("Messages"))}</a>` : ""}${CQ ? `<a href="#cheques">${esc(tr("Cheques"))}</a>` : ""}<a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
+<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a>${SH ? `<a href="#shots">${t("p.shots")}</a>` : ""}${p.app ? `<a href="#app">${esc(tr("Phone app"))}</a>` : ""}${MS ? `<a href="#messages">${esc(tr("Messages"))}</a>` : ""}${CQ ? `<a href="#cheques">${esc(tr("Cheques"))}</a>` : ""}<a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${L.pricing ? esc(tr("Prices")) : t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
 <a class="pill blue sm" href="#get">${t("nav.download")}</a></div>`;
 document.querySelector(".gnav").after(lnav);
 
@@ -42,6 +43,7 @@ main.innerHTML = `
   <p class="lead">${esc(p.description)}</p>
   ${MS || CQ ? `<p class="msgline">${MS ? `<a href="#messages">${icon("mail")}<span>${esc(tr(MS.line))}</span></a>` : ""}${CQ ? `<a href="#cheques">${icon("bell")}<span>${esc(tr(CQ.line))}</span></a>` : ""}</p>` : ""}
   <div class="actions"><a class="pill blue" href="#get">${t(p.soon ? (p.paused ? "paused" : "soon") : "p.trial")}</a><a class="pill line" href="#specs">${t("p.specs")}</a>${waBtn()}</div>
+  ${L && L.pricing ? `<p class="price-line"><a href="#licence">${esc(tr(L.pricing.line))}</a></p>` : ""}
   <p class="meta">${p.soon ? `${t(p.paused ? "paused" : "soon")} · ${esc(oses)}` : `${t("p.version")} ${esc(p.version)} · ${esc(oses)} · <span class="nw">${t("p.released")} ${esc(date)}</span>`}</p>
   <div class="stage">${window.device(p)}${p.heroPhone ? `<img class="hero-phone" src="${ROOT}${esc(p.heroPhone.img)}" width="${p.heroPhone.size[0]}" height="${p.heroPhone.size[1]}" alt="${esc(tr(p.heroPhone.alt))}" decoding="async">` : ""}</div>
 </div></section>
@@ -106,8 +108,16 @@ ${p.data ? `<section class="band" id="data"><div class="wrap">
 
 ${L ? `<section class="band" id="licence"><div class="wrap">
   <div class="head"><h2 class="h2">${esc(tr(L.title))}</h2></div>
-  <div class="lic">${L.cards.map((c, i) => `<div class="lic-card" style="background:var(--alt)">${icon(i ? "key" : "cal")}<h3>${esc(tr(c[0]))}</h3><p>${esc(tr(c[1]))}</p></div>`).join("")}</div>
-  ${L.shared ? `<p class="lic-note">${esc(tr(L.shared))}</p>` : ""}<p class="lic-note">${esc(tr(L.note))}</p>
+  ${L.pricing ? `<p class="sub price-sub">${esc(tr(L.pricing.sub))}</p>
+  <div class="prices">${L.pricing.plans.map(x => `<div class="plan${x.featured ? " featured" : ""}">
+    ${x.badge ? `<span class="plan-badge">${esc(tr(x.badge))}</span>` : ""}
+    <h3>${esc(tr(x.name))}</h3>
+    <p class="plan-price"><span dir="ltr"><span class="cur">$</span>${x.price}</span><span class="term">${esc(tr(x.term))}</span></p>
+    <p class="plan-per">${esc(tr(x.per))}${x.save ? ` <span class="plan-save">${esc(tr(x.save))}</span>` : ""}</p>
+    <ul>${x.items.map(i => `<li>${CHK}${esc(tr(i))}</li>`).join("")}</ul>
+    ${W ? `<a class="pill ${x.featured ? "blue" : "line"} plan-cta" href="https://wa.me/${W.number}?text=${encodeURIComponent(tr(L.pricing.wa).replace("{plan}", tr(x.name)).replace("{price}", x.price))}" target="_blank" rel="noopener">${waIcon} ${esc(tr(L.pricing.cta))}</a>` : ""}
+  </div>`).join("")}</div>` : `<div class="lic">${L.cards.map((c, i) => `<div class="lic-card" style="background:var(--alt)">${icon(i ? "key" : "cal")}<h3>${esc(tr(c[0]))}</h3><p>${esc(tr(c[1]))}</p></div>`).join("")}</div>
+  ${L.shared ? `<p class="lic-note">${esc(tr(L.shared))}</p>` : ""}`}<p class="lic-note">${esc(tr(L.note))}</p>
   <div class="wa-row">${waBtn()}${waNum}</div>
 </div></section>
 ` : ""}<section class="band" id="get"><div class="wrap">
@@ -125,7 +135,7 @@ ${broch}${W ? `<div class="wa-row">${waBtn()}${waNum}</div>` : ""}${p.contact ? 
 
 <section class="band alt" id="faq"><div class="wrap">
   <div class="head"><h2 class="h2">${t("p.faq")}</h2></div>
-  <div class="panel" style="padding:0 28px">${[[t("faq.trial.q"), p.trialA ? tr(p.trialA) : t("faq.trial.a")], ...p.faq].map(q => `<details><summary>${esc(q[0])}</summary><div>${esc(q[1])}</div></details>`).join("")}</div>
+  <div class="panel" style="padding:0 28px">${[[t("faq.trial.q"), p.trialA ? tr(p.trialA) : t("faq.trial.a")], ...(L && L.pricing ? [L.pricing.faq.map(tr)] : []), ...p.faq].map(q => `<details><summary>${esc(q[0])}</summary><div>${esc(q[1])}</div></details>`).join("")}</div>
 </div></section>
 
 <section class="band" id="more"><div class="wrap">
