@@ -17,7 +17,7 @@
 <script>(function(){var d=document.documentElement,l="";try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("matein-lang")||""}catch(e){}if(l==="en"||l==="he"){d.lang=l;d.dir=l==="he"?"rtl":"ltr";d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},3000)}})()</script>
 <style>.i18n-wait body{visibility:hidden}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/css/style.css?v=32">
+<link rel="stylesheet" href="/css/style.css?v=33">
 <script>(function(){var m="";try{m=localStorage.getItem("matein-theme")||""}catch(e){}if(!m){var c=document.cookie.match(/(?:^|; )matein-theme=(light|dark)/);m=c?c[1]:""}if(m==="light"||m==="dark")document.documentElement.dataset.theme=m})()</script>
 </head>
 <body data-root="/" data-page="notfound">
@@ -33,9 +33,9 @@
   <div class="nf-list" id="nf-list"></div>
 </div></section>
 </main>
-<script src="/js/products.js?v=32"></script>
-<script src="/js/i18n.js?v=32"></script>
-<script src="/js/site.js?v=32"></script>
+<script src="/js/products.js?v=33"></script>
+<script src="/js/i18n.js?v=33"></script>
+<script src="/js/site.js?v=33"></script>
 <script>{const {P, url, tile, esc} = window.M; document.getElementById("nf-list").innerHTML = P.map(p => `<a class="nf-item" href="${url(p)}">${tile(p)}<b>${esc(p.name)}</b></a>`).join("");}</script>
 </body>
 </html>
