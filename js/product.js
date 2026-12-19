@@ -2,7 +2,7 @@
 {
 const { P, esc, url, icon, tile, ROOT, t, tr, dir, fmtDate, list } = window.M;
 const p = P.find(x => x.id === document.body.dataset.product) || P[0];
-document.title = p.name + " | Matein";
+document.title = p.name + (p.titleTag ? " | " + tr(p.titleTag) : " | Matein");
 const main = document.querySelector("main");
 const dl = x => /^https?:/.test(x.file) ? x.file : ROOT + x.file;
 const oses = list([...new Set(p.platforms.map(x => x.os))]);

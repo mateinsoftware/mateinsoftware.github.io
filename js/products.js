@@ -17,7 +17,7 @@ window.MATEIN = {
   requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Needed for activation and updates"]],
   products: [
     {
-      id: "dentacare", logo: "img/logos/dentacare.png", abbr: "Dc", name: "DentaCare", category: "Healthcare", color: "#0b8f9c", kind: "clinic", isNew: false,
+      id: "dentacare", titleTag: "Dental clinic management software", logo: "img/logos/dentacare.png", abbr: "Dc", name: "DentaCare", category: "Healthcare", color: "#0b8f9c", kind: "clinic", isNew: false,
       tagline: "Dental clinic management: appointments, patient charts and billing.",
       headline: "Every smile, on schedule.",
       description: "Book appointments, chart treatments tooth by tooth and bill visits from one place. Built for dental clinics of any size.",
@@ -74,7 +74,7 @@ window.MATEIN = {
             ["Does it work on more than one computer in the clinic?", "Yes. A main computer, extra computers and phones on one network, under the main computer's licence."]]
     },
     {
-      id: "municipality", logo: "img/logos/municipality.png", abbr: "Mu", name: "Matein Municipality", category: "Government", color: "#3a5ccc", kind: "ledger", isNew: false,
+      id: "municipality", titleTag: "Municipal services software", logo: "img/logos/municipality.png", abbr: "Mu", name: "Matein Municipality", category: "Government", color: "#3a5ccc", kind: "ledger", isNew: false,
       tagline: "Citizen services, permits and fees for municipalities.",
       headline: "City services, in one system.",
       description: "Register citizen requests, issue permits and collect fees, with a clear record of every transaction and department.",
@@ -97,7 +97,7 @@ window.MATEIN = {
       faq: [["Can several departments use it?", "Yes. Each department sees its own requests, and managers see all of them."]]
     },
     {
-      id: "cadcam", abbr: "Cc", name: "Matein CAD&CAM", category: "Engineering", color: "#e8590c", kind: "cad", isNew: true,
+      id: "cadcam", titleTag: "Design and manufacturing software", abbr: "Cc", name: "Matein CAD&CAM", category: "Engineering", color: "#e8590c", kind: "cad", isNew: true,
       tagline: "Design and manufacturing software for workshops.",
       headline: "From drawing to machine.",
       description: "Draw parts in 2D and 3D, prepare toolpaths and send them to your CNC machines from one application.",
@@ -118,7 +118,7 @@ window.MATEIN = {
       faq: [["Which machines does it support?", "It exports standard G-code. Contact us to check your machine's controller."]]
     },
     {
-      id: "lab", logo: "img/logos/mateinlap.svg", abbr: "Lb", name: "MateinLap", category: "Healthcare", color: "#0f766e", kind: "stock", isNew: false,
+      id: "lab", titleTag: "Dental lab management software", logo: "img/logos/mateinlap.svg", abbr: "Lb", name: "MateinLap", category: "Healthcare", color: "#0f766e", kind: "stock", isNew: false,
       screen: "img/mateinlap/dashboard.jpg", noPhone: true,
       requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Not needed to run or activate; needed for updates and WhatsApp"]],
       tagline: "Dental lab management: orders, clinics and accounts.",
@@ -152,7 +152,7 @@ window.MATEIN = {
       ]
     },
     {
-      id: "maternity", logo: "img/logos/maternity.png", abbr: "Mt", name: "Matein Maternity", category: "Healthcare", color: "#c2185b", kind: "clinic", isNew: true,
+      id: "maternity", titleTag: "Maternity hospital management system", logo: "img/logos/maternity.png", abbr: "Mt", name: "Matein Maternity", category: "Healthcare", color: "#c2185b", kind: "clinic", isNew: true,
       tagline: "A complete system for maternity hospitals and birth centres, from reception to the delivery room.",
       headline: "The whole hospital in one program.",
       description: "From the first antenatal visit to the delivery room and the newborn's file: appointments, laboratory, ultrasound, beds, theatre, pharmacy and accounts in one program.",
