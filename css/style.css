@@ -503,3 +503,9 @@ body[data-page=product] .bgfx i:nth-child(2){background:radial-gradient(circle,v
 
 /* keep release dates (and "Released" in the hero line) on one line */
 .nw{white-space:nowrap}
+
+/* 404 page */
+.nf .nf-code{font:700 clamp(84px,16vw,160px)/1 var(--text);letter-spacing:-.04em;margin:0 0 6px;background:linear-gradient(135deg,#0b8f9c,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.nf-item{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-size:18px}
+.nf-item:hover{box-shadow:0 10px 30px rgba(0,0,0,.08)}
