@@ -8,11 +8,14 @@ const dl = x => /^https?:/.test(x.file) ? x.file : ROOT + x.file;
 const oses = list([...new Set(p.platforms.map(x => x.os))]);
 const date = fmtDate(p.released);
 const plabel = x => x.label ? tr(x.label) : x.os;
-const W = p.whatsapp;
+const W = p.soon ? null : (p.whatsapp || { number: "972569934309", shown: "+972 56-993-4309", text: "Hello, I'd like to know more about {name}" });
 const waIcon = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>';
-const waUrl = W ? `https://wa.me/${W.number}?text=${encodeURIComponent(tr(W.text))}` : "";
+const waUrl = W ? `https://wa.me/${W.number}?text=${encodeURIComponent(tr(W.text).replace("{name}", p.name))}` : "";
 const waBtn = (cls = "pill wa") => W ? `<a class="${cls}" href="${esc(waUrl)}" target="_blank" rel="noopener">${waIcon} ${esc(t("p.wa"))}</a>` : "";
 const waNum = W ? `<a class="wa-num" dir="ltr" href="${esc(waUrl)}" target="_blank" rel="noopener">${esc(W.shown)}</a>` : "";
+const HK = p.help === "demo" ? "demo" : "install";
+const HL = W ? { t: `help.${HK}.t`, x: `help.${HK}.x`, b: `help.${HK}.b`, m: `help.${HK}.m` } : null;
+const help = HL ? `<div class="help-card"><div class="help-ic">${waIcon.replace('width="18" height="18"', 'width="30" height="30"')}</div><div class="help-txt"><h3>${esc(t(HL.t, { name: p.name }))}</h3><p>${esc(t(HL.x, { name: p.name }))}</p></div><a class="pill wa" href="https://wa.me/${W.number}?text=${encodeURIComponent(t(HL.m, { name: p.name }))}" target="_blank" rel="noopener">${waIcon} ${esc(t(HL.b))}</a></div>` : "";
 const L = p.licence;
 const CHK = '<svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".14"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const BR = p.brochure;
@@ -128,6 +131,7 @@ ${L ? `<section class="band" id="licence"><div class="wrap">
 </div></section>
 ` : ""}<section class="band" id="get"><div class="wrap">
   <div class="head"><div><h2 class="h2">${esc(t("p.dl.title", { name: p.name }))}</h2><p class="sub">${p.dlSub ? esc(tr(p.dlSub)) : t("p.dl.sub")}</p></div></div>
+  ${help}
   ${p.start ? `<h3 class="h3 start-t">${esc(tr(p.start.title))}</h3>${steps(p.start.steps, "start")}` : ""}
   <div class="plats">${p.platforms.map(x => `<div class="plat" style="background:var(--alt)">
     <h3>${esc(plabel(x))}</h3><p class="muted small">${esc(tr(x.req))}</p>

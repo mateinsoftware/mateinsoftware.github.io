@@ -75,7 +75,7 @@ window.MATEIN = {
             ["Does it work on more than one computer in the clinic?", "Yes. A main computer, extra computers and phones on one network, under the main computer's licence."]]
     },
     {
-      id: "municipality", titleTag: "Municipal services software", logo: "img/logos/municipality.png", abbr: "Mu", name: "Matein Municipality", category: "Government", color: "#3a5ccc", kind: "ledger", isNew: false,
+      id: "municipality", help: "demo", titleTag: "Municipal services software", logo: "img/logos/municipality.png", abbr: "Mu", name: "Matein Municipality", category: "Government", color: "#3a5ccc", kind: "ledger", isNew: false,
       tagline: "Citizen services, permits and fees for municipalities.",
       headline: "City services, in one system.",
       description: "Register citizen requests, issue permits and collect fees, with a clear record of every transaction and department.",
@@ -153,7 +153,7 @@ window.MATEIN = {
       ]
     },
     {
-      id: "maternity", titleTag: "Maternity hospital management system", logo: "img/logos/maternity.png", abbr: "Mt", name: "Matein Maternity", category: "Healthcare", color: "#c2185b", kind: "clinic", isNew: true,
+      id: "maternity", help: "demo", titleTag: "Maternity hospital management system", logo: "img/logos/maternity.png", abbr: "Mt", name: "Matein Maternity", category: "Healthcare", color: "#c2185b", kind: "clinic", isNew: true,
       tagline: "A complete system for maternity hospitals and birth centres, from reception to the delivery room.",
       headline: "The whole hospital in one program.",
       description: "From the first antenatal visit to the delivery room and the newborn's file: appointments, laboratory, ultrasound, beds, theatre, pharmacy and accounts in one program.",
