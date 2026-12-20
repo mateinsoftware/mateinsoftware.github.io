@@ -19,6 +19,7 @@ const BR = p.brochure;
 const broch = BR ? `<div class="broch"><a class="pill line" href="${ROOT}${esc(BR.file)}" target="_blank" rel="noopener">${icon("doc").replace("<svg", '<svg width="18" height="18"')} ${esc(tr(BR.label))}</a><span class="muted small">${esc(tr(BR.meta))}</span></div>` : "";
 const steps = (list, cls = "") => `<div class="steps ${cls}">${list.map(x => `<div class="step">${icon(x[0])}<h3>${esc(tr(x[1]))}</h3><p>${esc(tr(x[2]))}</p></div>`).join("")}</div>`;
 const SH = p.shots;
+const WN = p.whatsnew;
 const MS = p.messages;
 const CQ = p.cheques;
 const mail = `<a class="pill line" dir="ltr" href="mailto:${esc(window.M.D.email)}">${esc(window.M.D.email)}</a>`;
@@ -27,7 +28,7 @@ const mail = `<a class="pill line" dir="ltr" href="mailto:${esc(window.M.D.email
 const lnav = document.createElement("div");
 lnav.className = "lnav";
 lnav.innerHTML = `<div class="wrap"><span class="name">${esc(p.name)}</span>
-<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a>${SH ? `<a href="#shots">${t("p.shots")}</a>` : ""}${p.app ? `<a href="#app">${esc(tr("Phone app"))}</a>` : ""}${MS ? `<a href="#messages">${esc(tr("Messages"))}</a>` : ""}${CQ ? `<a href="#cheques">${esc(tr("Cheques"))}</a>` : ""}<a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${L.pricing ? esc(tr("Prices")) : t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
+<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${WN ? `<a href="#new">${esc(tr(WN.nav))}</a>` : ""}${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a>${SH ? `<a href="#shots">${t("p.shots")}</a>` : ""}${p.app ? `<a href="#app">${esc(tr("Phone app"))}</a>` : ""}${MS ? `<a href="#messages">${esc(tr("Messages"))}</a>` : ""}${CQ ? `<a href="#cheques">${esc(tr("Cheques"))}</a>` : ""}<a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${L.pricing ? esc(tr("Prices")) : t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
 <a class="pill blue sm" href="#get">${t("nav.download")}</a></div>`;
 document.querySelector(".gnav").after(lnav);
 
@@ -51,6 +52,11 @@ ${p.video ? `
 <section class="band" id="video"><div class="wrap">
   <div class="head"><div><h2 class="h2">${esc(tr(p.video.title))}</h2><p class="sub">${esc(tr(p.video.sub))}</p></div></div>
   <div class="vbox pvid"><video controls playsinline preload="none" poster="${ROOT}${esc(p.video.poster)}" src="${ROOT}${esc(p.video.src)}"></video></div>${broch}
+</div></section>` : ""}
+
+${WN ? `<section class="band wn" id="new"><div class="wrap">
+  <div class="head"><h2 class="h2">${esc(tr(WN.title))}</h2></div>
+  <div class="wn-list">${WN.items.map(x => `<article class="wn-item"><a class="wn-img" href="${ROOT}${esc(x.img)}" target="_blank" rel="noopener"><img src="${ROOT}${esc(x.img)}" width="1600" height="900" alt="${esc(tr(x.alt))}" loading="lazy" decoding="async"></a><div class="wn-txt"><h3>${esc(tr(x.title))}</h3><p>${esc(tr(x.text))}</p>${x.note ? `<p class="wn-note">${esc(tr(x.note))}</p>` : ""}</div></article>`).join("")}</div>
 </div></section>` : ""}
 
 <section class="band alt" id="highlights"><div class="wrap">

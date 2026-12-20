@@ -12,6 +12,7 @@ const R = require('path').resolve(__dirname, '..') + '/';
    const oses = list([...new Set(p.platforms.map(x => x.os))]);
    let o = `<h1>${esc(p.name)}: ${esc(p.headline)}</h1><p>${esc(p.description)}</p>`;
    o += `<p>${p.soon ? esc(t(p.paused ? 'paused' : 'soon')) + ' · ' + esc(oses) : `${t('p.version')} ${esc(p.version)} · ${esc(oses)} · ${t('p.released')} ${esc(fmtDate(p.released))}`}</p>`;
+   const W = p.whatsnew; if (W) o += sec(tr(W.title), ul(W.items.map(x => [tr(x.title), tr(x.text) + (x.note ? ' ' + tr(x.note) : '')])));
    o += sec(t('p.hl'), ul(p.highlights.map(h => [h.title, h.text])));
    if (p.day) o += sec(tr(p.day.title), ul(p.day.steps.map(s => [tr(s[1]), tr(s[2])])));
    const M = p.messages; if (M) o += sec(tr(M.title), `<p>${esc(tr(M.lead))}</p><h3>${esc(tr(M.sendT))}</h3>${ul(M.items.map(x => [tr(x[1]), tr(x[2])]))}<h3>${esc(tr(M.whyT))}</h3>${ul(M.why.map(x => [tr(x[1]), tr(x[2])]))}<p>${esc(tr(M.note))}</p>`);
