@@ -278,3 +278,25 @@ if (!saved && lang !== "ar") document.addEventListener("DOMContentLoaded", () =>
 }
 window.M = { D, P, esc, url, icon, tile, ROOT, t, tr, lang, dir, fmtDate, list };
 }
+
+/* Visitor statistics (GoatCounter: no cookies, no personal data).
+   Off until STATS_CODE is set to the site's GoatCounter code, e.g. "matein" for https://matein.goatcounter.com.
+   Counts page views, and as events: installer/APK downloads, WhatsApp clicks and email clicks. */
+(function () {
+  const STATS_CODE = "";
+  if (!STATS_CODE || location.hostname === "localhost" || location.protocol === "file:") return;
+  window.goatcounter = { no_onload: false };
+  const s = document.createElement("script");
+  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = `https://${STATS_CODE}.goatcounter.com/count`;
+  document.head.appendChild(s);
+  const page = location.pathname.replace(/^.*\//, "").replace(/\.html$/, "") || "home";
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    const h = a.getAttribute("href"); let ev = "";
+    if (/\.(exe|apk|msi|zip)(\?|$)/i.test(h)) ev = "download/" + h.split("/").pop().split("?")[0];
+    else if (/^https:\/\/wa\.me\//.test(h)) ev = "whatsapp/" + page + (a.closest(".help-card") ? "/help" : a.closest(".plan") ? "/price" : "");
+    else if (/^mailto:/.test(h)) ev = "email/" + page;
+    if (ev && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: ev, title: ev, event: true });
+  }, true);
+})();
