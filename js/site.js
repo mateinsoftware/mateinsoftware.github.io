@@ -283,7 +283,7 @@ window.M = { D, P, esc, url, icon, tile, ROOT, t, tr, lang, dir, fmtDate, list }
    Off until STATS_CODE is set to the site's GoatCounter code, e.g. "matein" for https://matein.goatcounter.com.
    Counts page views, and as events: installer/APK downloads, WhatsApp clicks and email clicks. */
 (function () {
-  const STATS_CODE = "";
+  const STATS_CODE = "matein";
   if (!STATS_CODE || location.hostname === "localhost" || location.protocol === "file:") return;
   window.goatcounter = { no_onload: false };
   const s = document.createElement("script");
