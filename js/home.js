@@ -2,10 +2,10 @@
 {
 const { D, P, esc, url, icon, tile, t, fmtDate, list } = window.M;
 const $ = id => document.getElementById(id);
-const first = P[0], phoneApp = P[1] || P[0];
+const first = P[0];
 document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
 
-$("hero-device").innerHTML = window.device(first, phoneApp);
+$("hero-device").innerHTML = window.device(first);
 $("hero-callout").innerHTML = `<div><b dir="ltr">${esc(first.name)} ${esc(first.version)}</b><span>${esc(t("callout.sub"))}</span></div><a class="pill blue sm" href="${url(first)}#get">${t("card.download")}</a>`;
 
 /* catalog */

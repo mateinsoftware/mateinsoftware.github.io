@@ -17,7 +17,7 @@ window.MATEIN = {
   requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Needed for activation and updates"]],
   products: [
     {
-      id: "dentacare", titleTag: "Dental clinic management software", logo: "img/logos/dentacare.png", abbr: "Dc", name: "DentaCare", category: "Healthcare", color: "#0b8f9c", kind: "clinic", isNew: false,
+      id: "dentacare", titleTag: "Dental clinic management software", logo: "img/logos/dentacare.png", abbr: "Dc", name: "DentaCare", category: "Healthcare", color: "#0b8f9c", neon: "#1fe5d0", kind: "clinic", isNew: false,
       tagline: "Dental clinic management: appointments, patient charts and billing.",
       headline: "Every smile, on schedule.",
       description: "Book appointments, chart treatments tooth by tooth and bill visits from one place. Built for dental clinics of any size.",
@@ -30,7 +30,6 @@ window.MATEIN = {
       /* real dashboard shown inside the laptop (home page and product page) */
       screen: "img/dentacare-dashboard.jpg",
       mock: { kpis: [["Today's patients", "24"], ["Appointments", "18"], ["Payments due", "7"]], rows: ["Cleaning", "Filling", "Check-up", "Root canal"] },
-      phoneShot: "img/dentacare/phone-today.jpg",
       brochure: { file: "downloads/DentaCare-Brochure-AR.pdf", label: "Download the brochure (PDF)", meta: "7 pages, 1.7 MB, in Arabic" },
       shots: { title: "The real program.", note: "Real screenshots with made-up data.", items: [
         { img: ["img/dentacare/dashboard.jpg"], size: [[1600, 900]], wide: true, cap: "Dashboard: today's appointments, revenue and debts on one screen.", alt: ["DentaCare dashboard with today's appointments, monthly revenue, patient debts and a revenue chart"] },
@@ -75,7 +74,7 @@ window.MATEIN = {
             ["Does it work on more than one computer in the clinic?", "Yes. A main computer, extra computers and phones on one network, under the main computer's licence."]]
     },
     {
-      id: "municipality", help: "demo", titleTag: "Municipal services software", logo: "img/logos/municipality.png", abbr: "Mu", name: "Matein Municipality", category: "Government", color: "#3a5ccc", kind: "ledger", isNew: false,
+      id: "municipality", help: "demo", titleTag: "Municipal services software", logo: "img/logos/municipality.png", abbr: "Mu", name: "Matein Municipality", category: "Government", color: "#3a5ccc", neon: "#6f9bff", kind: "ledger", isNew: false,
       tagline: "Citizen services, permits and fees for municipalities.",
       headline: "City services, in one system.",
       description: "Register citizen requests, issue permits and collect fees, with a clear record of every transaction and department.",
@@ -98,7 +97,7 @@ window.MATEIN = {
       faq: [["Can several departments use it?", "Yes. Each department sees its own requests, and managers see all of them."]]
     },
     {
-      id: "cadcam", titleTag: "Design and manufacturing software", abbr: "Cc", name: "Matein CAD&CAM", category: "Engineering", color: "#e8590c", kind: "cad", isNew: true,
+      id: "cadcam", titleTag: "Design and manufacturing software", abbr: "Cc", name: "Matein CAD&CAM", category: "Engineering", color: "#e8590c", neon: "#ff8038", kind: "cad", isNew: true,
       tagline: "Design and manufacturing software for workshops.",
       headline: "From drawing to machine.",
       description: "Draw parts in 2D and 3D, prepare toolpaths and send them to your CNC machines from one application.",
@@ -119,8 +118,8 @@ window.MATEIN = {
       faq: [["Which machines does it support?", "It exports standard G-code. Contact us to check your machine's controller."]]
     },
     {
-      id: "lab", titleTag: "Dental lab management software", logo: "img/logos/mateinlap.svg", abbr: "Lb", name: "MateinLap", category: "Healthcare", color: "#0f766e", kind: "stock", isNew: false,
-      screen: "img/mateinlap/dashboard.jpg", noPhone: true,
+      id: "lab", titleTag: "Dental lab management software", logo: "img/logos/mateinlap.svg", abbr: "Lb", name: "MateinLap", category: "Healthcare", color: "#0f766e", neon: "#2fe6a8", kind: "stock", isNew: false,
+      screen: "img/mateinlap/dashboard.jpg",
       requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Not needed to run or activate; needed for updates and WhatsApp"]],
       tagline: "Dental lab management: orders, clinics and accounts.",
       headline: "Every case, on time.",
@@ -153,7 +152,7 @@ window.MATEIN = {
       ]
     },
     {
-      id: "maternity", help: "demo", titleTag: "Maternity hospital management system", logo: "img/logos/maternity.png", abbr: "Mt", name: "Matein Maternity", category: "Healthcare", color: "#c2185b", kind: "clinic", isNew: true,
+      id: "maternity", help: "demo", titleTag: "Maternity hospital management system", logo: "img/logos/maternity.png", abbr: "Mt", name: "Matein Maternity", category: "Healthcare", color: "#c2185b", neon: "#ff5c9d", kind: "clinic", isNew: true,
       tagline: "A complete system for maternity hospitals and birth centres, from reception to the delivery room.",
       headline: "The whole hospital in one program.",
       description: "From the first antenatal visit to the delivery room and the newborn's file: appointments, laboratory, ultrasound, beds, theatre, pharmacy and accounts in one program.",
@@ -169,8 +168,7 @@ window.MATEIN = {
         items: [["Reception", "Book an appointment (prevents double-booking a doctor), change today's appointment status, WhatsApp reminder."], ["Antenatal", "Record a follow-up visit, with an immediate alert for risk flags that assist the doctor and are not a diagnosis."], ["Labour ward", "Partograph readings, with an alert when the fetal heart rate is outside 110–160."], ["Laboratory", "Enter results with an immediate critical-value alert, and approve them with a confirmation naming the approver."], ["Nursing and vaccinations", "Bedside vital signs. Record a child's vaccine, overdue first."], ["Today board", "Today's appointments, active labours, occupied beds, high-risk pregnancies, critical results, overdue vaccines."]],
         security: "Permissions are checked on the main PC for every save, every save is logged with the user's name, the password is never stored on the phone, and the connection is encrypted with the pairing code. Data stays on the hospital's computers.", needs: "It needs the Windows program running as the main PC on the same hospital network; the app does not work on its own." },
       whatsnew: {"title": "New in 0.5.3.", "nav": "New", "items": [{"img": "img/maternity/messages.jpg", "title": "Private messages between hospital staff, inside the program.", "text": "One-to-one chats, an unread count in the menu, a \"new message\" alert that opens the chat, a \"seen\" mark, and the current patient can be attached so her file opens from the message in one click (for users with permission). Works on every PC on the hospital network; only the two people in a chat can read it, not even the administrator; stored on the main PC and included in backups.", "note": "In the Windows program, over the hospital network only; not in the phone app.", "alt": "The internal messages screen: a chat about a patient with her file attached, and a \"seen\" mark"}, {"img": "img/maternity/dashboard.jpg", "title": "A new glass look, and the hospital's logo.", "text": "A modern glass look in the program's colours, clear icons, and smooth page transitions (can be turned off; the classic look remains). Each PC can choose its own wallpaper. The hospital's logo appears at the top of the menu and on invoices, reports, prescriptions and every PDF.", "alt": "The dashboard in the new glass look"}, {"img": "img/maternity/speed.jpg", "title": "Fast however large the data gets.", "text": "Tested on a fictitious database of 50,000 patient files and 750,000 records (pregnancies, visits, appointments, charges, payments). Times measured on the development PC: patient records 0.2 s, search across all files 0.2 s, debts and accounts 0.5 s, new appointment form 0.6 s, and starting the program with the dashboard 1.3 s.", "note": "Times vary by PC.", "alt": "Bar chart of the times measured with 50,000 patients on the development PC"}]},
-      screen: "img/maternity/dashboard.jpg", noPhone: true,
-      heroPhone: { img: "img/maternity/phone.png", size: [756, 1532], alt: "Matein Maternity phone app: today board with fictitious data" },
+      screen: "img/maternity/dashboard.jpg",
       shots: { title: "The real program.", note: "Real screenshots with made-up data.", items: [
         { img: ["img/maternity/dashboard.jpg"], size: [[1600, 900]], wide: true, cap: "Dashboard", alt: ["Matein Maternity dashboard with today's appointments, expected deliveries and cases that need follow-up"] },
         { img: ["img/maternity/anc-risks.jpg"], size: [[1600, 900]], cap: "Pregnancy file with risk flags", alt: ["A pregnancy file showing gestational age, due date and risk flags such as high blood pressure"] },

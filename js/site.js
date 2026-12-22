@@ -132,26 +132,8 @@ function screen(p) {
   ["Overview", "Reports", "Customers", "Items", "Settings"].forEach((t, i) => { const y = 120 + i * 40; if (!i) side += `<rect x="12" y="${y - 22}" width="146" height="32" rx="8" fill="${p.color}" opacity=".14"/>`; side += T(28, y, 13, i ? 400 : 600, t, i ? "var(--muted)" : p.color); });
   return R(0, 0, 960, 600, 0, "var(--scr)") + side + `<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>` + T(220, 64, 24, 700, (p.mock && p.mock.title) || (p.kind === "cad" ? "Design" : "Overview")) + R(760, 42, 160, 32, 16, "var(--scr2)") + panel(p);
 }
-function phone(p) {
-  seed = p.name.length * 311;
-  let g = R(0, 0, 390, 800, 0, "var(--scr)") + T(36, 50, 16, 600, "9:41") + `<rect x="135" y="22" width="120" height="34" rx="17" fill="#000"/>` + (p.logo ? `<image href="${ROOT}${esc(p.logo)}" x="24" y="96" width="48" height="48"/>` : `<rect x="24" y="96" width="48" height="48" rx="12" fill="${p.color}"/>` + T(34, 128, 18, 700, p.abbr, "#fff")) + T(24, 196, 30, 700, p.name.replace("Matein ", "")) + R(24, 224, 342, 170, 22, "var(--scr2)");
-  let d = "M44 360"; for (let i = 1; i <= 10; i++) d += ` L${44 + i * 30} ${(360 - i * 9 - rnd() * 40).toFixed(1)}`;
-  g += `<path class="draw" pathLength="1" d="${d}" fill="none" stroke="${p.color}" stroke-width="4" stroke-linejoin="round"/>` + T(44, 262, 15, 500, "This month", "var(--muted)");
-  for (let i = 0; i < 5; i++) { const y = 424 + i * 66; g += `<g class="pop" ${D_(600 + i * 110)}>` + R(24, y, 342, 54, 14, "var(--scr2)") + `<circle cx="54" cy="${y + 27}" r="12" fill="${p.color}" opacity="${.3 + i * .14}"/>` + R(78, y + 16, 150 + rnd() * 80, 9, 4.5, "var(--scr3)") + R(78, y + 32, 80, 7, 3.5, "var(--scr3)") + "</g>"; }
-  return g;
-}
-/* full hardware render: laptop with the app, phone beside it */
-window.device = (p, q = p) => `<svg viewBox="${q.noPhone ? "0 0 1120 720" : "0 0 1200 720"}" role="img" aria-label="${esc(p.name)} running on a laptop${q.noPhone ? "" : ` and ${esc(q.name)} on a phone`}">
-<ellipse cx="560" cy="672" rx="520" ry="16" fill="var(--ink)" opacity=".07"/>
-<rect x="150" y="20" width="820" height="560" rx="26" fill="var(--bezel)"/>
-${p.screen ? `<image href="${ROOT}${esc(p.screen)}" x="168" y="38" width="784" height="490" preserveAspectRatio="xMidYMid slice"/>` : `<svg x="168" y="38" width="784" height="490" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice">${screen(p)}</svg>`}
-<rect x="168" y="528" width="784" height="34" fill="var(--bezel)"/>
-<path d="M70 580h980v14c0 22-30 40-70 40H140c-40 0-70-18-70-40z" fill="var(--metal)"/>
-<path d="M70 580h980v8H70z" fill="var(--metal2)"/>
-<path d="M500 580h120v4a8 8 0 01-8 8H508a8 8 0 01-8-8z" fill="var(--metal2)"/>
-${q.noPhone ? "" : `<rect x="938" y="232" width="232" height="460" rx="40" fill="var(--bezel)"/>
-<svg x="950" y="244" width="208" height="436" viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice"><clipPath id="ph-${q.id}"><rect width="390" height="800" rx="56"/></clipPath><g clip-path="url(#ph-${q.id})">${q.phoneShot ? `<image href="${ROOT}${esc(q.phoneShot)}" width="390" height="800" preserveAspectRatio="xMidYMin slice"/>` : phone(q)}</g></svg>`}
-</svg>`;
+/* hero hardware: a 4K render of the laptop (and phone, where the program has an app). See tools/render_devices.py */
+window.device = p => { const f = w => `${ROOT}img/device/${p.id}-${w}.webp`; return `<div class="device"><img src="${f(1920)}" srcset="${[960, 1920, 3840].map(w => `${f(w)} ${w}w`).join(", ")}" sizes="(max-width:1164px) 94vw, 1120px" width="3840" height="2360" alt="${esc(p.name)}" fetchpriority="high" decoding="async"></div>`; };
 /* a cropped app window for cards and slides; region = [x,y,w,h] of the 960×600 screen */
 window.shot = (p, region = [0, 0, 960, 520]) => `<svg viewBox="${region.join(" ")}" role="img" aria-label="${esc(p.name)} screen"><clipPath id="w-${p.id}-${region[0]}-${region[1]}"><rect x="${region[0]}" y="${region[1]}" width="${region[2]}" height="${region[3] + 40}" rx="22"/></clipPath><g clip-path="url(#w-${p.id}-${region[0]}-${region[1]})">${p.screen ? `<image href="${ROOT}${esc(p.screen)}" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMin slice"/>` : screen(p)}</g><rect x="${region[0] + .5}" y="${region[1] + .5}" width="${region[2] - 1}" height="${region[3] + 40}" rx="22" fill="none" stroke="var(--line)"/></svg>`;
 
@@ -180,7 +162,7 @@ document.body.prepend(header);
 if (document.body.dataset.page !== "video") {
   const fx = document.createElement("div"); fx.className = "bgfx"; fx.setAttribute("aria-hidden", "true"); fx.innerHTML = "<i></i><i></i><i></i><i></i>";
   const prod = document.body.dataset.product && P.find(x => x.id === document.body.dataset.product);
-  if (prod) document.documentElement.style.setProperty("--pc", prod.color);
+  if (prod) { const st = document.documentElement.style; st.setProperty("--pc", prod.color); st.setProperty("--hot", prod.neon); }
   const bar = document.createElement("div"); bar.className = "progress"; bar.setAttribute("aria-hidden", "true");
   document.body.prepend(fx, bar);
   let raf = 0;
@@ -276,7 +258,10 @@ if (!saved && lang !== "ar") document.addEventListener("DOMContentLoaded", () =>
   else if (pr && md) md.content = pr.metaDesc ? tr(pr.metaDesc) : pr.tagline;
   document.documentElement.classList.remove("i18n-wait");
 }
-window.M = { D, P, esc, url, icon, tile, ROOT, t, tr, lang, dir, fmtDate, list };
+/* puts the last word of a headline in the neon label */
+const mark = s => esc(s).replace(/([^\s]+?)([.!?؟]?)$/, '<span class="hl">$1</span>$2');
+document.querySelectorAll('h1[data-i18n="hero.title"]').forEach(h => { h.innerHTML = mark(h.textContent); });
+window.M = { mark, D, P, esc, url, icon, tile, ROOT, t, tr, lang, dir, fmtDate, list };
 }
 
 /* Visitor statistics (GoatCounter: no cookies, no personal data).

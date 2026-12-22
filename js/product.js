@@ -43,13 +43,13 @@ main.innerHTML = `
   <div style="display:flex;justify-content:center;margin-bottom:18px">${tile(p, "lg")}</div>
   ${p.isNew ? `<span class="new">${t("card.new")}</span>` : ""}
   <p class="kicker">${esc(p.name)}</p>
-  <h1 class="display">${esc(p.headline)}</h1>
+  <h1 class="display">${window.M.mark(p.headline)}</h1>
   <p class="lead">${esc(p.description)}</p>
   ${MS || CQ ? `<p class="msgline">${MS ? `<a href="#messages">${icon("mail")}<span>${esc(tr(MS.line))}</span></a>` : ""}${CQ ? `<a href="#cheques">${icon("bell")}<span>${esc(tr(CQ.line))}</span></a>` : ""}</p>` : ""}
   <div class="actions"><a class="pill blue" href="#get">${t(p.soon ? (p.paused ? "paused" : "soon") : "p.trial")}</a><a class="pill line" href="#specs">${t("p.specs")}</a>${waBtn()}</div>
   ${L && L.pricing ? `<p class="price-line"><a href="#licence">${esc(tr(L.pricing.line))}</a></p>` : ""}
   <p class="meta">${p.soon ? `${t(p.paused ? "paused" : "soon")} · ${esc(oses)}` : `${t("p.version")} ${esc(p.version)} · ${esc(oses)} · <span class="nw">${t("p.released")} ${esc(date)}</span>`}</p>
-  <div class="stage">${window.device(p)}${p.heroPhone ? `<img class="hero-phone" src="${ROOT}${esc(p.heroPhone.img)}" width="${p.heroPhone.size[0]}" height="${p.heroPhone.size[1]}" alt="${esc(tr(p.heroPhone.alt))}" decoding="async">` : ""}</div>
+  <div class="stage">${window.device(p)}</div>
 </div></section>
 ${p.video ? `
 <section class="band" id="video"><div class="wrap">
