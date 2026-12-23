@@ -59,7 +59,7 @@ ${p.video ? `
 
 ${WN ? `<section class="band wn" id="new"><div class="wrap">
   <div class="head"><h2 class="h2">${esc(tr(WN.title))}</h2></div>
-  <div class="wn-list">${WN.items.map(x => `<article class="wn-item"><a class="wn-img" href="${ROOT}${esc(x.img)}" target="_blank" rel="noopener"><img src="${ROOT}${esc(x.img)}" width="1600" height="900" alt="${esc(tr(x.alt))}" loading="lazy" decoding="async"></a><div class="wn-txt"><h3>${esc(tr(x.title))}</h3><p>${esc(tr(x.text))}</p>${x.note ? `<p class="wn-note">${esc(tr(x.note))}</p>` : ""}</div></article>`).join("")}</div>
+  <div class="wn-list">${WN.items.map(x => `<article class="wn-item"><a class="wn-img" href="${ROOT}${esc(x.img)}" target="_blank" rel="noopener"><img src="${ROOT}${esc(x.img)}" width="1600" height="900" alt="${esc(tr(x.alt))}" loading="lazy" decoding="async"></a><div class="wn-txt">${x.v ? `<p class="wn-v">${esc(tr(x.v))}</p>` : ""}<h3>${esc(tr(x.title))}</h3><p>${esc(tr(x.text))}</p>${x.note ? `<p class="wn-note">${esc(tr(x.note))}</p>` : ""}</div></article>`).join("")}</div>
 </div></section>` : ""}
 
 <section class="band alt" id="highlights"><div class="wrap">

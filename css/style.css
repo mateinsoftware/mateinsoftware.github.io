@@ -547,6 +547,7 @@ article.pre dt{font-weight:700;margin-top:14px}article.pre dd{margin:4px 0 0}
 .wn-img img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.16)}
 .wn-txt h3{font-size:clamp(24px,2.6vw,32px);margin:0 0 12px;line-height:1.2}
 .wn-txt p{margin:0;font-size:17px;line-height:1.7;color:var(--muted)}
+.wn-txt .wn-v{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--hot-text)}
 .wn-txt .wn-note{margin-top:14px;font-size:15px;font-weight:600;color:var(--ink)}
 @media (max-width:860px){.wn-item{grid-template-columns:1fr;gap:20px}.wn-item:nth-child(even) .wn-img{order:0}.wn-list{gap:40px}}
 /* Help card next to the downloads */
