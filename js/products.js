@@ -17,7 +17,7 @@ window.MATEIN = {
   requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Needed for activation and updates"]],
   products: [
     {
-      id: "dentacare", titleTag: "Dental clinic management software", logo: "img/logos/dentacare.png", abbr: "Dc", name: "DentaCare", category: "Healthcare", color: "#0b8f9c", neon: "#1fe5d0", kind: "clinic", isNew: false,
+      id: "dentacare", navy: ["highlights", "day", "features", "licence"], titleTag: "Dental clinic management software", logo: "img/logos/dentacare.png", abbr: "Dc", name: "DentaCare", category: "Healthcare", color: "#0b8f9c", neon: "#1fe5d0", kind: "clinic", isNew: false,
       tagline: "Dental clinic management: appointments, patient charts and billing.",
       headline: "Every smile, on schedule.",
       description: "Book appointments, chart treatments tooth by tooth and bill visits from one place. Built for dental clinics of any size.",
@@ -152,7 +152,7 @@ window.MATEIN = {
       ]
     },
     {
-      id: "maternity", help: "demo", titleTag: "Maternity hospital management system", logo: "img/logos/maternity.png", abbr: "Mt", name: "Matein Maternity", category: "Healthcare", color: "#c2185b", neon: "#ff5c9d", kind: "clinic", isNew: true,
+      id: "maternity", navy: ["highlights", "app", "faq"], help: "demo", titleTag: "Maternity hospital management system", logo: "img/logos/maternity.png", abbr: "Mt", name: "Matein Maternity", category: "Healthcare", color: "#c2185b", neon: "#ff5c9d", kind: "clinic", isNew: true,
       tagline: "A complete system for maternity hospitals and birth centres, from reception to the delivery room.",
       headline: "The whole hospital in one program.",
       description: "From the first antenatal visit to the delivery room and the newborn's file: appointments, laboratory, ultrasound, beds, theatre, pharmacy and accounts in one program.",

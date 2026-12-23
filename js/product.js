@@ -156,6 +156,9 @@ ${broch}${W ? `<div class="wa-row">${waBtn()}${waNum}</div>` : ""}${p.contact ? 
 /* carousel: the buttons move toward the reading start or end; arrow keys move physically */
 /* pages with the longer layout: alternate the band backgrounds in order */
 if (SH) [...main.querySelectorAll(":scope > section.band")].forEach((el, i) => el.classList.toggle("alt", i % 2 === 1));
+/* 60/30/10: navy support bands per page length, one accent band for the download */
+(p.navy || []).forEach(id => { const el = document.getElementById(id); if (el) { el.classList.remove("alt"); el.classList.add("navy"); } });
+document.getElementById("get").classList.replace("alt", "act") || document.getElementById("get").classList.add("act");
 const rail = document.getElementById("rail");
 const w = () => rail.querySelector(".slide").offsetWidth + 20;
 const flip = dir === "rtl" ? -1 : 1;

@@ -1,16 +1,16 @@
 /* VOICE   calm, premium product showroom: Autodesk's structure (product catalog, mega menu, download center, support) in Apple's quiet voice
    IDEA    an Apple product page — each Matein app shown as hardware in a white gallery, labelled by small type and blue pills
    PICTURE 4K 3D renders of each app on a laptop and phone (tools/render_devices.py → img/device/)
-   COLOUR  Logo Navy #0f2a43 stage and navigation, white pages, brand neon turquoise --hot for actions and highlights; each product page sets --hot to a neon tone of that program's own colour; night: Midnight #060e1a
+   COLOUR  60/30/10. 60 calm: near-white pages (night: near-black). 30 support: Logo Navy #0f2a43 for navigation, hero, .navy bands and footer. 10 accent: one colour per page, --hot (turquoise; each program's own neon on its page), kept for actions, icons and the .act band. See the end of this file
    TYPE    SF Pro Display / Text (system on Apple devices) with Inter as the web fallback
    LAYOUT  centred hero stage with the render beneath; Studio Mist bands holding white 28px cards; phone stacks title, picture, buttons
    Tokens come from design/apple-iphone-duo-light.json and design/apple-iphone-18-pro-dark.json (styles.refero.design) */
 
 :root{color-scheme:light dark;
---bg:light-dark(#fbfdff,#060e1a);
---alt:light-dark(#eef3f8,#0c1828);
---card:light-dark(#ffffff,#0f1d30);
---raise:light-dark(#fafcff,#0b1626);
+--bg:light-dark(#fafbfd,#090d14);
+--alt:light-dark(#f0f3f7,#121923);
+--card:light-dark(#ffffff,#151d28);
+--raise:light-dark(#fafcff,#111822);
 --ink:light-dark(#0b1d30,#f5f8fb);
 --muted:light-dark(#55657a,#9aabc2);
 --line:light-dark(#d3dde8,#22344c);
@@ -18,8 +18,8 @@
 --outline:light-dark(#7f8ea0,#66778c);
 --hot:#1fe5d0;
 --hot-ink:#06182a;
---hot-text:light-dark(color-mix(in srgb,var(--pc,#0b7f8b) 88%,#000),var(--hot));
---link:light-dark(#0b7580,#4fe3d6);
+--hot-text:light-dark(color-mix(in srgb,var(--pc,#0b7f8b) 80%,#000),var(--hot));
+--link:var(--hot-text);
 --new:var(--hot-text);
 --nav:rgba(10,28,46,.95);
 --scr:light-dark(#ffffff,#0f1b2d);
@@ -338,7 +338,7 @@ footer a:hover{color:var(--ink)}
 .vplay svg{width:34px;height:34px;margin-inline-start:6px}
 [dir=rtl] .vplay svg{transform:scaleX(-1);margin-inline:0 6px}
 .vplay[hidden]{display:none}
-.vnote{font-size:13px;color:#a9b6d6;margin-top:12px}
+.vnote{font-size:13px;color:var(--muted);margin-top:12px}
 .slide .shot img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:top right;border-radius:16px;border:1px solid var(--line)}
 
 /* ---------- ambience: brand-coloured animated background, glass cards, pointer glow, scroll progress ---------- */
@@ -359,12 +359,12 @@ footer{background:color-mix(in srgb,var(--alt) 80%,transparent);backdrop-filter:
 .card:hover,.sup:hover,.plat:hover,.step:hover{border-color:color-mix(in srgb,var(--hot) 60%,var(--line))}
 .pill.blue{box-shadow:0 8px 24px -8px color-mix(in srgb,var(--hot) 75%,transparent)}
 .pill.blue:hover{background:color-mix(in srgb,var(--hot) 82%,#fff);box-shadow:0 10px 32px -6px color-mix(in srgb,var(--hot) 95%,transparent)}
-.hero{position:relative;color-scheme:dark;color:var(--ink);background:radial-gradient(55% 60% at 0% 78%,color-mix(in srgb,var(--hot) 62%,transparent),transparent 72%),radial-gradient(45% 45% at 100% 8%,rgba(47,107,255,.42),transparent 75%),linear-gradient(180deg,#0f2a43,#0a1c30)}
+.hero{position:relative;color-scheme:dark;color:var(--ink);background:radial-gradient(55% 60% at 0% 78%,color-mix(in srgb,var(--hot) 62%,transparent),transparent 72%),linear-gradient(180deg,#0f2a43,#0d2439)}
 .hero .lead,.hero .meta{color:#c2d0e0}
 .hero .display{color:#fff}
 .hl{display:inline-block;padding:.02em .22em .1em;border-radius:.18em;background:var(--hot);color:var(--hot-ink);box-shadow:0 .1em .5em -.12em color-mix(in srgb,var(--hot) 80%,transparent)}
 .gnav,.lnav{color-scheme:dark;color:var(--ink)}
-.progress{position:fixed;inset-inline:0;top:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--hot),#5b8cff);pointer-events:none}
+.progress{position:fixed;inset-inline:0;top:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(var(--p,0));background:var(--hot);pointer-events:none}
 [dir=rtl] .progress{transform-origin:100% 50%}
 @keyframes drift1{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(14vw,10vh,0) scale(1.15)}100%{transform:translate3d(4vw,24vh,0) scale(.95)}}
 @keyframes drift2{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-16vw,-8vh,0) scale(.9)}100%{transform:translate3d(-6vw,16vh,0) scale(1.12)}}
@@ -419,8 +419,8 @@ body[data-page=video] .bgfx,body[data-page=video] .progress{display:none}
 .gnav .pill.sm{padding-inline:12px}
 }
 /* WhatsApp contact and licence cards (DentaCare) */
-.pill.wa{background:#1f9d55;color:#fff;box-shadow:0 6px 18px -8px rgba(31,157,85,.7)}
-.pill.wa:hover{background:#178a49}
+.pill.wa{background:transparent;color:var(--ink);border:1px solid var(--outline)}
+.pill.wa:hover{background:var(--ink);color:var(--bg)}
 .wa-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}
 .wa-num{font-size:17px;font-weight:600;color:var(--ink);unicode-bidi:isolate}
 .lic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
@@ -473,9 +473,9 @@ body[data-page=video] .bgfx,body[data-page=video] .progress{display:none}
 
 /* DentaCare WhatsApp messages section */
 .msgline{margin:-12px auto 26px;max-width:62ch;display:flex;flex-direction:column;align-items:center;gap:10px}
-.msgline a{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(37,211,102,.12);color:var(--ink);font-size:16px;font-weight:600;line-height:1.35;text-decoration:none;text-align:start}
-.msgline a:hover{background:rgba(37,211,102,.2)}
-.msgline svg{width:20px;height:20px;flex:none;color:#1fa855}
+.msgline a{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-size:16px;font-weight:600;line-height:1.35;text-decoration:none;text-align:start}
+.msgline a:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+.msgline svg{width:20px;height:20px;flex:none;color:var(--hot-text)}
 .msgs .h2{font-size:clamp(32px,4.6vw,52px)}
 .msgs .head .sub{max-width:62ch}
 .msg-shots{display:grid;grid-template-columns:1fr 1fr;gap:28px 36px;align-items:start;max-width:900px;margin:10px auto 8px}
@@ -486,10 +486,10 @@ body[data-page=video] .bgfx,body[data-page=video] .progress{display:none}
 .msg-t{font-size:26px;margin:52px 0 18px}
 .msg-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .msg-item{display:flex;gap:16px;align-items:flex-start;border-radius:24px;background:var(--alt);padding:26px 24px}
-.msg-item svg{width:34px;height:34px;flex:none;color:#1fa855}
+.msg-item svg{width:34px;height:34px;flex:none;color:var(--hot-text)}
 .msg-item h4{font-size:19px;margin:2px 0 6px}
 .msg-item p{color:var(--muted);font-size:16px;margin:0}
-.msgs .steps.four .step svg{color:#1fa855}
+.msgs .steps.four .step svg{color:var(--hot-ink)}
 .msg-note{color:var(--muted);font-size:15px}
 .msg-items.two{grid-template-columns:1fr 1fr}
 #cheques .msg-item{background:var(--card)}
@@ -502,7 +502,7 @@ body[data-page=video] .bgfx,body[data-page=video] .progress{display:none}
 .nw{white-space:nowrap}
 
 /* 404 page */
-.nf .nf-code{font:700 clamp(84px,16vw,160px)/1 var(--text);letter-spacing:-.04em;margin:0 0 6px;background:linear-gradient(135deg,var(--hot),#5b8cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nf .nf-code{font:700 clamp(84px,16vw,160px)/1 var(--text);letter-spacing:-.04em;margin:0 0 6px;color:var(--hot-text)}
 .nf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .nf-item{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-size:18px}
 .nf-item:hover{box-shadow:0 10px 30px rgba(0,0,0,.08)}
@@ -531,7 +531,7 @@ article.pre dt{font-weight:700;margin-top:14px}article.pre dd{margin:4px 0 0}
 .plan li{display:flex;gap:10px;align-items:flex-start;line-height:1.5;font-size:16px}
 .plan .chk{width:22px;height:22px;flex:none;color:var(--hot-text);margin-top:1px}
 .plan-cta{justify-content:center;width:100%;gap:8px}
-.plan.featured{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--hot),#5b8cff) border-box;box-shadow:0 26px 60px -10px color-mix(in srgb,var(--hot) 40%,transparent);transform:translateY(-10px)}
+.plan.featured{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(var(--hot),var(--hot)) border-box;box-shadow:0 26px 60px -10px color-mix(in srgb,var(--hot) 40%,transparent);transform:translateY(-10px)}
 .plan.featured:hover{transform:translateY(-16px)}
 .plan.featured .plan-price>span[dir]{color:var(--hot-text)}
 .plan-badge{position:absolute;top:-15px;inset-inline-start:50%;translate:-50% 0;padding:6px 16px;border-radius:999px;background:var(--hot);color:var(--hot-ink);font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 8px 20px color-mix(in srgb,var(--hot) 45%,transparent)}
@@ -551,8 +551,8 @@ article.pre dt{font-weight:700;margin-top:14px}article.pre dd{margin:4px 0 0}
 .wn-txt .wn-note{margin-top:14px;font-size:15px;font-weight:600;color:var(--ink)}
 @media (max-width:860px){.wn-item{grid-template-columns:1fr;gap:20px}.wn-item:nth-child(even) .wn-img{order:0}.wn-list{gap:40px}}
 /* Help card next to the downloads */
-.help-card{display:flex;align-items:center;gap:18px 22px;margin:0 0 26px;padding:22px 26px;border-radius:24px;background:linear-gradient(135deg,rgba(37,211,102,.12),rgba(37,211,102,.04));border:1px solid rgba(37,211,102,.28)}
-.help-ic{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff}
+.help-card{display:flex;align-items:center;gap:18px 22px;margin:0 0 26px;padding:22px 26px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.help-ic{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--hot);color:var(--hot-ink)}
 .help-txt{flex:1;min-width:0}
 .help-txt h3{font-size:21px;margin:0 0 4px}
 .help-txt p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
@@ -567,3 +567,26 @@ article.pre dt{font-weight:700;margin-top:14px}article.pre dd{margin:4px 0 0}
 @media(prefers-reduced-motion:no-preference){.device::before{animation:breathe 6s ease-in-out infinite}}
 .hero .pill.line{color:#fff;border-color:rgba(255,255,255,.55)}
 .hero .pill.line:hover{background:#fff;color:#0f2a43}
+
+/* ---------- 60 / 30 / 10 ---------- */
+/* 60: the page stays quiet, so the drifting lights keep to one faint accent */
+.bgfx i:nth-child(1),.bgfx i:nth-child(3){background:radial-gradient(circle,light-dark(#dfe6ee,#16202d),transparent 65%)}
+.bgfx i:nth-child(2){background:radial-gradient(circle,color-mix(in srgb,var(--hot) 22%,light-dark(#fff,#090d14)),transparent 65%)}
+.bgfx i:nth-child(4),:root[data-theme=light] .bgfx i:nth-child(4){opacity:.12}
+/* 30: navy carries navigation, hero, chosen bands and the footer */
+.band.navy,footer{color-scheme:dark;color:var(--ink);background:#0f2a43;--card:#183853;--alt:#183853;--raise:#183853;--line:#2f506c;--soft:#234560;--muted:#b4c5d6;--outline:#7f9ab3;--hot-text:var(--hot);--link:var(--hot);backdrop-filter:none}
+.band.navy .panel{background:var(--card)}
+.strip{color-scheme:dark;background:#0d2439;--alt:#183853}
+/* 10: the accent, solid, on icons and on the one band that asks for action */
+.step>svg,.feat>svg,.lic-card>svg,.steps .step>svg{box-sizing:border-box;width:52px;height:52px;padding:12px;border-radius:16px;background:var(--hot);color:var(--hot-ink)}
+.band.act{color-scheme:light;background:var(--hot);color:var(--hot-ink);--ink:#06182a;--muted:#0c2a40;--link:#06182a;--hot-text:#06182a;--line:rgba(6,24,42,.28);--outline:#06182a}
+.band.act .pill.blue{background:#0f2a43;color:#fff;box-shadow:none}
+.band.act .pill.blue:hover{background:#06182a}
+.band.act .pill.line:hover{color:#fff}
+.band.act .pill.wa:hover{color:#fff}
+.band.act :is(.plat,.help-card,.step){color-scheme:dark;background:#0f2a43!important;border-color:transparent;color:var(--ink);--ink:#f5f8fb;--muted:#b4c5d6;--link:var(--hot);--hot-text:var(--hot);--line:#2f506c;--outline:#7f9ab3}
+.band.act :is(.plat,.help-card,.step) .pill.blue,.band.act .help-card .pill.wa{background:var(--hot);color:var(--hot-ink);border-color:transparent}
+.band.act :is(.plat,.help-card,.step) .pill.blue:hover,.band.act .help-card .pill.wa:hover{background:color-mix(in srgb,var(--hot) 80%,#fff)}
+.band.act :focus-visible{outline-color:#06182a}
+.band.act :is(.plat,.help-card,.step) :focus-visible{outline-color:#fff}
+.plan-save{background:color-mix(in srgb,var(--hot) 16%,transparent);color:var(--hot-text)}
