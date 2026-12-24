@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'); const fs = require('fs');
 const R = require('path').resolve(__dirname, '..') + '/';
 (async () => { const b = await chromium.launch(); const pg = await b.newPage();
- for (const id of ['dentacare','maternity','lab','municipality','cadcam']) {
+ for (const id of ['dentacare','maternity','market','lab','municipality','cadcam']) {
   await pg.goto(`http://localhost:8766/products/${id}.html?lang=ar`); await pg.waitForTimeout(400);
   const html = await pg.evaluate(id => {
    const { P, t, tr, esc, ROOT, fmtDate, list } = window.M; const p = P.find(x => x.id === id);

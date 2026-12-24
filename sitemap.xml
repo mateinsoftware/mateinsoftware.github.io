@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://mateinsoftware.github.io/</loc><lastmod>2026-12-18</lastmod>
+  <url><loc>https://mateinsoftware.github.io/</loc><lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/?lang=he"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/"/>
   </url>
-  <url><loc>https://mateinsoftware.github.io/?lang=en</loc><lastmod>2026-12-18</lastmod>
+  <url><loc>https://mateinsoftware.github.io/?lang=en</loc><lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/?lang=he"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/"/>
   </url>
-  <url><loc>https://mateinsoftware.github.io/?lang=he</loc><lastmod>2026-12-18</lastmod>
+  <url><loc>https://mateinsoftware.github.io/?lang=he</loc><lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/?lang=he"/>
@@ -109,4 +109,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/products/cadcam.html"/>
   </url>
   <url><loc>https://mateinsoftware.github.io/products/dentacare-privacy.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://mateinsoftware.github.io/products/market.html</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/products/market.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/products/market.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/products/market.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/products/market.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/products/market.html?lang=en</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/products/market.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/products/market.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/products/market.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/products/market.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/products/market.html?lang=he</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/products/market.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/products/market.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/products/market.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/products/market.html"/>
+  </url>
 </urlset>

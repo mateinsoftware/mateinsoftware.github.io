@@ -12,7 +12,7 @@ window.MATEIN = {
   tagline: "Innovative Software Solutions",
   email: "softwarematein@gmail.com",
   year: 2026,
-  categories: ["Healthcare", "Government", "Engineering"],
+  categories: ["Healthcare", "Retail", "Government", "Engineering"],
   /* used when a product has no `requirements` of its own: [label, Windows] */
   requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Needed for activation and updates"]],
   products: [
@@ -211,6 +211,37 @@ window.MATEIN = {
             ["How is the data backed up?", "Local backup, and optionally Google Drive using the hospital's own account."],
             ["Are the risk flags a diagnosis?", "No. The risk flags assist the doctor and are not a diagnosis."],
             ["Does the phone app work on its own?", "No. It needs the Windows program running as the main PC on the same hospital network, and connects to it over the hospital Wi-Fi."]]
+    },
+    {
+      id: "market",
+      navy: ["highlights", "licence"],
+      help: "install",
+      titleTag: "Supermarket and point-of-sale software",
+      logo: "img/logos/market.png",
+      abbr: "Mk",
+      name: "Matein Market",
+      category: "Retail",
+      color: "#0f766e",
+      neon: "#2dd4bf",
+      kind: "stock",
+      isNew: true,
+      tagline: "Supermarket management and point of sale for Windows.",
+      headline: "Your whole market, from one till.",
+      description: "Sell by barcode or by amount, keep stock and debts in order, and see the day's profit. It works on the shop's own computer, without the internet.",
+      version: "1.2.0",
+      released: "2026-12-24",
+      requirements: [["Installation", "Administrator rights"], ["Display", "1366 × 768 or larger"], ["Internet", "Not needed to run; only to download the program and request a licence key"], ["Accessories", "Optional: USB barcode scanner, 80 or 58 mm thermal printer"]],
+      dlSub: "Free 30-day trial. Contact us for a licence.",
+      trialA: "Yes. The full program is free for 30 days from the first launch. After that it needs a licence key.",
+      notes: ["First release on the website.", "Return all or part of a sale.", "Automatic daily backup."],
+      start: { title: "Start in three steps.", steps: [["down", "Install", "Download the program and run the installer. The free trial starts on first launch."], ["lock", "Secure it", "Sign in and change the manager's password at once. The first sign-in details are in the questions below."], ["key", "Activate", "Send the device code from the activation window on WhatsApp, and enter the key you receive."]] },
+      licence: { title: "One licence per computer.", cards: [["For a period", "One month, one year or two years."], ["Permanent", "A licence with no end date."]], note: "Contact us on WhatsApp for the price and your key." },
+      platforms: [{ os: "Windows", file: "downloads/MateinMarket-Setup-1.2.0.exe", size: "38.2 MB", req: "Windows 10 or 11, 64-bit", sha256: "54a593bdb366ae868073f6bd80d9c66f2cc0176c6ff6e64fbdd4b58f16ddbb99", shaNote: "The installer is not code-signed, so Windows SmartScreen may warn: \"More info\" then \"Run anyway\". Download it only from this page; you can compare its SHA-256 fingerprint:" }],
+      screen: "img/market/pos.jpg",
+      shots: { title: "The real program.", note: "Real screenshots with made-up data.", items: [{ img: ["img/market/pos.jpg"], size: [[1600, 900]], wide: true, cap: "Checkout", alt: ["Checkout"] }, { img: ["img/market/dashboard.jpg"], size: [[1600, 900]], cap: "Sales dashboard", alt: ["Sales dashboard"] }, { img: ["img/market/inventory.jpg"], size: [[1600, 900]], cap: "Inventory with a low-stock item", alt: ["Inventory with a low-stock item"] }, { img: ["img/market/reports.jpg"], size: [[1600, 900]], cap: "Reports and sales invoices", alt: ["Reports and sales invoices"] }, { img: ["img/market/settings.jpg"], size: [[1600, 900]], cap: "Settings and backup", alt: ["Settings and backup"] }, { img: ["img/market/receipt.jpg"], size: [[1050, 960]], cap: "A sales receipt", alt: ["A sales receipt"] }, { img: ["img/market/statement.jpg"], size: [[1290, 750]], cap: "A customer's statement", alt: ["A customer's statement"] }] },
+      highlights: [{ img: "img/market/pos.jpg", title: "Checkout that keeps up with the queue.", text: "Scan with a USB barcode scanner, search by name or tap an everyday item. Take cash, card or credit, with a discount by value or percentage." }, { img: "img/market/inventory.jpg", title: "Know what is running out.", text: "Quantities, categories and a reorder level for each item. Items running low stand out in the list." }, { img: "img/market/customers.jpg", title: "Customer debts, written down.", text: "Credit sales go to the customer's account, with payments and a statement for each customer." }, { img: "img/market/return.jpg", title: "Returns, all or part of a sale.", text: "Choose the items to return. Stock is put back and the customer's debt is adjusted." }, { img: "img/market/dashboard.jpg", title: "The day's sales and profit at a glance.", text: "Today's sales, profit and invoices, what customers owe, and the items to reorder, on one screen." }],
+      features: [{ icon: "cart", title: "Fast checkout", text: "Barcode scanner, name search, shortcuts for everyday items and keyboard shortcuts." }, { icon: "scan", title: "Items without barcodes", text: "Sell spices, bread or sweets by amount, with the quantity worked out for you, or add an unlisted item." }, { icon: "doc", title: "Receipts and invoices", text: "80 or 58 mm thermal receipts, A4 printing and PDF." }, { icon: "bank", title: "Tax and discounts", text: "An adjustable tax rate, added on top of the item prices." }, { icon: "box", title: "Inventory", text: "Low-stock alerts, and no selling more than you have." }, { icon: "truck", title: "Suppliers and purchases", text: "Purchase invoices add to stock and record what you owe each supplier." }, { icon: "chart", title: "Reports", text: "Daily and monthly sales and profit, top products, and Excel export." }, { icon: "user", title: "Manager and cashier", text: "Cashiers sell and see quantities, not purchase prices." }, { icon: "lock", title: "Encrypted data", text: "The database and its backups are encrypted." }, { icon: "cloud", title: "Daily backup", text: "An automatic backup every day, with an optional second folder on a USB drive or cloud folder." }],
+      faq: [["Does it need the internet?", "No. Selling, inventory and reports work without it. You need it only to download the program and to request a licence key on WhatsApp."], ["What language is the program in?", "The interface is in Arabic, right to left."], ["How do I sign in the first time?", "User name admin, password admin123. Change the password at once on the Users screen."], ["Can several computers share the same data?", "No. Each computer works on its own, with its own data and licence."], ["Does it connect to a card terminal?", "No. You take the payment on your own terminal, and the program records that it was paid by card."], ["Do prices include tax?", "No. The prices you enter are before tax, and the program adds the tax at the rate you set."]]
     }
   ]
 };
