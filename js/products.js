@@ -22,7 +22,7 @@ window.MATEIN = {
       headline: "Every smile, on schedule.",
       description: "Book appointments, chart treatments tooth by tooth and bill visits from one place. Built for dental clinics of any size.",
       version: "3.8.1", released: "2026-12-20",
-      video: { src: "video/dentacare-ar.mp4?v=4", poster: "video/dentacare-poster-ar.jpg", title: "See how DentaCare works", sub: "Step by step, from adding a patient to payments and reports. On-screen text is in Arabic." },
+      video: { src: "video/dentacare-ar.mp4?v=4", poster: "video/dentacare-poster-ar.jpg?v=2", title: "See how DentaCare works", sub: "Step by step, from adding a patient to payments and reports. On-screen text is in Arabic." },
       requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Not required to work or activate. Only for optional features such as WhatsApp and Google Drive backup"]],
       notes: ["With English selected, the whole Settings page is now in English.", "Operating mode window: the server address and pairing code fields now show in full on client computers."],
       notesPrev: { v: "3.8.0", notes: ["Realistic dental chart and priced treatment plans to print or send by WhatsApp.", "Price list, insurance, tax invoices, salaries and a debts page.", "Stock is deducted automatically with treatments.", "Permissions for each user and a change log.", "Daily backup to the clinic's own Google Drive.", "Android app for clinic staff."] },

@@ -4,7 +4,9 @@
      node video/render.js en    → video/matein-tour-en.mp4 and video/poster-en.jpg
    Repeat with ar and he. Needs Playwright and ffmpeg with libx264. */
 const { chromium } = require("playwright");
-const { spawn } = require("child_process");
+const { execFileSync } = require("child_process");
+const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const lang = process.argv[2] || "en";
@@ -14,28 +16,27 @@ const dir = __dirname;
 
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 });
-  await page.goto(`${base}?lang=${lang}`, { waitUntil: "networkidle" });
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(800);
-  const total = Math.round(await page.evaluate(() => window.DURATION) * fps);
+  const open = async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 });
+    await page.goto(`${base}?lang=${lang}`, { waitUntil: "networkidle" });
+    await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.querySelectorAll("#stage img")].map(i => { i.loading = "eager"; return i.decode(); })]));
+    return page;
+  };
+  /* four pages film a quarter each, as numbered pictures */
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tour-"));
+  const first = await open(), total = Math.round(await first.evaluate(() => window.DURATION) * fps);
+  let next = 0;
+  const film = async page => { for (let f; (f = next++) < total;) { await page.evaluate(s => window.render(s), f / fps); await page.screenshot({ path: path.join(tmp, `${String(f).padStart(5, "0")}.jpg`), type: "jpeg", quality: 92 }); } };
+  await Promise.all([first, await open(), await open(), await open()].map(film));
 
   const out = path.join(dir, `matein-tour-${lang}.mp4`);
-  const ff = spawn("/usr/bin/ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
-    "-i", path.join(dir, "music.m4a"), "-map", "0:v", "-map", "1:a", "-c:a", "copy", "-shortest",
-    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-preset", "slow", "-crf", "24", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
-  const write = buf => new Promise(res => { if (ff.stdin.write(buf)) res(); else ff.stdin.once("drain", res); });
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(fps), "-i", path.join(tmp, "%05d.jpg"),
+    "-i", path.join(dir, "music.m4a"), "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "96k", "-shortest",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-preset", "slow", "-crf", "24", "-movflags", "+faststart", out], { stdio: "inherit" });
+  fs.rmSync(tmp, { recursive: true });
 
-  for (let f = 0; f < total; f++) {
-    await page.evaluate(s => window.render(s), f / fps);
-    await write(await page.screenshot({ type: "jpeg", quality: 92 }));
-    if (f % 150 === 0) process.stdout.write(`${lang} ${f}/${total}\n`);
-  }
-  ff.stdin.end();
-  await new Promise(res => ff.on("close", res));
-
-  await page.evaluate(s => window.render(s), 10.5);
-  await page.screenshot({ path: path.join(dir, `poster-${lang}.jpg`), type: "jpeg", quality: 82 });
+  await first.evaluate(s => window.render(s), 10.5);
+  await first.screenshot({ path: path.join(dir, `poster-${lang}.jpg`), type: "jpeg", quality: 82 });
   await browser.close();
   console.log("wrote", out);
 })();

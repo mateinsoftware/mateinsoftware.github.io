@@ -12,14 +12,14 @@
 html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0F2A43}
 .gnav,footer,.search{display:none!important}
 #stage{position:relative;width:1280px;height:720px;overflow:hidden;color:#f5f5f7;background:#0F2A43;font-family:var(--text)}
-#stage::before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 30% 20%,#1d4f7a 0,transparent 55%),radial-gradient(ellipse at 80% 90%,#14B8A6 0,transparent 50%);opacity:.4}
+#stage::before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse at 15% 90%,#1fe5d0 0,transparent 48%);opacity:.34}
 .sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 80px}
 [data-a]{opacity:0;will-change:transform,opacity}
 .mk{width:200px}
 .word{font:700 68px/1 var(--display);letter-spacing:-2px;direction:ltr}
-.word b{color:#fff}.word span{color:#14B8A6;font-weight:500}
+.word b{color:#fff}.word span{color:#1fe5d0;font-weight:500}
 .tag{font-size:26px;color:#a9b6d6;display:flex;align-items:center;gap:16px}
-.tag::before,.tag::after{content:"";width:46px;height:3px;background:#14B8A6}
+.tag::before,.tag::after{content:"";width:46px;height:3px;background:#1fe5d0}
 .h{font:700 54px/1.15 var(--display);letter-spacing:-1px;text-align:center;max-width:1000px}
 .tiles{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;max-width:960px}.tiles>div{width:290px}
 .t7{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:16px}
@@ -28,23 +28,23 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0F2A43}
 .steps3{display:grid;grid-template-columns:repeat(3,340px);gap:24px}
 .st{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:26px;height:300px;display:flex;flex-direction:column;gap:14px}
 .st h3{font:600 26px/1.2 var(--display);margin:0}
-.st .n{width:36px;height:36px;border-radius:50%;background:#14B8A6;display:grid;place-items:center;font:700 17px/1 var(--display)}
+.st .n{width:36px;height:36px;border-radius:50%;background:#1fe5d0;color:#06182a;display:grid;place-items:center;font:700 17px/1 var(--display)}
 .mini{display:grid;grid-template-columns:repeat(3,52px);gap:12px;margin-top:auto;justify-content:center}
 .mini .tile{width:52px;height:52px;border-radius:12px;font-size:16px}
 .bar{height:12px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:auto}
-.bar i{display:block;height:100%;width:0;background:#14B8A6;border-radius:6px}
+.bar i{display:block;height:100%;width:0;background:#1fe5d0;border-radius:6px}
 .lbl{display:flex;justify-content:space-between;font-size:16px;color:#a9b6d6}
 .file{display:flex;align-items:center;gap:12px;font-size:17px;direction:ltr;justify-content:flex-end}
 .keyf{margin-top:auto;border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 14px;font:600 19px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1px;white-space:nowrap;direction:ltr;min-height:52px}
-.ok{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;color:#5be38b}
+.ok{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;color:#1fe5d0}
 .ok svg{width:26px;height:26px}
 .dev{position:absolute;inset:0;display:grid;grid-template-columns:340px 1fr;align-items:center;gap:30px;padding:0 60px}
 .dev .cap .tile{width:64px;height:64px;border-radius:18px;font-size:24px;margin-bottom:18px}
 .dev .cap b{display:block;font:700 40px/1.1 var(--display);margin-bottom:12px}
 .dev .cap p{font-size:21px;line-height:1.4;color:#c4cee6;margin:0}
 .dev .pic{position:relative}
-.dev svg{width:100%;height:auto;direction:ltr}
-.langs{font-size:22px;color:#a9b6d6;display:flex;gap:26px}
+.dev .device{margin:0}.dev .device::before{animation:none}
+.site-url{font-size:22px;color:#a9b6d6;display:flex;gap:26px}
 .cursor{position:absolute;width:26px;height:26px;opacity:0}
 </style>
 </head>
@@ -59,7 +59,7 @@ const { P, esc, tile, t } = window.M;
 const MARK = '<svg class="mk" viewBox="-50 -50 300 300"><rect x="-50" y="-50" width="300" height="300" rx="66" fill="#0F2A43" stroke="rgba(255,255,255,.18)" stroke-width="3"/><path fill="#fff" d="M0 26L48 99L48 200L0 200Z"/><path fill="#fff" d="M200 26L152 99L152 200L200 200Z"/><path fill="#14B8A6" d="M0 0L58 0L100 64L142 0L200 0L100 152Z"/></svg>';
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
 const byId = id => P.find(p => p.id === id);
-const show3 = [[byId("dentacare"), byId("municipality")], [byId("lab"), byId("lab")], [byId("municipality"), byId("municipality")]];
+const show3 = ["dentacare", "lab", "maternity"].map(byId);
 const W = (a, d, fx, html, extra = "") => `<div data-a="${a}" data-d="${d}" data-fx="${fx}" ${extra}>${html}</div>`;
 
 /* scene timings in seconds: logo 0–5, family 5–12.5, steps 12.5–21.5, screens 21.5–32.5, outro 32.5–37 */
@@ -73,8 +73,8 @@ S.innerHTML =
      ${W(13.6, 21, "rise", `<div class="st"><span class="n">3</span><h3>${esc(t("step3.t"))}</h3><div class="lbl"><span>${esc(t("video.key"))}</span></div><div class="keyf" id="key"></div><div class="ok" id="ok" style="opacity:0">${CHECK}${esc(t("video.activated"))}</div></div>`)}
    </div></div>` +
   `<div class="sc" style="justify-content:flex-start;padding-top:46px">${W(21.7, 32, "rise", `<div class="h" style="font-size:44px">${esc(t("video.work"))}</div>`)}</div>` +
-  show3.map(([p, q], i) => { const a = 22.2 + i * 3.6; return `<div class="dev" style="top:60px">${W(a + .05, a + 3.05, "side", `<div class="cap">${tile(p)}<b>${esc(p.name)}</b><p>${esc(p.tagline)}</p></div>`)}${W(a + .15, a + 3.05, "zoom", `<div class="pic">${window.device(p, q)}</div>`)}</div>`; }).join("") +
-  `<div class="sc">${W(32.8, 99, "scale", MARK.replace('class="mk"', 'class="mk" style="width:170px"'))}${W(33.3, 99, "rise", `<div class="word" style="font-size:54px"><b>Matein</b><span>SoftwareSystems</span></div>`)}${W(33.9, 99, "rise", `<div class="h" style="font-size:40px">${esc(t("video.cta"))}</div>`)}${W(34.5, 99, "rise", `<div class="langs"><span>mateinsoftware.github.io</span></div>`)}</div>`;
+  show3.map((p, i) => { const a = 22.2 + i * 3.6; return `<div class="dev" style="top:60px">${W(a + .05, a + 3.05, "side", `<div class="cap">${tile(p)}<b>${esc(window.M.tr(p.name))}</b><p>${esc(window.M.tr(p.tagline))}</p></div>`)}${W(a + .15, a + 3.05, "zoom", `<div class="pic" style="--hot:${p.neon}">${window.device(p)}</div>`)}</div>`; }).join("") +
+  `<div class="sc">${W(32.8, 99, "scale", MARK.replace('class="mk"', 'class="mk" style="width:170px"'))}${W(33.3, 99, "rise", `<div class="word" style="font-size:54px"><b>Matein</b><span>SoftwareSystems</span></div>`)}${W(33.9, 99, "rise", `<div class="h" style="font-size:40px">${esc(t("video.cta"))}</div>`)}${W(34.5, 99, "rise", `<div class="site-url"><span>mateinsoftware.github.io</span></div>`)}</div>`;
 
 const els = [...S.querySelectorAll("[data-a]")].map(el => ({ el, a: +el.dataset.a, d: +el.dataset.d, fx: el.dataset.fx }));
 const clamp = x => Math.max(0, Math.min(1, x));
@@ -96,7 +96,7 @@ window.render = time => {
   }
   /* step 1: the first program is picked */
   const on = time > 14.2;
-  picks.forEach((p, i) => { p.style.opacity = on && i ? .35 : 1; p.style.transform = on && !i ? `scale(${1 + .08 * Math.sin(clamp((time - 14.2) / .6) * Math.PI)})` : ""; p.style.outline = on && !i ? "3px solid #14B8A6" : "none"; });
+  picks.forEach((p, i) => { p.style.opacity = on && i ? .35 : 1; p.style.transform = on && !i ? `scale(${1 + .08 * Math.sin(clamp((time - 14.2) / .6) * Math.PI)})` : ""; p.style.outline = on && !i ? "3px solid #1fe5d0" : "none"; });
   /* step 2: download bar */
   const dp = clamp((time - 15.2) / 2.4);
   document.getElementById("dl-b").style.width = (ease(dp) * 100).toFixed(1) + "%";
@@ -107,6 +107,7 @@ window.render = time => {
   document.getElementById("ok").style.opacity = clamp((time - 19.8) / .4);
 };
 window.DURATION = 37;
+S.querySelectorAll("img").forEach(i => { i.decoding = "sync"; });   /* no frame is filmed before its picture is painted */
 window.render(0);
 }
 </script>
