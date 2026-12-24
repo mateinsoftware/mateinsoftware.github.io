@@ -590,3 +590,7 @@ article.pre dt{font-weight:700;margin-top:14px}article.pre dd{margin:4px 0 0}
 .band.act :focus-visible{outline-color:#06182a}
 .band.act :is(.plat,.help-card,.step) :focus-visible{outline-color:#fff}
 .plan-save{background:color-mix(in srgb,var(--hot) 16%,transparent);color:var(--hot-text)}
+/* a news item without a picture: icon beside the text */
+.wn-item.solo{grid-template-columns:auto 1fr;gap:28px;align-items:start;padding:32px;border-radius:28px;background:var(--card);border:1px solid var(--line)}
+.wn-item.solo>svg{box-sizing:border-box;width:72px;height:72px;padding:18px;border-radius:20px;background:var(--hot);color:var(--hot-ink)}
+@media(max-width:860px){.wn-item.solo{grid-template-columns:1fr;padding:24px}}

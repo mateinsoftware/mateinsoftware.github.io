@@ -59,7 +59,7 @@ ${p.video ? `
 
 ${WN ? `<section class="band wn" id="new"><div class="wrap">
   <div class="head"><h2 class="h2">${esc(tr(WN.title))}</h2></div>
-  <div class="wn-list">${WN.items.map(x => `<article class="wn-item"><a class="wn-img" href="${ROOT}${esc(x.img)}" target="_blank" rel="noopener"><img src="${ROOT}${esc(x.img)}" width="1600" height="900" alt="${esc(tr(x.alt))}" loading="lazy" decoding="async"></a><div class="wn-txt">${x.v ? `<p class="wn-v">${esc(tr(x.v))}</p>` : ""}<h3>${esc(tr(x.title))}</h3><p>${esc(tr(x.text))}</p>${x.note ? `<p class="wn-note">${esc(tr(x.note))}</p>` : ""}</div></article>`).join("")}</div>
+  <div class="wn-list">${WN.items.map(x => `<article class="wn-item${x.img ? "" : " solo"}">${x.img ? `<a class="wn-img" href="${ROOT}${esc(x.img)}" target="_blank" rel="noopener"><img src="${ROOT}${esc(x.img)}" width="1600" height="900" alt="${esc(tr(x.alt))}" loading="lazy" decoding="async"></a>` : icon(x.icon)}<div class="wn-txt">${x.v ? `<p class="wn-v">${esc(tr(x.v))}</p>` : ""}<h3>${esc(tr(x.title))}</h3><p>${esc(tr(x.text))}</p>${x.note ? `<p class="wn-note">${esc(tr(x.note))}</p>` : ""}</div></article>`).join("")}</div>
 </div></section>` : ""}
 
 <section class="band alt" id="highlights"><div class="wrap">
@@ -139,7 +139,7 @@ ${L ? `<section class="band" id="licence"><div class="wrap">
     <a class="pill blue" href="${esc(dl(x))}" download${x.os === "Android" ? ' type="application/vnd.android.package-archive"' : ""}>${icon("down").replace("<svg", '<svg width="18" height="18"')} ${esc(t("p.dlfor", { os: x.os === "Android" ? "Android" : plabel(x) }))}</a>${x.verify ? `<details class="sha"><summary>${esc(tr(x.verify.title))}</summary><p class="muted small">${esc(tr(x.verify.note)).replace("SHA-256", '<bdi style="white-space:nowrap">SHA-256</bdi>')}</p><code dir="ltr">${esc(x.verify.value)}</code></details>` : ""}${x.sha256 ? `<details class="sha"><summary>${esc(t("p.winwarn"))}</summary><p class="muted small">${esc(tr(x.shaNote)).replace("SHA-256", '<bdi style="white-space:nowrap">SHA-256</bdi>')}</p><code dir="ltr">${esc(x.sha256)}</code></details>` : ""}`
     : `<p><b>${t(p.paused ? "paused" : "soon")}</b></p><p class="muted">${t(p.paused ? "p.paused.x" : "p.soon.x")}</p>${mail}`}
   </div>`).join("")}</div>
-  ${p.soon ? "" : `<div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes ? p.notes.map(tr) : [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details>${p.notesPrev ? `<details><summary>${esc(t("p.new", { v: p.notesPrev.v }))}</summary><div><ul>${p.notesPrev.notes.map(n => `<li>${esc(tr(n))}</li>`).join("")}</ul></div></details>` : ""}</div>`}
+  ${p.soon ? "" : `<div class="notes"><details><summary>${esc(t("p.new", { v: p.version }))}</summary><div><ul>${(p.notes ? p.notes.map(tr) : [t("note.1"), t("note.2")]).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></details>${[].concat(p.notesPrev || []).map(o => `<details><summary>${esc(t("p.new", { v: o.v }))}</summary><div><ul>${o.notes.map(n => `<li>${esc(tr(n))}</li>`).join("")}</ul></div></details>`).join("")}</div>`}
 ${broch}${W ? `<div class="wa-row">${waBtn()}${waNum}</div>` : ""}${p.contact ? `<div class="wa-row">${mail}</div>` : ""}
 </div></section>
 
