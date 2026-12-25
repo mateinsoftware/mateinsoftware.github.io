@@ -54,3 +54,7 @@ After changing a program's text in `js/products.js` or `js/i18n.js`, refresh it:
 run `python3 -m http.server 8766` in this folder, then `node tools/prerender.js`.
 Help centre: text in `js/help-data.js`, page layout in `js/help.js`. After adding or renaming an article run
 `python3 tools/help-pages.py`, then the same `node tools/prerender.js`.
+
+## Christmas and New Year look
+`js/festive.js` adds the greeting texts, snow, lights, tree and gifts. It stops by itself after 7 January 2027 (`END`);
+set `ON = false` to stop it earlier. `?festive=0` or `?festive=1` in the address previews either look.

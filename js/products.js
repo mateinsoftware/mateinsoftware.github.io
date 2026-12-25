@@ -208,7 +208,7 @@ window.MATEIN = {
       ],
       faq: [["Does it need the internet?", "No. Patient data stays on the hospital's own computers. Internet is needed only for optional features: WhatsApp reminders, Google Drive backup and downloading updates."],
             ["Can several computers work together?", "Yes. A main PC and secondary PCs on the hospital network, paired with a code."],
-            ["How is the data backed up?", "Local backup, and optionally Google Drive using the hospital's own account."],
+            ["How is the data backed up?", "Local backup, and optionally Google Drive using the hospital's own account. Contact us to set up the Google Drive link."],
             ["Are the risk flags a diagnosis?", "No. The risk flags assist the doctor and are not a diagnosis."],
             ["Does the phone app work on its own?", "No. It needs the Windows program running as the main PC on the same hospital network, and connects to it over the hospital Wi-Fi."]]
     },

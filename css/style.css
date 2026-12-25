@@ -637,3 +637,24 @@ article.pre dt{font-weight:700;margin-top:14px}article.pre dd{margin:4px 0 0}
 .hq input::placeholder{color:var(--muted);opacity:1}
 @media(max-width:1000px){.hc,.h3c .hc,.hp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.hc,.h3c .hc,.hp,.ss-row{grid-template-columns:1fr}.hg{padding:22px 18px;border-radius:22px}}
+
+/* Christmas and New Year look (js/festive.js adds these elements and the .festive class, and stops by itself) */
+.festive .hero{background:radial-gradient(50% 55% at 0% 78%,color-mix(in srgb,var(--hot) 50%,transparent),transparent 72%),radial-gradient(45% 50% at 100% 70%,rgba(190,30,45,.5),transparent 72%),linear-gradient(180deg,#0b2038,#0d2439)}
+.festive .hero>.wrap{position:relative;z-index:2}
+.fv-snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.fv-lights{position:absolute;top:0;left:0;right:0;height:60px;overflow:hidden;display:flex;direction:ltr;z-index:1;pointer-events:none}
+.fv-lights svg{flex:none}
+.fv-ground{position:absolute;left:0;right:0;bottom:-1px;height:clamp(48px,7vw,110px);z-index:1;pointer-events:none}
+.fv-ground svg{display:block;width:100%;height:100%}
+.fv-back,.fv-front{position:absolute;inset:0;pointer-events:none}
+.fv-back{z-index:-1}
+.device .fv-back svg,.device .fv-front svg{display:block;width:100%;height:100%;overflow:visible;animation:none!important}
+.gnav .brand{position:relative}
+.fv-hat{position:absolute;top:-8px;left:-9px;width:27px;transform:rotate(-16deg);pointer-events:none}
+[dir=rtl] .fv-hat{left:auto;right:9px}
+.fv-hat svg{display:block;width:100%;overflow:visible}
+.fv-greet{color:#ffd976}
+.fv-foot{margin:0;padding:18px 22px;text-align:center;color:#ffd976;font-weight:600;font-size:17px;line-height:1.5}
+@media(prefers-reduced-motion:no-preference){.tw{animation:fvtw 2.4s ease-in-out infinite alternate}}
+@keyframes fvtw{from{opacity:1}to{opacity:.55}}
+@media(max-width:640px){.festive .hero{padding-top:62px}.fv-lights{height:44px}.fv-lights svg{width:206px;height:44px}}
