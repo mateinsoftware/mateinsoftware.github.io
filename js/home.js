@@ -24,6 +24,7 @@ const chips = $("chips");
 const paint = () => {
   chips.innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === current}" data-c="${esc(c)}">${esc(t("cat." + c))}</button>`).join("");
   document.querySelectorAll("#cards .card").forEach(el => { el.hidden = current !== "All" && el.dataset.cat !== current; });
+  $("cards").classList.toggle("five", document.querySelectorAll("#cards .card:not([hidden])").length === 5);
 };
 chips.addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
@@ -60,8 +61,8 @@ $("strip").innerHTML = `<div class="track">${P.map(p => chip(p, false)).join("")
 
 /* video tour: Arabic, with music */
 const v = $("tour-video"), vp = $("vplay");
-v.poster = window.M.ROOT + "video/poster-ar.jpg?v=15";   /* one Arabic video for every language */
-v.src = window.M.ROOT + "video/matein-tour-ar.mp4?v=15";
+v.poster = window.M.ROOT + "video/poster-ar.jpg?v=16";   /* one Arabic video for every language */
+v.src = window.M.ROOT + "video/matein-tour-ar.mp4?v=16";
 vp.setAttribute("aria-label", t("video.play"));
 vp.addEventListener("click", () => {
   vp.hidden = true; v.controls = true;

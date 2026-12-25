@@ -10,7 +10,6 @@ const cards = [
   { out: "market", logo: "img/logos/market.png", title: "مَتين ماركت", sub: "سوبرماركت ونقطة بيع", line: "الباركود والمخزون والديون والتقارير<br>Windows", hot: "#2dd4bf" },
   { out: "lab", logo: "img/logos/mateinlap.svg", title: "MateinLap", sub: "إدارة مختبرات الأسنان", line: "الطلبيات والعيادات والحسابات<br>Windows وAndroid", hot: "#2fe6a8" },
   { out: "municipality", logo: "img/logos/municipality.png", title: "Matein Municipality", sub: "برامج للبلديات", line: "خدمات المواطنين والتراخيص والرسوم<br>Windows", hot: "#6f9bff" },
-  { out: "cadcam", abbr: "Cc", color: "#e8590c", title: "Matein CAD&CAM", sub: "تصميم وتصنيع للورش", line: "قريباً<br>Windows", hot: "#ff8038" },
 ];
 const html = c => `<!doctype html><html lang="ar"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Inter:wght@600;700&display=block">

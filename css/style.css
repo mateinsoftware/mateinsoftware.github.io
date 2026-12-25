@@ -658,3 +658,9 @@ article.pre dt{font-weight:700;margin-top:14px}article.pre dd{margin:4px 0 0}
 @media(prefers-reduced-motion:no-preference){.tw{animation:fvtw 2.4s ease-in-out infinite alternate}}
 @keyframes fvtw{from{opacity:1}to{opacity:.55}}
 @media(max-width:640px){.festive .hero{padding-top:62px}.fv-lights{height:44px}.fv-lights svg{width:206px;height:44px}}
+/* five programs: three, then two, so that none is left alone on a row */
+@media(min-width:1069px){
+#cards.five{grid-template-columns:repeat(6,minmax(0,1fr))}
+#cards.five>.card{grid-column:span 2}
+#cards.five>.card:nth-child(n+4){grid-column:span 3}
+}

@@ -6,13 +6,15 @@
    Product names come from Matein; descriptions are SAMPLE text to correct.
    Installers are attached to the GitHub release "setups" (Releases page of this repository), not stored in the repo.
    A product with `soon: true` has no installer yet: its page shows "Coming soon" and the contact email.
+   A product with `hidden: true` appears nowhere on the site (see the last line). To show Matein CAD&CAM again once it is ready:
+   remove its `hidden`, and restore products/cadcam.html and the sitemap entries from git history (commit 0a7236c).
    A platform can carry its own `label` (shown instead of the OS) and `version`. */
 window.MATEIN = {
   company: "Matein Software Systems",
   tagline: "Innovative Software Solutions",
   email: "softwarematein@gmail.com",
   year: 2026,
-  categories: ["Healthcare", "Retail", "Government", "Engineering"],
+  categories: ["Healthcare", "Retail", "Government"],
   /* used when a product has no `requirements` of its own: [label, Windows] */
   requirements: [["Processor", "Intel Core i3 or equivalent"], ["Memory", "4 GB RAM"], ["Disk space", "1 GB free"], ["Display", "1366 × 768 or higher"], ["Internet", "Needed for activation and updates"]],
   products: [
@@ -101,7 +103,7 @@ window.MATEIN = {
       tagline: "Design and manufacturing software for workshops.",
       headline: "From drawing to machine.",
       description: "Draw parts in 2D and 3D, prepare toolpaths and send them to your CNC machines from one application.",
-      version: "", released: "", soon: true,
+      version: "", released: "", soon: true, hidden: true,
       platforms: [{ os: "Windows", file: "", size: "", req: "Windows 10 or 11, 64-bit" }],
       requirements: [["Processor", "Intel Core i5 or equivalent"], ["Memory", "8 GB RAM"], ["Graphics", "Graphics card with OpenGL 4.0 or later"], ["Disk space", "2 GB free"], ["Display", "1920 × 1080 or higher"]],
       highlights: [
@@ -125,7 +127,7 @@ window.MATEIN = {
       headline: "Every case, on time.",
       description: "Track every work order from the clinic to delivery, keep each clinic's account and cheques in order, and see late work at a glance. It runs on your lab's own computers, without the internet.",
       version: "1.1.4", released: "2026-12-07",
-      platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/MateinLap-Setup-1.1.4.exe", size: "57.4 MB", req: "Windows 10 or 11, 64-bit" }, { os: "Android", label: "Android app (test version)", version: "1.1.0", released: "2026-12-16", file: "downloads/MateinLap-Android-1.1.0.apk", size: "5.5 MB", req: "Android 8 or newer", notes: ["Works with MateinLap 1.1.4, set as the main computer.", "Installed from outside Google Play, so Android may ask you to allow it."] }],
+      platforms: [{ os: "Windows", file: "https://github.com/mateinsoftware/mateinsoftware.github.io/releases/download/setups/MateinLap-Setup-1.1.4.exe", size: "57.4 MB", req: "Windows 10 or 11, 64-bit" }, { os: "Android", label: "Android app", version: "1.1.0", released: "2026-12-16", file: "downloads/MateinLap-Android-1.1.0.apk", size: "5.5 MB", req: "Android 8 or newer", notes: ["Works with MateinLap 1.1.4, set as the main computer.", "Installed from outside Google Play, so Android may ask you to allow it."] }],
       mock: { title: "Lab dashboard", kpis: [["Clinics", "8"], ["Active orders", "12"], ["Late orders", "1"]], chart: "Deliveries this week", rows: ["Zirconia crown", "Bridge", "Veneer", "Partial denture", "Night guard", "Inlay / Onlay"] },
       highlights: [
         { img: "img/mateinlap/orders.jpg", title: "Every order, by status.", text: "From new and in design to quality control and ready for delivery, with late orders highlighted." },
@@ -245,3 +247,4 @@ window.MATEIN = {
     }
   ]
 };
+window.MATEIN.products = window.MATEIN.products.filter(p => !p.hidden);
