@@ -144,7 +144,7 @@ ${broch}${W ? `<div class="wa-row">${waBtn()}${waNum}</div>` : ""}${p.contact ? 
 </div></section>
 
 <section class="band alt" id="faq"><div class="wrap">
-  <div class="head"><h2 class="h2">${t("p.faq")}</h2></div>
+  <div class="head"><h2 class="h2">${t("p.faq")}</h2><a class="more" href="${ROOT}help/index.html">${t("foot.help")}</a></div>
   <div class="panel" style="padding:0 28px">${[[t("faq.trial.q"), p.trialA ? tr(p.trialA) : t("faq.trial.a")], ...(L && L.pricing ? [L.pricing.faq.map(tr)] : []), ...p.faq].map(q => `<details><summary>${esc(q[0])}</summary><div>${esc(q[1])}</div></details>`).join("")}</div>
 </div></section>
 

@@ -47,8 +47,8 @@ $("dl-rows").innerHTML = P.map(p => `<tr>
 
 /* support */
 const sup = [
-  ["help", 1, `<a class="more" href="#install">${t("sup1.l")}</a>`],
-  ["key", 2, `<a class="more" href="${url(first)}#faq">${t("sup2.l")}</a>`],
+  ["help", 1, `<a class="more" href="help/install.html">${t("sup1.l")}</a>`],
+  ["key", 2, `<a class="more" href="help/activate.html">${t("sup2.l")}</a>`],
   ["list", 3, `<a class="more" href="#download-center">${t("sup3.l")}</a>`],
   ["mail", 4, `<a class="mail" dir="ltr" href="mailto:${esc(D.email)}">${esc(D.email)}</a>`]
 ];

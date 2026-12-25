@@ -52,3 +52,5 @@ Each product page (and the home product list) holds a plain Arabic copy of its c
 so search engines that don't run JavaScript can read it. The page script replaces it when the page loads.
 After changing a program's text in `js/products.js` or `js/i18n.js`, refresh it:
 run `python3 -m http.server 8766` in this folder, then `node tools/prerender.js`.
+Help centre: text in `js/help-data.js`, page layout in `js/help.js`. After adding or renaming an article run
+`python3 tools/help-pages.py`, then the same `node tools/prerender.js`.

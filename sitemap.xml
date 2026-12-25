@@ -127,4 +127,184 @@
     <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/products/market.html?lang=he"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/products/market.html"/>
   </url>
+  <url><loc>https://mateinsoftware.github.io/help/</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/?lang=en</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/?lang=he</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/install.html</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/install.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/install.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/install.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/install.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/install.html?lang=en</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/install.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/install.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/install.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/install.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/install.html?lang=he</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/install.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/install.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/install.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/install.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/windows-warning.html</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/windows-warning.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/windows-warning.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/windows-warning.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/windows-warning.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/windows-warning.html?lang=en</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/windows-warning.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/windows-warning.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/windows-warning.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/windows-warning.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/windows-warning.html?lang=he</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/windows-warning.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/windows-warning.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/windows-warning.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/windows-warning.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/activate.html</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/activate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/activate.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/activate.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/activate.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/activate.html?lang=en</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/activate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/activate.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/activate.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/activate.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/activate.html?lang=he</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/activate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/activate.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/activate.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/activate.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/backup.html</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/backup.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/backup.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/backup.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/backup.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/backup.html?lang=en</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/backup.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/backup.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/backup.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/backup.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/backup.html?lang=he</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/backup.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/backup.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/backup.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/backup.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/new-computer.html</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/new-computer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/new-computer.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/new-computer.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/new-computer.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/new-computer.html?lang=en</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/new-computer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/new-computer.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/new-computer.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/new-computer.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/new-computer.html?lang=he</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/new-computer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/new-computer.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/new-computer.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/new-computer.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/update.html</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/update.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/update.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/update.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/update.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/update.html?lang=en</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/update.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/update.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/update.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/update.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/update.html?lang=he</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/update.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/update.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/update.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/update.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/network.html</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/network.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/network.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/network.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/network.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/network.html?lang=en</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/network.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/network.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/network.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/network.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/network.html?lang=he</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/network.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/network.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/network.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/network.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/password.html</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/password.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/password.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/password.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/password.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/password.html?lang=en</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/password.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/password.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/password.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/password.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/password.html?lang=he</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/password.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/password.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/password.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/password.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/printer-scanner.html</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/printer-scanner.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/printer-scanner.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/printer-scanner.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/printer-scanner.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/printer-scanner.html?lang=en</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/printer-scanner.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/printer-scanner.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/printer-scanner.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/printer-scanner.html"/>
+  </url>
+  <url><loc>https://mateinsoftware.github.io/help/printer-scanner.html?lang=he</loc><lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mateinsoftware.github.io/help/printer-scanner.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mateinsoftware.github.io/help/printer-scanner.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mateinsoftware.github.io/help/printer-scanner.html?lang=he"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mateinsoftware.github.io/help/printer-scanner.html"/>
+  </url>
 </urlset>

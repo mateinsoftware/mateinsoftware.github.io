@@ -38,4 +38,10 @@ const R = require('path').resolve(__dirname, '..') + '/';
  const f = `${R}index.html`; let s = fs.readFileSync(f, 'utf8');
  const re2 = /<div class="grid" id="cards">[\s\S]*?<\/div>/; if (!re2.test(s)) throw new Error('cards');
  s = s.replace(re2, `<div class="grid" id="cards">\n${cards}\n</div>`); fs.writeFileSync(f, s);
+ // help centre: the rendered article as plain HTML, title and description from js/help-data.js
+ for (const n of fs.readdirSync(R + 'help').filter(x => x.endsWith('.html'))) {
+  await pg.goto(`http://localhost:8766/help/${n}?lang=ar`); await pg.waitForTimeout(300);
+  const html = await pg.evaluate(() => { const m = document.querySelector('main').cloneNode(true); m.querySelectorAll('svg,input,.help-ic,.tile,.ss-w').forEach(e => e.remove()); m.querySelectorAll('*').forEach(e => [...e.attributes].forEach(a => { if (!['href', 'id', 'dir', 'lang'].includes(a.name)) e.removeAttribute(a.name); })); return m.innerHTML.replace(/\n\s*/g, '\n').replace(/<(\/?)(div|span)>/g, ''); });
+  const f = `${R}help/${n}`; fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/<main>[\s\S]*?<\/main>/, () => `<main><article class="pre wrap">\n${html}\n</article></main>`)); console.log(n, html.length);
+ }
  await b.close(); })();

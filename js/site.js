@@ -138,7 +138,7 @@ window.device = p => { const f = w => `${ROOT}img/device/${p.id}-${w}.webp`; ret
 window.shot = (p, region = [0, 0, 960, 520]) => `<svg viewBox="${region.join(" ")}" role="img" aria-label="${esc(p.name)} screen"><clipPath id="w-${p.id}-${region[0]}-${region[1]}"><rect x="${region[0]}" y="${region[1]}" width="${region[2]}" height="${region[3] + 40}" rx="22"/></clipPath><g clip-path="url(#w-${p.id}-${region[0]}-${region[1]})">${p.screen ? `<image href="${ROOT}${esc(p.screen)}" x="0" y="0" width="960" height="600" preserveAspectRatio="xMidYMin slice"/>` : screen(p)}</g><rect x="${region[0] + .5}" y="${region[1] + .5}" width="${region[2] - 1}" height="${region[3] + 40}" rx="22" fill="none" stroke="var(--line)"/></svg>`;
 
 /* ---------- header ---------- */
-const side = `<div class="mega-side"><h4>${t("mega.side")}</h4><a href="${ROOT}index.html#download-center">${t("mega.all")}</a><a href="${ROOT}index.html#install">${t("mega.how")}</a><a href="${ROOT}index.html#support">${t("nav.support")}</a><a href="${ROOT}index.html#products">${t("mega.allp")}</a></div>`;
+const side = `<div class="mega-side"><h4>${t("mega.side")}</h4><a href="${ROOT}index.html#download-center">${t("mega.all")}</a><a href="${ROOT}index.html#install">${t("mega.how")}</a><a href="${ROOT}help/index.html">${t("foot.help")}</a><a href="${ROOT}index.html#products">${t("mega.allp")}</a></div>`;
 const langBtns = `<div class="langs" role="group" aria-label="${t("nav.lang")}">${["ar", "en", "he"].map(c => I.langs.find(l => l[0] === c)).filter(Boolean).map(l => `<button type="button" data-lang="${l[0]}" lang="${l[0]}" aria-label="${l[1]}" title="${l[1]}" aria-pressed="${l[0] === lang}">${SHORT[l[0]] || l[0].toUpperCase()}</button>`).join("")}</div>`;
 const header = document.createElement("header");
 header.className = "gnav";
@@ -149,7 +149,7 @@ header.innerHTML = `<div class="wrap">
 <div class="mega" id="mega"><div class="wrap"><div><h4>${t("nav.products")}</h4><div class="mega-grid">${P.map(item).join("")}</div></div>${side}</div></div>
 <a href="${ROOT}index.html#download-center">${t("nav.downloads")}</a>
 <a href="${ROOT}index.html#install">${t("nav.install")}</a>
-<a href="${ROOT}index.html#support">${t("nav.support")}</a>
+<a href="${ROOT}help/index.html">${t("foot.help")}</a>
 </nav>
 ${langBtns}
 <button class="icon-btn" id="open-search" aria-label="${t("nav.search")}">${icon("search")}</button>
@@ -233,7 +233,7 @@ const f = document.createElement("footer");
 f.innerHTML = `<div class="wrap"><div class="fcols">
 <div><h4>${t("nav.products")}</h4><ul>${P.map(p => `<li><a href="${url(p)}">${esc(p.name)}</a></li>`).join("")}</ul></div>
 <div><h4>${t("nav.downloads")}</h4><ul><li><a href="${ROOT}index.html#download-center">${t("foot.center")}</a></li><li><a href="${ROOT}index.html#install">${t("mega.how")}</a></li>${P.map(p => `<li><a href="${url(p)}#get">${esc(t("foot.notes", { name: p.name.replace("Matein ", "") }))}</a></li>`).join("")}</ul></div>
-<div><h4>${t("nav.support")}</h4><ul><li><a href="${ROOT}index.html#support">${t("foot.help")}</a></li><li><a href="${ROOT}index.html#support">${t("foot.license")}</a></li><li dir="ltr" style="text-align:start"><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></li></ul></div>
+<div><h4>${t("nav.support")}</h4><ul><li><a href="${ROOT}help/index.html">${t("foot.help")}</a></li><li><a href="${ROOT}help/activate.html">${t("foot.license")}</a></li><li dir="ltr" style="text-align:start"><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></li></ul></div>
 <div><h4>${t("foot.company")}</h4><ul><li><a href="${ROOT}index.html">${esc(t("foot.about", { co: D.company }))}</a></li><li><a href="${ROOT}index.html#products">${t("mega.allp")}</a></li></ul></div>
 </div><div class="fbot"><span>${esc(t("foot.rights", { y: D.year, co: D.company }))} · ${esc(D.tagline)}</span><span class="flangs">${I.langs.map(l => l[0] === lang ? `<b>${l[1]}</b>` : `<button type="button" data-lang="${l[0]}" lang="${l[0]}">${l[1]}</button>`).join("")}</span></div></div>`;
 document.body.append(f);
