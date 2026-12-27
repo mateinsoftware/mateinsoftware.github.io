@@ -237,6 +237,9 @@ f.innerHTML = `<div class="wrap"><div class="fcols">
 <div><h4>${t("foot.company")}</h4><ul><li><a href="${ROOT}index.html">${esc(t("foot.about", { co: D.company }))}</a></li><li><a href="${ROOT}index.html#products">${t("mega.allp")}</a></li></ul></div>
 </div><div class="fbot"><span>${esc(t("foot.rights", { y: D.year, co: D.company }))} · ${esc(D.tagline)}</span><span class="flangs">${I.langs.map(l => l[0] === lang ? `<b>${l[1]}</b>` : `<button type="button" data-lang="${l[0]}" lang="${l[0]}">${l[1]}</button>`).join("")}</span></div></div>`;
 document.body.append(f);
+/* the home page carries this link in its own HTML; it joins the footer here */
+const pv = document.getElementById("privacy");
+if (pv) { pv.removeAttribute("style"); pv.className = ""; pv.style.margin = "0"; f.querySelector(".fbot").insertBefore(pv, f.querySelector(".flangs")); }
 f.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 header.querySelectorAll(".langs [data-lang]").forEach(b => b.addEventListener("click", () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }));
 
