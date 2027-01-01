@@ -21,6 +21,9 @@ const CHK = '<svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx=
 const BR = p.brochure;
 const broch = BR ? `<div class="broch"><a class="pill line" href="${ROOT}${esc(BR.file)}" target="_blank" rel="noopener">${icon("doc").replace("<svg", '<svg width="18" height="18"')} ${esc(tr(BR.label))}</a><span class="muted small">${esc(tr(BR.meta))}</span></div>` : "";
 const steps = (list, cls = "") => `<div class="steps ${cls}">${list.map(x => `<div class="step">${icon(x[0])}<h3>${esc(tr(x[1]))}</h3><p>${esc(tr(x[2]))}</p></div>`).join("")}</div>`;
+/* vertical reel: under the how-to video, or alone in #video when there is none */
+const reel = h => p.reel ? `
+  <figure class="reel"><${h} class="reel-t">${esc(tr(p.reel.title))}</${h}><div class="vbox"><video controls playsinline preload="none" width="1080" height="1920" aria-label="${esc(tr(p.reel.title))}" data-poster="${ROOT}${esc(p.reel.poster)}" src="${ROOT}${esc(p.reel.src)}"></video></div><figcaption class="muted">${esc(tr(p.reel.note))}</figcaption></figure>` : "";
 const SH = p.shots;
 const WN = p.whatsnew;
 const MS = p.messages;
@@ -31,7 +34,7 @@ const mail = `<a class="pill line" dir="ltr" href="mailto:${esc(window.M.D.email
 const lnav = document.createElement("div");
 lnav.className = "lnav";
 lnav.innerHTML = `<div class="wrap"><span class="name">${esc(p.name)}</span>
-<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${WN ? `<a href="#new">${esc(tr(WN.nav))}</a>` : ""}${p.video ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a>${SH ? `<a href="#shots">${t("p.shots")}</a>` : ""}${p.app ? `<a href="#app">${esc(tr("Phone app"))}</a>` : ""}${MS ? `<a href="#messages">${esc(tr("Messages"))}</a>` : ""}${CQ ? `<a href="#cheques">${esc(tr("Cheques"))}</a>` : ""}<a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${L.pricing ? esc(tr("Prices")) : t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
+<nav aria-label="${esc(p.name)}"><a href="#overview">${t("p.overview")}</a>${WN ? `<a href="#new">${esc(tr(WN.nav))}</a>` : ""}${p.video || p.reel ? `<a href="#video">${t("p.video")}</a>` : ""}<a href="#highlights">${t("p.highlights")}</a>${SH ? `<a href="#shots">${t("p.shots")}</a>` : ""}${p.app ? `<a href="#app">${esc(tr("Phone app"))}</a>` : ""}${MS ? `<a href="#messages">${esc(tr("Messages"))}</a>` : ""}${CQ ? `<a href="#cheques">${esc(tr("Cheques"))}</a>` : ""}<a href="#features">${t("p.features")}</a><a href="#specs">${t("p.specs")}</a>${L ? `<a href="#licence">${L.pricing ? esc(tr("Prices")) : t("p.licence")}</a>` : ""}<a href="#get">${t("nav.download")}</a><a href="#faq">${t("p.questions")}</a></nav>
 <a class="pill blue sm" href="#get">${t("nav.download")}</a></div>`;
 document.querySelector(".gnav").after(lnav);
 
@@ -54,8 +57,9 @@ main.innerHTML = `
 ${p.video ? `
 <section class="band" id="video"><div class="wrap">
   <div class="head"><div><h2 class="h2">${esc(tr(p.video.title))}</h2><p class="sub">${esc(tr(p.video.sub))}</p></div></div>
-  <div class="vbox pvid"><video controls playsinline preload="none" poster="${ROOT}${esc(p.video.poster)}" src="${ROOT}${esc(p.video.src)}"></video></div>${broch}${p.reel ? `
-  <figure class="reel"><h3>${esc(tr(p.reel.title))}</h3><div class="vbox"><video controls playsinline preload="none" width="1080" height="1920" aria-label="${esc(tr(p.reel.title))}" data-poster="${ROOT}${esc(p.reel.poster)}" src="${ROOT}${esc(p.reel.src)}"></video></div><figcaption class="muted">${esc(tr(p.reel.note))}</figcaption></figure>` : ""}
+  <div class="vbox pvid"><video controls playsinline preload="none" poster="${ROOT}${esc(p.video.poster)}" src="${ROOT}${esc(p.video.src)}"></video></div>${broch}${reel("h3")}
+</div></section>` : p.reel ? `
+<section class="band" id="video"><div class="wrap">${reel("h2")}
 </div></section>` : ""}
 
 ${WN ? `<section class="band wn" id="new"><div class="wrap">
