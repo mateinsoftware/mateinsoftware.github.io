@@ -400,6 +400,10 @@ body[data-page=video] .bgfx,body[data-page=video] .progress{display:none}
 @media(prefers-reduced-motion:reduce){.bgfx i:nth-child(4){display:none}}
 .pvid{box-shadow:0 30px 70px -30px light-dark(rgba(15,42,67,.45),rgba(0,0,0,.8)),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
 .pvid video{object-fit:contain;background:#0F2A43}
+.reel{margin:56px auto 0;text-align:center}
+.reel h3{font-size:24px;line-height:1.3;margin:0 0 18px}
+.reel .vbox{width:min(340px,100%,45vh);aspect-ratio:9/16;margin:0 auto;background:#0F2A43}
+.reel figcaption{font-size:15px;line-height:1.5;margin:14px auto 0;max-width:44ch}
 @media(max-width:600px){.pvid{border-radius:18px;margin-inline:-10px}}
 
 /* language buttons: always visible in the header */

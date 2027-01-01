@@ -32,6 +32,7 @@ window.MATEIN = {
       /* real dashboard shown inside the laptop (home page and product page) */
       screen: "img/dentacare-dashboard.jpg",
       mock: { kpis: [["Today's patients", "24"], ["Appointments", "18"], ["Payments due", "7"]], rows: ["Cleaning", "Filling", "Check-up", "Root canal"] },
+      reel: { src: "video/dentacare-reel-ar.mp4", poster: "video/dentacare-reel-poster-ar.jpg", title: "Your clinic before and after DentaCare", note: "The scenes are computer-generated. The program screens are real, with fictional data. Text in Arabic." },
       brochure: { file: "downloads/DentaCare-Brochure-AR.pdf", label: "Download the brochure (PDF)", meta: "7 pages, 1.7 MB, in Arabic" },
       shots: { title: "The real program.", note: "Real screenshots with made-up data.", items: [
         { img: ["img/dentacare/dashboard.jpg"], size: [[1600, 900]], wide: true, cap: "Dashboard: today's appointments, revenue and debts on one screen.", alt: ["DentaCare dashboard with today's appointments, monthly revenue, patient debts and a revenue chart"] },

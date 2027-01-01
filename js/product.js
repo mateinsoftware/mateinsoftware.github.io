@@ -54,7 +54,8 @@ main.innerHTML = `
 ${p.video ? `
 <section class="band" id="video"><div class="wrap">
   <div class="head"><div><h2 class="h2">${esc(tr(p.video.title))}</h2><p class="sub">${esc(tr(p.video.sub))}</p></div></div>
-  <div class="vbox pvid"><video controls playsinline preload="none" poster="${ROOT}${esc(p.video.poster)}" src="${ROOT}${esc(p.video.src)}"></video></div>${broch}
+  <div class="vbox pvid"><video controls playsinline preload="none" poster="${ROOT}${esc(p.video.poster)}" src="${ROOT}${esc(p.video.src)}"></video></div>${broch}${p.reel ? `
+  <figure class="reel"><h3>${esc(tr(p.reel.title))}</h3><div class="vbox"><video controls playsinline preload="none" width="1080" height="1920" aria-label="${esc(tr(p.reel.title))}" data-poster="${ROOT}${esc(p.reel.poster)}" src="${ROOT}${esc(p.reel.src)}"></video></div><figcaption class="muted">${esc(tr(p.reel.note))}</figcaption></figure>` : ""}
 </div></section>` : ""}
 
 ${WN ? `<section class="band wn" id="new"><div class="wrap">
@@ -169,3 +170,10 @@ rail.addEventListener("keydown", e => { if (e.key === "ArrowLeft") rail.scrollBy
 /* hash from another page: scroll once content exists */
 if (location.hash) { const target = document.querySelector(location.hash); if (target) target.scrollIntoView(); }
 }
+/* the reel's cover loads only when it comes near the screen */
+document.querySelectorAll("video[data-poster]").forEach(v => {
+  const load = () => { v.poster = v.dataset.poster; };
+  if (!("IntersectionObserver" in window)) return load();
+  const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "600px" });
+  o.observe(v);
+});
