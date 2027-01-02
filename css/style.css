@@ -670,3 +670,53 @@ article.pre dt{font-weight:700;margin-top:14px}article.pre dd{margin:4px 0 0}
 #cards.five>.card{grid-column:span 2}
 #cards.five>.card:nth-child(n+4){grid-column:span 3}
 }
+
+/* ---------- 3D effects (js/fx3d.js adds .fx3d; without it, or with "reduce motion", none of this applies) ---------- */
+.p3d{perspective:1500px}
+.p3d-hero{perspective:1500px}
+.fx3d .hero .device{transform-origin:50% 88%;will-change:transform}
+.fx3d .hero .device .fv-back{transform:translate3d(calc(var(--lx,0px) * -1),calc(var(--ly,0px) * -1),0)}
+.fx3d .hero .device .fv-front{transform:translate3d(var(--lx,0px),var(--ly,0px),0)}
+.fx3d.motion .rv{transform:perspective(1100px) translate3d(0,54px,-90px) rotateX(20deg);transform-origin:50% 100%}
+.fx3d.motion .rv.in{transform:none}
+.fx3d .lean.lean.lean{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,-6px,18px)!important;transition:transform .12s linear;will-change:transform}
+.fx3d .card .tile,.fx3d .step>svg,.fx3d .feat>svg,.fx3d .sup>svg,.fx3d .lic-card>svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fx3d .card:hover .tile,.fx3d :is(.step,.feat,.sup,.lic-card):hover>svg{transform:perspective(260px) rotateY(-22deg) rotateX(12deg) scale(1.08)}
+
+.ring3{--r:calc(var(--w) * .92);--w:min(58vw,calc((100svh - 430px) * 1.6),860px);--h:calc(var(--w) * .625);position:relative;height:calc(100svh + (var(--n) - 1) * 72svh);color-scheme:dark;--ink:#f5f8fb;--muted:#c2d0e0;color:var(--ink);background:#0a1d30}
+.r3-pin{position:sticky;top:0;height:100svh;overflow:hidden;box-sizing:border-box;padding:calc(64px + 2svh) 22px 3svh;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,#0d2439,#0f2a43 55%,#0a1d30)}
+.r3-pin .h2{position:relative;z-index:2;margin:0;color:#fff}
+.r3-stage{position:relative;flex:1;width:100%;min-height:0;display:grid;place-items:center;perspective:1500px;perspective-origin:50% 38%;direction:ltr}
+.r3-floor{position:absolute;left:50%;top:64%;width:min(1100px,120vw);height:46%;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--hot) 46%,transparent),transparent);filter:blur(14px);opacity:.8;transition:background .5s}
+.r3-ring{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;will-change:transform}
+.r3-p{position:absolute;inset:0;transform-style:preserve-3d}
+.r3-f{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#13304b}
+.r3-front{transform:translateZ(8px);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+.r3-back{transform:rotateY(180deg) translateZ(8px);display:grid;place-items:center;background:linear-gradient(140deg,#173a5a,#0b2035);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent)}
+.r3-p img:not(.tile img),.r3-p .r3-front>svg,.r3-pop svg{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 0;direction:ltr}
+.r3-slot{position:absolute;border-radius:8px;opacity:var(--lift,0);box-shadow:inset 0 2px 8px rgba(10,29,48,.16)}
+.r3-shade{position:absolute;inset:0;background:#0a1d30;opacity:var(--dim,0)}
+.r3-e{position:absolute;inset:0;border-radius:14px;background:color-mix(in srgb,var(--c) 45%,#0b2035)}   /* four thin sheets give each screen its thickness */
+.r3-pop{position:absolute;overflow:hidden;border-radius:8px;box-shadow:0 16px 30px -6px rgba(4,14,26,.5);opacity:var(--op,0);transform:translateZ(calc(9px + var(--lift,0) * 62px));backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none}
+.r3-pop.k1{transform:translateZ(calc(9px + var(--lift,0) * 110px))}
+.r3-pop>div{position:absolute}
+.flat>:is(.r3-pop,.r3-logo){visibility:hidden}
+.r3-logo{position:absolute;left:-26px;top:-30px;transform:translateZ(calc(20px + var(--near,0) * 130px)) rotateY(calc((1 - var(--near,0)) * 90deg));opacity:var(--near,0)}
+.r3-logo .tile.logo{box-shadow:0 14px 26px -4px rgba(4,14,26,.6)}
+.r3-cap{display:grid;width:min(640px,100%);position:relative;z-index:2}
+.r3-c{grid-area:1/1;opacity:0;visibility:hidden;transform:perspective(700px) translate3d(0,22px,0) rotateX(-34deg);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.r3-c.on{opacity:1;visibility:visible;transform:none;transition-delay:.08s,.08s,0s}
+.r3-c h3{font-size:clamp(22px,2.6vw,30px);line-height:1.25;margin:0 0 4px;color:#fff}
+.r3-c p{margin:0 auto 14px;color:var(--muted);font-size:16px;line-height:1.5;max-width:46ch}
+.r3-c .actions{margin:0;justify-content:center}
+.r3-c .pill.line{color:#fff;border-color:rgba(255,255,255,.55)}
+.r3-c .pill.line:hover{background:#fff;color:#0f2a43}
+.r3-dots{display:flex;gap:2px;margin-top:10px;position:relative;z-index:2}
+.r3-dots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.r3-dots button::before{content:"";width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.4);transition:width .3s,background .3s}
+.r3-dots [aria-current=true]::before{width:22px;background:var(--hot)}
+@media(max-width:700px){.ring3{--w:min(82vw,calc((100svh - 430px) * 1.6));height:calc(100svh + (var(--n) - 1) * 58svh)}.r3-pin{justify-content:center}.r3-stage{perspective:900px;flex:0 0 auto;height:calc(var(--h) * 1.75)}.r3-logo{left:2px;top:-40px}.r3-logo .tile.lg{width:58px;height:58px}.r3-pop{transform:translateZ(calc(9px + var(--lift,0) * 34px))}.r3-pop.k1{transform:translateZ(calc(9px + var(--lift,0) * 60px))}}
+/* low windows: laptops first, then phones held sideways, then short phones upright */
+@media(min-width:701px) and (max-height:760px){.ring3{--w:min(58vw,calc((100svh - 330px) * 1.6))}.r3-pin{padding-top:62px;padding-bottom:8px}.r3-pin .h2{font-size:30px}.r3-c h3{font-size:22px}.r3-c p{font-size:15px;margin-bottom:10px}.r3-dots{margin-top:4px}}
+@media(orientation:landscape) and (max-height:520px){.ring3{--w:min(48vw,calc((100svh - 225px) * 1.6))}.ring3 .r3-c p,.ring3 .h2{display:none}}
+@media(orientation:portrait) and (max-width:700px) and (max-height:700px){.ring3{--w:min(80vw,calc((100svh - 350px) * 1.6))}.r3-pin{padding-top:60px;padding-bottom:8px}.r3-pin .h2{font-size:26px}.r3-stage{height:calc(var(--h) * 1.35)}.r3-c p{font-size:15px;margin-bottom:10px}.r3-dots{margin-top:4px}}
